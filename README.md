@@ -113,6 +113,7 @@
 ```
 VocabStep/
 ├── index.html                  # 入口，直接双击打开
+├── app-icon.ico                # 桌面快捷方式图标
 ├── assets/
 │   ├── css/style.css           # 主应用样式（响应式，桌面侧栏 / 手机底部导航）
 │   ├── css/score.css           # 打分模块样式（作用域限定在 #scoreRoot 内）
@@ -179,6 +180,8 @@ python tools/build_essays.py <项目根目录>    # 生成 assets/js/essays.js
 ## 开源许可
 
 本项目采用 MIT License，详见 [`LICENSE`](LICENSE)。词库、真题与范文的原始数据来自公开资料整理（各栏目来源见上文说明），其原始版权归相应权利人所有；本项目仅用于学习与交流，商业使用请自行核实数据来源的授权情况。
+
+桌面快捷方式图标使用 Iconify 的 `mdi:school-outline`（Material Design Icons，Apache-2.0），由本项目重新着色并排版为 Windows ICO。
 
 ## 设计参考
 
