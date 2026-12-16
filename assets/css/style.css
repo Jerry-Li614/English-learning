@@ -752,3 +752,99 @@ mark.essay-hl {
   .topbar p { line-height: 1.5; }
   .top-actions { margin-left: auto; }
 }
+
+/* ============ 倒计时 / 每日任务 ============ */
+.countdown-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 12px; margin-bottom: 16px; }
+.countdown-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.countdown-card.primary-cd { border-color: var(--primary); background: linear-gradient(135deg, var(--primary-soft), var(--card)); }
+.cd-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cd-name { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
+.cd-name .icon { width: 16px; height: 16px; color: var(--primary); }
+.cd-date { font-size: 11px; color: var(--muted); }
+.cd-days { display: flex; align-items: baseline; gap: 3px; color: var(--text); }
+.cd-days strong { font-size: 34px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cd-days small { font-size: 12px; color: var(--muted); }
+.cd-days.urgent strong { color: var(--danger); }
+.cd-days.soon strong { color: var(--amber); }
+.cd-days.past strong { font-size: 20px; color: var(--muted); }
+
+.daily-check-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.daily-check { display: flex; align-items: center; gap: 10px; background: none; border: 0; color: var(--text); text-align: left; padding: 5px 0; font-size: 12.5px; }
+.dc-box { width: 19px; height: 19px; flex: none; border: 1.5px solid var(--line); border-radius: 6px; display: grid; place-items: center; color: #fff; }
+.dc-box .icon { width: 14px; height: 14px; }
+.daily-check.done .dc-box { background: var(--secondary); border-color: var(--secondary); }
+.daily-check.done > span:last-child { color: var(--muted); text-decoration: line-through; }
+.dc-progress { height: 5px; background: var(--line); border-radius: 5px; overflow: hidden; margin-top: 4px; }
+.dc-progress i { display: block; height: 100%; background: var(--secondary); border-radius: 5px; transition: width .3s; }
+.dc-hint { font-size: 11px; color: var(--muted); }
+.cd-preview { margin-top: 12px; }
+
+/* ============ 词根串记 ============ */
+.search-input { width: 100%; border: 1px solid var(--line); background: var(--card-2); color: var(--text); border-radius: 11px; padding: 10px 14px; outline: none; margin: 10px 0 4px; }
+.search-input:focus { border-color: var(--primary); }
+.root-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 10px; }
+.root-card.open { border-color: var(--primary); }
+.root-head { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--card-2); border: 0; padding: 12px 14px; color: var(--text); }
+.root-badge { flex: none; min-width: 62px; text-align: center; padding: 6px 10px; border-radius: 9px; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 13px; }
+.root-meta { flex: 1; min-width: 0; }
+.root-meta strong { display: block; font-size: 13px; }
+.root-meta small { color: var(--muted); font-size: 11px; }
+.root-chevron .icon { color: var(--muted); }
+.root-words { display: grid; grid-template-columns: repeat(auto-fill,minmax(160px,1fr)); gap: 8px; padding: 12px 14px 4px; }
+.root-word { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; color: var(--text); }
+.root-word strong { font-size: 13px; }
+.root-word span { font-size: 11px; color: var(--muted); flex: 1; }
+.root-word.learned { border-color: var(--secondary); }
+.root-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 14px 14px; }
+
+/* ============ 主题词群 ============ */
+.topic-words { display: grid; grid-template-columns: repeat(auto-fill,minmax(210px,1fr)); gap: 8px; margin-top: 12px; }
+.topic-word { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; text-align: left; background: var(--card-2); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; color: var(--text); }
+.topic-word strong { font-size: 13px; }
+.topic-word > span:not(.tw-meaning) { font-size: 11px; color: var(--muted); }
+.topic-word.learned { border-color: var(--secondary); }
+.tw-meaning { flex: 1 1 100%; font-size: 11px; color: var(--muted); }
+.writing-words { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.ww-word { display: flex; flex-direction: column; align-items: flex-start; background: var(--accent-soft); color: var(--text); border: 1px solid transparent; border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 600; }
+.ww-word small { font-size: 10px; color: var(--muted); font-weight: 400; }
+.topic-essays { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 8px; margin-top: 12px; }
+.topic-essay { display: flex; align-items: center; gap: 8px; text-align: left; background: var(--card-2); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; color: var(--text); }
+.topic-essay small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 11px; }
+.topic-essay .icon { width: 15px; height: 15px; color: var(--muted); }
+
+/* ============ 复盘本 ============ */
+.review-actions { margin-top: 12px; }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap: 12px; margin-top: 14px; }
+.review-card { background: var(--card-2); border: 1px solid var(--line); border-radius: 13px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.review-card.flipped { border-color: var(--primary); }
+.rc-top { display: flex; align-items: center; gap: 8px; }
+.rc-level { font-size: 11px; color: var(--secondary); margin-left: auto; }
+.rc-top .icon-btn { width: 26px; height: 26px; }
+.rc-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.rc-body { font-size: 13px; line-height: 1.65; word-break: break-word; }
+.rc-face.back .rc-body { color: var(--primary); }
+.rc-source { font-size: 10px; color: var(--muted); margin-top: 8px; }
+.rc-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+.review-add .form-row, .cd-preview, .card .form-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.form-row label { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+.form-row input, .form-row select, .form-row textarea { width: 100%; border: 1px solid var(--line); background: var(--card-2); color: var(--text); border-radius: 9px; padding: 9px 11px; outline: none; resize: vertical; }
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--primary); }
+.review-add > .btn { margin-top: 14px; }
+
+/* ============ 例句遮译 / 听音拼写 ============ */
+.example-zh.cloze-hidden { position: relative; }
+.cloze-reveal { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-soft); color: var(--primary); border: 0; border-radius: 8px; padding: 6px 11px; font-size: 11.5px; margin-bottom: 6px; }
+.cloze-reveal .icon { width: 14px; height: 14px; }
+.cloze-placeholder { display: block; color: var(--line); letter-spacing: 2px; font-size: 13px; user-select: none; }
+.listen-box { text-align: center; margin: 12px 0; }
+.listen-play { display: inline-flex; align-items: center; gap: 8px; background: var(--secondary); color: #fff; border: 0; border-radius: 30px; padding: 12px 22px; font-size: 15px; font-weight: 600; }
+.listen-play .icon { width: 22px; height: 22px; }
+.listen-box small { display: block; color: var(--muted); font-size: 11px; margin-top: 8px; }
+
+@media (max-width: 560px) {
+  .countdown-row { grid-template-columns: 1fr; }
+  .cd-days strong { font-size: 28px; }
+  .topic-words, .writing-words, .review-grid { grid-template-columns: 1fr; }
+  .root-word { flex: 1 1 100%; }
+  .form-row label { min-width: 100%; }
+}

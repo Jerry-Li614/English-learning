@@ -47,7 +47,12 @@
       info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
       layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
       spark: '<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/>',
-      pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
+      pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+      root: '<path d="M12 21v-8"/><path d="M12 13c0-3-3-4-6-4M12 13c0-3 3-4 6-4"/><path d="M6 9c0-2-2-3-4-3M18 9c0-2 2-3 4-3"/><circle cx="12" cy="22" r="1"/>',
+      topic: '<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/>',
+      note: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+      headphones: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.5"/><rect x="18" y="14" width="4" height="6" rx="1.5"/>',
+      flag: '<path d="M5 21V4M5 4h11l-2 3 2 3H5"/>'
     };
     return '<svg class="icon ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (p[name] || '') + '</svg>';
   }
@@ -166,6 +171,13 @@
     quizTypes: ['meaning', 'word'],
     quizScope: 'due',
     quizCount: 10,
+    rootQuery: '',
+    rootOpen: null,
+    topicKey: null,
+    reviewFlip: {},
+    reviewFilter: 'all',
+    reviewAddOpen: false,
+    clozeRevealed: false,
     session: null,
     quiz: null
   };
@@ -180,7 +192,10 @@
     { route: 'stars', name: '星标单词', icon: 'star' },
     { route: 'personal', name: '个人词库', icon: 'layers' },
     { route: 'slang', name: '地道表达', icon: 'spark' },
+    { route: 'roots', name: '词根串记', icon: 'root' },
+    { route: 'topics', name: '主题词群', icon: 'topic' },
     { route: 'essays', name: '作文范文', icon: 'pen' },
+    { route: 'reviewbook', name: '复盘本', icon: 'note' },
     { route: 'plan', name: '复习计划', icon: 'calendar' },
     { route: 'stats', name: '学习统计', icon: 'chart' },
     { route: 'grading', name: '作文翻译练习', icon: 'pen', group: '自助打分' },
@@ -300,6 +315,7 @@
       groups: viewGroups, book: viewBook, stars: viewStars, personal: viewPersonal, dictionary: viewDictionary,
       dictCet6: viewDictCet6, dictNetem: viewDictNetem, slang: viewSlang,
       essays: viewEssays, essay: viewEssay,
+      roots: viewRoots, topics: viewTopics, reviewbook: viewReviewBook,
       plan: viewPlan, stats: viewStats, settings: viewSettings,
       grading: viewGrading, 'grading-item': viewGradingItem, 'grading-versions': viewGradingVersions,
       'grading-reading': viewGradingReading, 'grading-read': viewGradingRead, 'grading-stats': viewGradingStats
@@ -343,7 +359,9 @@
       var gs = S.groupStats(g);
       groupsHtml.push('<button class="mini-group" data-action="group" data-group="' + g + '"><span>第 ' + g + ' 组</span><div class="progress"><i style="width:' + gs.percent + '%"></i></div><small>' + gs.learned + '/' + gs.total + '</small></button>');
     }
+    var cdHtml = countdownHtml();
     return header('学习总览', '黄昏聆听者专属考研英语复习 · 六级 + 考研词汇与真题打分') +
+      cdHtml +
       '<section class="hero card">' +
         '<div class="hero-copy"><span class="eyebrow">今日目标</span>' +
         (slog ? '<blockquote class="hero-slogan" id="heroSlogan"><p class="slogan-en">“' + esc(slog.en) + '”</p><span class="slogan-zh">' + esc(slog.zh) + '</span></blockquote>' : '') +
@@ -365,10 +383,11 @@
       '<div class="two-col">' +
         '<section class="card"><div class="card-head"><h3>近 7 天学习</h3><button class="link" data-action="nav" data-route="stats">查看统计' + icon('right') + '</button></div>' + barChart(days, { legend: true }) + '</section>' +
         '<section class="card"><div class="card-head"><h3>今日任务</h3><span class="muted">' + S.dateKey() + '</span></div>' +
+          dailyChecklistHtml() +
           taskRow('新学 ' + p.newDone + '/' + p.newTarget, pct(p.newDone, p.newTarget)) +
           taskRow('复习 ' + p.reviewDone + '/' + (p.reviewDone + p.reviewDue), pct(p.reviewDone, p.reviewDone + p.reviewDue)) +
-          taskRow('生词本 ' + p.unfamiliar + ' 词 · 错词本 ' + p.wrong + ' 词', Math.min(100, p.unfamiliar + p.wrong)) +
           '<button class="btn wide ghost" data-action="nav" data-route="plan">查看复习计划' + icon('right') + '</button>' +
+          '<button class="btn wide ghost" data-action="nav" data-route="reviewbook">' + icon('note') + '打开复盘本' + (S.reviewStats().due ? '<span class="btn-count">' + S.reviewStats().due + '</span>' : '') + '</button>' +
         '</section>' +
       '</div>' +
       '<section class="card"><div class="card-head"><h3>分组进度</h3><button class="link" data-action="nav" data-route="groups">全部分组' + icon('right') + '</button></div>' +
@@ -381,7 +400,55 @@
         '<button class="btn ghost" data-action="nav" data-route="grading-stats">' + icon('target') + '打分统计</button>' +
       '</div></section>' +
       '<section class="card"><div class="card-head"><h3>作文与翻译范文</h3><button class="link" data-action="nav" data-route="essays">进入范文栏目' + icon('right') + '</button></div>' +
-      '<p class="muted">六级作文、考研英语一/二范文与翻译范文共 ' + ((global.ESSAY_DATA && global.ESSAY_DATA.items) ? global.ESSAY_DATA.items.length : 0) + ' 篇，中英对照，可标黄、可一键加入个人词库。</p></section>';
+      '<p class="muted">六级作文、考研英语一/二范文与翻译范文共 ' + ((global.ESSAY_DATA && global.ESSAY_DATA.items) ? global.ESSAY_DATA.items.length : 0) + ' 篇，中英对照，可标黄、可一键加入个人词库。</p></section>' +
+      '<section class="card"><div class="card-head"><h3>更多学习工具</h3></div>' +
+      '<p class="muted small">按主题与词根高效串记，把背过的词用进写作；错题统一收进复盘本反复巩固。</p>' +
+      '<div class="score-entries">' +
+        '<button class="btn ghost" data-action="nav" data-route="roots">' + icon('root') + '词根串记</button>' +
+        '<button class="btn ghost" data-action="nav" data-route="topics">' + icon('topic') + '主题词群 · 作文关联词</button>' +
+        '<button class="btn ghost" data-action="nav" data-route="reviewbook">' + icon('note') + '复盘本' + (S.reviewStats().due ? '<span class="btn-count">' + S.reviewStats().due + '</span>' : '') + '</button>' +
+        '<button class="btn ghost" data-action="nav" data-route="quiz">' + icon('headphones') + '听音拼写</button>' +
+      '</div></section>';
+  }
+
+  /* ---------------- 倒计时 / 每日任务 ---------------- */
+
+  function countdownHtml() {
+    var list = S.countdown();
+    if (!list.length) return '';
+    return '<section class="countdown-row">' + list.map(function (it, i) {
+      var days = it.days;
+      var label, cls;
+      if (days > 0) { label = days; cls = days <= 30 ? 'urgent' : days <= 100 ? 'soon' : ''; }
+      else if (days === 0) { label = '今天'; cls = 'urgent'; }
+      else { label = '已过'; cls = 'past'; }
+      return '<div class="countdown-card' + (i === 0 ? ' primary-cd' : '') + '">' +
+        '<div class="cd-info"><span class="cd-name">' + icon(i === 0 ? 'flag' : 'calendar') + esc(it.name) + '</span>' +
+        '<span class="cd-date">' + esc(it.date) + '</span></div>' +
+        '<div class="cd-days ' + cls + '"><strong>' + esc(label) + '</strong>' + (days > 0 ? '<small>天</small>' : '') + '</div>' +
+        '</div>';
+    }).join('') + '</section>';
+  }
+
+  var DAILY_LABELS = {
+    newDone: '完成今日新词目标',
+    reviewDone: '清完到期复习',
+    wrongClear: '清空生词 / 错词本'
+  };
+
+  function dailyChecklistHtml() {
+    var row = S.dailyTasks();
+    var keys = S.DAILY_TASK_KEYS;
+    var done = keys.filter(function (k) { return row[k]; }).length;
+    return '<div class="daily-check-list">' +
+      keys.map(function (k) {
+        return '<button class="daily-check' + (row[k] ? ' done' : '') + '" data-action="daily-task" data-task="' + k + '">' +
+          '<span class="dc-box">' + (row[k] ? icon('check') : '') + '</span>' +
+          '<span>' + DAILY_LABELS[k] + '</span></button>';
+      }).join('') +
+      '<div class="dc-progress"><i style="width:' + pct(done, keys.length) + '%"></i></div>' +
+      '<small class="dc-hint">今日已完成 ' + done + '/' + keys.length + ' 项 · 勾选状态每天自动重置</small>' +
+      '</div>';
   }
 
   function statCard(title, value, sub, ic) {
@@ -474,6 +541,23 @@
     else render();
   }
 
+  /* 从一组指定词 id 开始学习（词根串记 / 主题词群用） */
+  function startSessionWithIds(ids, label, onlyNew) {
+    var list = (ids || []).filter(function (id) { return !!S.wordById(id); });
+    if (onlyNew) {
+      list = list.filter(function (id) {
+        var r = S.record(id);
+        return !r || r.seen === 0;
+      });
+    }
+    if (!list.length) { toast(onlyNew ? '这组没有未学的新词了' : '这组暂时没有单词'); return; }
+    ui.session = {
+      mode: 'due', scope: 'custom-list', label: label || '', queue: list, idx: 0,
+      flipped: false, startedAt: Date.now(), results: [], finished: false
+    };
+    go('review');
+  }
+
   function sourceTagsHtml(w) {
     var parts = [];
     (w.tags || []).forEach(function (tag) {
@@ -485,13 +569,25 @@
     return parts.join('');
   }
 
+  /* 例句遮译：开启后先隐藏例句翻译，回想后再点开核对 */
+  function exampleZhHtml(w) {
+    var zh = esc(w.et || '');
+    if (!S.settings().clozeMode) return '<div class="example-zh">' + zh + '</div>';
+    if (ui.clozeRevealed) {
+      return '<div class="example-zh">' + zh + '</div>';
+    }
+    return '<div class="example-zh cloze-hidden">' +
+      '<button class="cloze-reveal" data-action="cloze-reveal">' + icon('spark') + '先自己回想例句意思，再点此显示翻译</button>' +
+      '<span class="cloze-placeholder">' + zh.replace(/[^\s，。！？、]/g, '＿') + '</span></div>';
+  }
+
   function sessionCard(mode) {
     var s = ui.session;
     var w = S.wordById(s.queue[s.idx]);
     if (!w) { s.finished = true; return sessionSummary(mode); }
     var rec = S.record(w.id) || { level: 0 };
     var total = s.queue.length;
-    var label = s.group === 'custom' ? '个人词库' : (s.group ? '第 ' + s.group + ' 组' : (mode === 'new' ? '新词' : mode === 'star' ? '星标词' : '复习'));
+    var label = s.scope === 'custom-list' ? (s.label || '专题学习') : s.group === 'custom' ? '个人词库' : (s.group ? '第 ' + s.group + ' 组' : (mode === 'new' ? '新词' : mode === 'star' ? '星标词' : '复习'));
     return header(mode === 'new' ? '学习新词' : mode === 'star' ? '星标单词' : '间隔复习', label + ' · 按 ' + (S.settings().autoSpeak ? '自动朗读' : '点击喇叭朗读')) +
       '<div class="session-bar"><button class="icon-btn" data-action="nav" data-route="' + (mode === 'new' ? 'study' : mode === 'star' ? 'stars' : 'review') + '">' + icon('left') + '</button>' +
       '<div class="progress grow"><i style="width:' + pct(s.idx, total) + '%"></i></div><span>' + (s.idx + 1) + ' / ' + total + '</span></div>' +
@@ -510,7 +606,8 @@
                 '<div class="card-top-right"><span class="level-tag">熟悉度 ' + rec.level + ' · ' + S.LEVEL_NAMES[rec.level] + '</span>' + starBtnHtml(w, rec) + '</div></div>' +
               '<div class="back-word">' + esc(w.w) + ' <button class="speak-btn" data-action="speak" data-word="' + esc(w.w) + '">' + icon('speaker') + '</button></div>' +
               '<div class="meaning">' + esc(w.m) + '</div>' +
-              '<div class="example-box"><div class="example-en">' + highlight(w) + '</div><div class="example-zh">' + esc(w.et) + '</div></div>' +
+              '<div class="example-box"><div class="example-en">' + highlight(w) + '</div>' +
+                exampleZhHtml(w) + '</div>' +
               '<div class="source">' + esc(w.s) + '</div>' +
             '</div>' +
           '</div>' +
@@ -542,12 +639,13 @@
     if (!s || s.finished) return;
     if (!s.flipped) { s.flipped = true; render(); return; }
     var id = s.queue[s.idx];
-    S.rate(id, r, s.mode === 'new');
+    S.rate(id, r, s.mode === 'new' || s.scope === 'custom-list');
     s.results.push(r);
     if (S.settings().autoSpeak && r >= 2 && r < 4) speak(S.wordById(id).w);
     toast(r === 4 ? '已标记为完全认识，不再复习' : '下次复习：' + intervalText(S.record(id).interval));
     s.idx += 1;
     s.flipped = false;
+    ui.clozeRevealed = false;
     if (s.idx >= s.queue.length) {
       s.finished = true;
       S.finishSession({ mode: s.mode, count: s.queue.length, accuracy: pct(s.results.filter(function (x) { return x >= 2; }).length, s.results.length), minutes: Math.max(1, Math.round((Date.now() - s.startedAt) / 60000)), scope: s.group === 'custom' ? '个人词库' : (s.group ? '第' + s.group + '组' : '全部') });
@@ -566,7 +664,8 @@
     { key: 'meaning', name: '英译中', desc: '看英文单词，选中文释义' },
     { key: 'word', name: '中译英', desc: '看中文释义，选英文单词' },
     { key: 'cloze', name: '例句填空', desc: '在语境中补全目标词' },
-    { key: 'spell', name: '拼写练习', desc: '根据释义拼出单词' }
+    { key: 'spell', name: '拼写练习', desc: '根据释义拼出单词' },
+    { key: 'listen', name: '听音拼写', desc: '盲听发音，拼出你听到的单词' }
   ];
 
   function viewQuiz() {
@@ -630,6 +729,11 @@
       q.sub = esc(w.et);
       q.options = pickDistractors(w, 'w', 3).concat([w.w]);
       q.answer = w.w;
+    } else if (type === 'listen') {
+      q.prompt = '听发音，拼单词';
+      q.sub = '点击喇叭重复播放 · ' + w.w.length + ' 个字母';
+      q.hint = w.w.charAt(0) + '_'.repeat(Math.max(1, w.w.length - 1));
+      q.answer = w.w;
     } else {
       q.prompt = w.short; q.sub = w.p + ' · ' + w.w.length + ' 个字母';
       q.hint = w.w.charAt(0) + '_'.repeat(Math.max(1, w.w.length - 1));
@@ -645,8 +749,10 @@
     var body = '';
     if (item.type === 'cloze') {
       body = '<div class="quiz-prompt sentence">' + item.promptHtml + '</div><div class="quiz-sub">' + item.sub + '</div>';
-    } else if (item.type === 'spell') {
+    } else if (item.type === 'spell' || item.type === 'listen') {
+      var listen = item.type === 'listen';
       body = '<div class="quiz-prompt">' + esc(item.prompt) + '</div><div class="quiz-sub">' + esc(item.sub) + '</div>' +
+        (listen ? '<div class="listen-box"><button class="listen-play" data-action="listen-play" data-word="' + esc(w.w) + '">' + icon('headphones') + '播放发音</button><small>只听声音，不看单词</small></div>' : '') +
         '<div class="spell-hint">' + esc(item.hint) + '</div>' +
         '<input id="spellInput" class="spell-input" autocomplete="off" spellcheck="false" placeholder="输入英文单词，回车提交" />';
     } else {
@@ -671,7 +777,7 @@
         '<div class="fb-example">' + highlight(w) + '<br><small>' + esc(w.et) + '</small></div>' +
         '<button class="btn primary" data-action="quiz-next">' + (q.idx + 1 >= q.questions.length ? '查看结果' : '下一题') + icon('right') + '</button></div>';
     }
-    return header('练习测试', item.type === 'spell' ? '拼写练习' : '选择正确答案') + progress +
+    return header('练习测试', item.type === 'listen' ? '听音拼写 · 盲听' : item.type === 'spell' ? '拼写练习' : '选择正确答案') + progress +
       '<section class="card quiz-card">' + body + opts + feedback + '</section>';
   }
 
@@ -689,6 +795,9 @@
     });
     ui.quiz = { questions: questions, idx: 0, picked: -1, answerState: null, results: [], finished: false, startedAt: Date.now() };
     render();
+    if (questions[0] && questions[0].type === 'listen') {
+      setTimeout(function () { speak(questions[0].word.w); }, 220);
+    }
   }
 
   function answerQuiz(value, isIndex) {
@@ -696,7 +805,7 @@
     if (!q || q.answerState) return;
     var item = q.questions[q.idx];
     var ok;
-    if (item.type === 'spell') {
+    if (item.type === 'spell' || item.type === 'listen') {
       ok = String(value || '').trim().toLowerCase() === item.answer.toLowerCase();
       q.picked = -1;
     } else {
@@ -705,7 +814,7 @@
       ok = item.options[picked] === item.answer;
     }
     q.answerState = ok ? 'correct' : 'wrong';
-    S.rate(item.id, ok ? (item.type === 'spell' ? 1 : 2) : 0, false);
+    S.rate(item.id, ok ? ((item.type === 'spell' || item.type === 'listen') ? 1 : 2) : 0, false);
     q.results.push({ id: item.id, ok: ok });
     render();
     setTimeout(function () { var el = doc.querySelector('.feedback .btn'); if (el) el.focus(); }, 0);
@@ -722,7 +831,11 @@
     }
     render();
     if (q.idx < q.questions.length) {
-      setTimeout(function () { var el = doc.getElementById('spellInput'); if (el) el.focus(); }, 0);
+      setTimeout(function () {
+        var el = doc.getElementById('spellInput'); if (el) el.focus();
+        var item = q.questions[q.idx];
+        if (item && item.type === 'listen') speak(item.word.w);
+      }, 220);
     }
   }
 
@@ -1468,6 +1581,163 @@
     toast('已添加到个人词库');
   }
 
+  /* ---------------- 词根串记 ---------------- */
+
+  var ROOTS = global.ROOT_DATA || { roots: [] };
+
+  function viewRoots() {
+    var q = ui.rootQuery.trim().toLowerCase();
+    var list = ROOTS.roots.filter(function (g) {
+      if (!q) return true;
+      if (g.root.toLowerCase().indexOf(q) >= 0 || g.name.toLowerCase().indexOf(q) >= 0) return true;
+      return (g.words || []).some(function (id) {
+        var w = S.wordById(id);
+        return w && w.w.toLowerCase().indexOf(q) >= 0;
+      });
+    });
+    var cards = list.map(function (g, i) {
+      var open = ui.rootOpen === g.root;
+      var words = (g.words || []).map(function (id) { return S.wordById(id); }).filter(Boolean);
+      var learned = words.filter(function (w) { var r = S.record(w.id); return r && r.seen > 0; }).length;
+      var body = '';
+      if (open) {
+        body = '<div class="root-words">' + words.map(function (w) {
+          var r = S.record(w.id) || {};
+          return '<button class="root-word' + (r.seen ? ' learned' : '') + '" data-action="open-word" data-id="' + w.id + '">' +
+            '<strong>' + esc(w.w) + '</strong><span>' + esc(w.short || w.m || '') + '</span>' + freqBadgeHtml(w) + '</button>';
+        }).join('') + '</div>' +
+          '<div class="root-actions"><button class="btn tiny primary" data-action="root-study" data-root="' + esc(g.root) + '">' + icon('study') + '串记学习（' + words.length + ' 词）</button>' +
+          '<button class="btn tiny ghost" data-action="root-study-all" data-root="' + esc(g.root) + '">' + icon('spark') + '只学生词</button></div>';
+      }
+      return '<div class="root-card' + (open ? ' open' : '') + '">' +
+        '<button class="root-head" data-action="root-toggle" data-root="' + esc(g.root) + '">' +
+          '<span class="root-badge">' + esc(g.root) + '</span>' +
+          '<span class="root-meta"><strong>' + esc(g.name) + '</strong><small>' + words.length + ' 个同根词 · 已学 ' + learned + '</small></span>' +
+          '<span class="root-chevron">' + icon(open ? 'close' : 'right') + '</span>' +
+        '</button>' + body + '</div>';
+    }).join('');
+    return header('词根串记', '同根词成组记忆，比孤立背词更快（共 ' + ROOTS.roots.length + ' 组常见词根）') +
+      '<section class="card"><div class="card-head"><h3>按词根浏览</h3><span class="muted">' + list.length + ' 组</span></div>' +
+      '<input id="rootSearch" class="search-input" type="search" placeholder="搜索词根 / 含义 / 单词，如 spect、看、inspect" value="' + esc(ui.rootQuery) + '" />' +
+      '<p class="muted small">点击词根展开同根词，可整组串记，也可只挑还没学过的词。</p>' +
+      (cards || '<div class="empty"><p>没有匹配的词根</p></div>') + '</section>';
+  }
+
+  /* ---------------- 主题词群 + 作文关联词 ---------------- */
+
+  var TOPICS = global.TOPIC_DATA || { topics: [], writingWords: {} };
+
+  function viewTopics() {
+    var topics = TOPICS.topics || [];
+    var cur = ui.topicKey || (topics[0] && topics[0].key);
+    var topic = topics.filter(function (t) { return t.key === cur; })[0] || topics[0];
+    if (!topic) return header('主题词群', '暂无主题数据') + '<section class="card"><div class="empty"><p>主题数据未加载</p></div></section>';
+    var words = (topic.words || []).map(function (id) { return S.wordById(id); }).filter(Boolean);
+    var essays = (topic.essays || []).map(function (id) {
+      return (global.ESSAY_DATA && global.ESSAY_DATA.items || []).filter(function (e) { return e.id === id; })[0];
+    }).filter(Boolean);
+    var tabs = topics.map(function (t) {
+      return '<button class="filter-chip' + (t.key === topic.key ? ' on' : '') + '" data-action="topic-tab" data-key="' + esc(t.key) + '">' + esc(t.name) + '</button>';
+    }).join('');
+    var wordRows = words.map(function (w) {
+      var r = S.record(w.id) || {};
+      return '<button class="topic-word' + (r.seen ? ' learned' : '') + '" data-action="open-word" data-id="' + w.id + '">' +
+        '<strong>' + esc(w.w) + '</strong><span>' + esc(w.p || '') + '</span>' +
+        '<span class="tw-meaning">' + esc(w.short || w.m || '') + '</span>' + freqBadgeHtml(w) + '</button>';
+    }).join('');
+    var essayRows = essays.map(function (e) {
+      return '<button class="topic-essay" data-action="essay-open" data-id="' + esc(e.id) + '">' +
+        '<span class="chip src-' + (e.type === 'cet6' ? 'cet6' : 'netem') + '">' + esc(e.titleZh || e.title || '') + '</span>' +
+        '<small>' + esc(e.title || '') + '</small>' + icon('right') + '</button>';
+    }).join('');
+
+    /* 作文关联词：该主题下范文里实际用到的词 */
+    var relIds = {};
+    essays.forEach(function (e) {
+      ((TOPICS.writingWords || {})[e.id] || []).forEach(function (id) { relIds[id] = 1; });
+    });
+    var relWords = Object.keys(relIds).map(function (id) { return S.wordById(Number(id)); }).filter(Boolean);
+    relWords.sort(function (a, b) { return (Number(b.f) || 0) - (Number(a.f) || 0); });
+    if (relWords.length > 30) relWords.length = 30;
+    var relHtml = relWords.length
+      ? '<div class="writing-words">' + relWords.map(function (w) {
+          return '<button class="ww-word" data-action="open-word" data-id="' + w.id + '">' + esc(w.w) + '<small>' + esc(w.short || '') + '</small></button>';
+        }).join('') + '</div>'
+      : '<p class="muted">该主题范文暂未匹配到词库词。</p>';
+
+    return header('主题词群', '按教育、科技、环保、文化等主题归类，并关联可写进作文的词与范文') +
+      '<section class="card"><div class="card-head"><h3>选择主题</h3><span class="muted">' + topics.length + ' 个主题</span></div>' +
+      '<div class="chip-row">' + tabs + '</div></section>' +
+      '<section class="card"><div class="card-head"><h3>' + esc(topic.name) + ' · 主题词群</h3>' +
+        '<button class="btn tiny primary" data-action="topic-study" data-key="' + esc(topic.key) + '">' + icon('study') + '学习这些词</button></div>' +
+        '<p class="muted">' + esc(topic.desc || '') + ' · 共 ' + words.length + ' 词</p>' +
+        '<div class="topic-words">' + (wordRows || '<p class="muted">暂无词条</p>') + '</div></section>' +
+      '<section class="card"><div class="card-head"><h3>作文相关关联词</h3><span class="muted">范文中实际用到的词</span></div>' +
+      '<p class="muted small">从本主题的 ' + essays.length + ' 篇范文里提取出的高阶词，背了就能用到写作里。</p>' +
+      relHtml + '</section>' +
+      '<section class="card"><div class="card-head"><h3>相关范文</h3><button class="link" data-action="nav" data-route="essays">全部范文' + icon('right') + '</button></div>' +
+      '<div class="topic-essays">' + (essayRows || '<p class="muted">该主题暂无对应范文</p>') + '</div></section>';
+  }
+
+  /* ---------------- 复盘本 ---------------- */
+
+  function reviewCardHtml(c) {
+    var flipped = !!ui.reviewFlip[c.id];
+    var levelLabel = c.level >= 5 ? '已掌握' : (c.level ? '复习中 ' + c.level + '/5' : '待巩固');
+    var typeName = { word: '单词', essay: '作文', reading: '阅读', note: '笔记' }[c.type] || '笔记';
+    return '<div class="review-card' + (flipped ? ' flipped' : '') + '">' +
+      '<div class="rc-top"><span class="chip">' + esc(typeName) + '</span><span class="rc-level">' + esc(levelLabel) + '</span>' +
+      '<button class="icon-btn" data-action="review-remove" data-id="' + c.id + '" title="删除">' + icon('close') + '</button></div>' +
+      (flipped
+        ? '<div class="rc-face back"><div class="rc-label">答案 / 复盘要点</div><div class="rc-body">' + esc(c.back || '（无背面内容）').replace(/\n/g, '<br/>') + '</div></div>'
+        : '<div class="rc-face front"><div class="rc-label">' + esc(c.title || '复盘卡片') + '</div><div class="rc-body">' + esc(c.front || '').replace(/\n/g, '<br/>') + '</div>' +
+          (c.source ? '<div class="rc-source">来源：' + esc(c.source) + '</div>' : '') + '</div>') +
+      '<div class="rc-actions">' +
+        '<button class="btn tiny ghost" data-action="review-flip" data-id="' + c.id + '">' + (flipped ? '看题目' : '看答案') + '</button>' +
+        '<button class="btn tiny secondary" data-action="review-grade" data-id="' + c.id + '" data-known="0">' + icon('close') + '还没掌握</button>' +
+        '<button class="btn tiny primary" data-action="review-grade" data-id="' + c.id + '" data-known="1">' + icon('check') + '已掌握</button>' +
+      '</div></div>';
+  }
+
+  function viewReviewBook() {
+    var all = S.reviewCards();
+    var st = S.reviewStats();
+    var filter = ui.reviewFilter;
+    var list = all.filter(function (c) {
+      if (filter === 'due') return !c.due || c.due <= Date.now();
+      if (filter === 'word' || filter === 'essay' || filter === 'reading' || filter === 'note') return c.type === filter;
+      return true;
+    });
+    list.sort(function (a, b) {
+      var ad = a.due || 0, bd = b.due || 0;
+      if (ad !== bd) return ad - bd;
+      return b.createdAt - a.createdAt;
+    });
+    var filterHtml = [['all', '全部 ' + st.total], ['due', '待复习 ' + st.due], ['word', '单词'], ['essay', '作文'], ['reading', '阅读'], ['note', '笔记']]
+      .map(function (x) {
+        return '<button class="filter-chip' + (filter === x[0] ? ' on' : '') + '" data-action="review-filter" data-filter="' + x[0] + '">' + x[1] + '</button>';
+      }).join('');
+    return header('复盘本', '把出错的单词、作文与阅读变成可反复复习的卡片') +
+      '<section class="card"><div class="card-head"><h3>我的复盘卡片</h3><span class="muted">已掌握 ' + st.mastered + ' / ' + st.total + '</span></div>' +
+      '<div class="chip-row">' + filterHtml + '</div>' +
+      '<div class="review-actions"><button class="btn tiny ghost" data-action="review-add-open">' + icon('note') + '新建卡片</button></div>' +
+      (list.length ? '<div class="review-grid">' + list.map(reviewCardHtml).join('') + '</div>'
+        : '<div class="empty"><p>' + (all.length ? '这个分类下暂无卡片' : '还没有复盘卡片。答错的单词会自动进这里，也可以手动新建。') + '</p></div>') +
+      '</section>' +
+      reviewAddFormHtml();
+  }
+
+  function reviewAddFormHtml() {
+    if (!ui.reviewAddOpen) return '';
+    return '<section class="card review-add"><div class="card-head"><h3>新建复盘卡片</h3>' +
+      '<button class="icon-btn" data-action="review-add-close">' + icon('close') + '</button></div>' +
+      '<div class="form-row"><label>类型<select id="reviewType"><option value="note">笔记</option><option value="word">单词</option><option value="essay">作文</option><option value="reading">阅读</option></select></label></div>' +
+      '<div class="form-row"><label>标题<input id="reviewTitle" type="text" placeholder="如：虚拟语气常见错误" /></label></div>' +
+      '<div class="form-row"><label>正面（题目 / 提问）<textarea id="reviewFront" rows="3" placeholder="写下你要复盘的问题"></textarea></label></div>' +
+      '<div class="form-row"><label>背面（答案 / 要点）<textarea id="reviewBack" rows="3" placeholder="写下正确答案或要点"></textarea></label></div>' +
+      '<button class="btn primary" data-action="review-add-save">' + icon('check') + '保存卡片</button></section>';
+  }
+
   /* ---------------- 复习计划 ---------------- */
 
   function viewPlan() {
@@ -1537,12 +1807,22 @@
     return header('设置', '学习参数与本地数据管理') +
       '<section class="card"><div class="card-head"><h3>学习参数</h3></div>' +
       '<div class="setting-row"><div><strong>每日新词目标</strong><small>首页与复习计划会按此目标统计</small></div><div class="chip-row small">' +
-      [10, 20, 30, 50, 100].map(function (n) { return '<button class="filter-chip' + (Number(s.dailyNew) === n ? ' on' : '') + '" data-action="setting" data-key="dailyNew" data-value="' + n + '">' + n + '</button>'; }).join('') + '</div></div>' +
+      [10, 15, 20, 30, 50, 100].map(function (n) { return '<button class="filter-chip' + (Number(s.dailyNew) === n ? ' on' : '') + '" data-action="setting" data-key="dailyNew" data-value="' + n + '">' + n + '</button>'; }).join('') + '</div></div>' +
+      '<div class="setting-row"><div><strong>高频优先</strong><small>新词先按考试出现频率从高到低排序</small></div><button class="switch' + (s.freqFirst ? ' on' : '') + '" data-action="toggle" data-key="freqFirst"><i></i></button></div>' +
+      '<div class="setting-row"><div><strong>例句遮译回想</strong><small>词卡背面先隐藏例句翻译，点「显示翻译」再核对</small></div><button class="switch' + (s.clozeMode ? ' on' : '') + '" data-action="toggle" data-key="clozeMode"><i></i></button></div>' +
       '<div class="setting-row"><div><strong>自动朗读</strong><small>翻到新卡片时自动播放发音</small></div><button class="switch' + (s.autoSpeak ? ' on' : '') + '" data-action="toggle" data-key="autoSpeak"><i></i></button></div>' +
       '<div class="setting-row"><div><strong>发音口音</strong><small>使用浏览器内置语音引擎</small></div><div class="chip-row small">' +
       [['en-US', '美音'], ['en-GB', '英音']].map(function (x) { return '<button class="filter-chip' + (s.accent === x[0] ? ' on' : '') + '" data-action="setting" data-key="accent" data-value="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="setting-row"><div><strong>外观主题</strong><small>切换浅色 / 深色界面</small></div><div class="chip-row small">' +
       [['light', '浅色'], ['dark', '深色']].map(function (x) { return '<button class="filter-chip' + (s.theme === x[0] ? ' on' : '') + '" data-action="setting" data-key="theme" data-value="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div></section>' +
+      '<section class="card"><div class="card-head"><h3>考试倒计时</h3><span class="muted">日期公布后可直接修改</span></div>' +
+      '<p class="muted small">已记住你是「明年考研」。当前为预设日期：考研初试按 2027 年 12 月中旬（2028 级入学）、六级按 2027 年上半年估计；官方公布后请在下方改成准确日期。</p>' +
+      '<div class="form-row"><label>考研初试名称<input id="examName" type="text" value="' + esc(s.examName || '考研初试') + '" /></label>' +
+      '<label>考研初试日期<input id="examDate" type="date" value="' + esc(s.examDate || S.defaults.examDate) + '" /></label></div>' +
+      '<div class="form-row"><label>六级考试名称<input id="cetName" type="text" value="' + esc(s.cetName || '英语六级') + '" /></label>' +
+      '<label>六级考试日期<input id="cetDate" type="date" value="' + esc(s.cetDate || S.defaults.cetDate) + '" /></label></div>' +
+      '<button class="btn primary" data-action="exam-save">' + icon('check') + '保存考试日期</button>' +
+      '<div class="cd-preview">' + countdownHtml() + '</div></section>' +
       '<section class="card"><div class="card-head"><h3>数据管理</h3><span class="muted">所有数据仅保存在本机浏览器</span></div>' +
       '<div class="data-actions"><button class="btn secondary" data-action="export">' + icon('download') + '导出学习进度</button>' +
       '<label class="btn ghost file-btn">' + icon('upload') + '导入学习进度<input type="file" id="importFile" accept="application/json,.json" /></label>' +
@@ -1567,9 +1847,11 @@
     if (a === 'nav') { if (t.getAttribute('data-route') === 'home' && route() === 'home') pickSlogan(); go(t.getAttribute('data-route')); return; }
     if (a === 'start') { startSession(scope, t.getAttribute('data-group') ? Number(t.getAttribute('data-group')) : null); return; }
     if (a === 'resume') { go(ui.session.mode === 'new' ? 'study' : 'review'); return; }
-    if (a === 'flip') { if (ui.session && !ui.session.finished) { ui.session.flipped = !ui.session.flipped; render(); } return; }
+    if (a === 'flip') { if (ui.session && !ui.session.finished) { ui.session.flipped = !ui.session.flipped; ui.clozeRevealed = false; render(); } return; }
     if (a === 'rate') { doRate(Number(t.getAttribute('data-r'))); return; }
-    if (a === 'speak') { e.stopPropagation(); e.preventDefault(); speak(t.getAttribute('data-word')); return; }
+    if (a === 'cloze-reveal') { e.stopPropagation(); ui.clozeRevealed = true; render(); return; }
+    if (a === 'speak' || a === 'listen-play') { e.stopPropagation(); e.preventDefault(); speak(t.getAttribute('data-word')); return; }
+    if (a === 'daily-task') { S.toggleDailyTask(t.getAttribute('data-task')); render(); return; }
     if (a === 'star') {
       e.stopPropagation();
       var starred = S.mark(id, 'star');
@@ -1698,6 +1980,58 @@
     if (a === 'star-quiz') { ui.quiz = null; ui.quizScope = 'star'; go('quiz'); return; }
     if (a === 'clear-session') { ui.session = null; render(); return; }
     if (a === 'dict-level') { ui.dictLevel = t.getAttribute('data-level') || 'all'; render(); return; }
+
+    /* 词根串记 */
+    if (a === 'root-toggle') { ui.rootOpen = ui.rootOpen === t.getAttribute('data-root') ? null : t.getAttribute('data-root'); render(); return; }
+    if (a === 'root-study' || a === 'root-study-all') {
+      var rg = ROOTS.roots.filter(function (g) { return g.root === t.getAttribute('data-root'); })[0];
+      if (rg) startSessionWithIds(rg.words, '词根 ' + rg.root + ' · ' + rg.name, a === 'root-study-all');
+      return;
+    }
+    /* 主题词群 */
+    if (a === 'topic-tab') { ui.topicKey = t.getAttribute('data-key'); render(); return; }
+    if (a === 'topic-study') {
+      var tp = TOPICS.topics.filter(function (x) { return x.key === t.getAttribute('data-key'); })[0];
+      if (tp) startSessionWithIds(tp.words, '主题 · ' + tp.name, true);
+      return;
+    }
+    /* 复盘本 */
+    if (a === 'review-filter') { ui.reviewFilter = t.getAttribute('data-filter'); render(); return; }
+    if (a === 'review-add-open') { ui.reviewAddOpen = true; render(); setTimeout(function () { var el = doc.getElementById('reviewTitle'); if (el) el.focus(); }, 0); return; }
+    if (a === 'review-add-close') { ui.reviewAddOpen = false; render(); return; }
+    if (a === 'review-add-save') {
+      var title = (doc.getElementById('reviewTitle') || {}).value || '';
+      var front = (doc.getElementById('reviewFront') || {}).value || '';
+      var back = (doc.getElementById('reviewBack') || {}).value || '';
+      var rtype = (doc.getElementById('reviewType') || {}).value || 'note';
+      if (!title.trim() && !front.trim()) { toast('请至少填写标题或正面内容'); return; }
+      S.addReviewCard({ type: rtype, title: title.trim() || front.trim().slice(0, 20), front: front.trim(), back: back.trim(), source: '手动新建' });
+      ui.reviewAddOpen = false; render(); toast('已加入复盘本'); return;
+    }
+    if (a === 'review-flip') { var rid = Number(t.getAttribute('data-id')); ui.reviewFlip[rid] = !ui.reviewFlip[rid]; render(); return; }
+    if (a === 'review-grade') {
+      var gid = Number(t.getAttribute('data-id'));
+      var known = t.getAttribute('data-known') === '1';
+      S.gradeReviewCard(gid, known);
+      ui.reviewFlip[gid] = false;
+      render(); toast(known ? '已标记为掌握，稍后再复习' : '已重置，稍后继续巩固'); return;
+    }
+    if (a === 'review-remove') {
+      var delId = Number(t.getAttribute('data-id'));
+      if (global.confirm('删除这张复盘卡片？')) { S.removeReviewCard(delId); render(); toast('已删除'); }
+      return;
+    }
+    /* 考试日期 */
+    if (a === 'exam-save') {
+      var en = (doc.getElementById('examName') || {}).value || '考研初试';
+      var ed = (doc.getElementById('examDate') || {}).value;
+      var cn = (doc.getElementById('cetName') || {}).value || '英语六级';
+      var cd = (doc.getElementById('cetDate') || {}).value;
+      if (!ed || !cd) { toast('请填写两个考试日期'); return; }
+      S.setSetting('examName', en); S.setSetting('examDate', ed);
+      S.setSetting('cetName', cn); S.setSetting('cetDate', cd);
+      render(); toast('考试日期已保存'); return;
+    }
     if (a === 'setting') { S.setSetting(t.getAttribute('data-key'), t.getAttribute('data-value')); render(); return; }
     if (a === 'toggle') { var k = t.getAttribute('data-key'); S.setSetting(k, !S.settings()[k]); render(); return; }
     if (a === 'export') {
@@ -1744,7 +2078,7 @@
       if (ui.personalError) { ui.personalError = ''; var pe = doc.getElementById('personalError'); if (pe) { pe.textContent = ''; pe.classList.remove('show'); } }
       return;
     }
-    var dictInputs = { dictSearch: 'dictQuery', cet6Search: 'cet6Query', netemSearch: 'netemQuery', slangSearch: 'slangQuery', transSearch: 'transQuery', essaySearch: 'essayQuery', starSearch: 'starQuery' };
+    var dictInputs = { dictSearch: 'dictQuery', cet6Search: 'cet6Query', netemSearch: 'netemQuery', slangSearch: 'slangQuery', transSearch: 'transQuery', essaySearch: 'essayQuery', starSearch: 'starQuery', rootSearch: 'rootQuery' };
     if (dictInputs[e.target.id]) {
       ui[dictInputs[e.target.id]] = e.target.value;
       var dpos = e.target.selectionStart;

@@ -51,17 +51,30 @@
     return { newWords: 0, reviews: 0, correct: 0, wrong: 0, minutes: 0, sessions: 0 };
   }
 
+  /* 默认考试日期：用户为“明年考研”（按 2027 年 12 月初试理解），
+   * 六级按 2027 年上半年估计。两者官方日期公布前均可在设置页修改。 */
+  var DEFAULT_EXAM_DATE = '2027-12-18'; // 2027 考研初试首日（周六，预计）
+  var DEFAULT_CET_DATE = '2027-06-12';  // 2027 上半年六级笔试（周六，预计）
+
   function defaultState() {
     return {
       v: 1,
       createdAt: dateKey(),
-      settings: { dailyNew: 20, autoSpeak: false, accent: 'en-US', theme: 'light' },
+      settings: {
+        dailyNew: 20, autoSpeak: false, accent: 'en-US', theme: 'light',
+        examDate: DEFAULT_EXAM_DATE, examName: '考研初试',
+        cetDate: DEFAULT_CET_DATE, cetName: '英语六级',
+        freqFirst: false, clozeMode: false
+      },
       records: {},
       days: {},
       sessions: [],
       customWords: [],
       nextCustomId: 900000,
       essayMarks: {},
+      dailyTasks: {},   // { 'YYYY-MM-DD': { newDone, reviewDone, wrongClear } }
+      reviewCards: [],  // 复盘本卡片
+      nextReviewId: 1,
       streak: { current: 0, best: 0, last: '', total: 0 }
     };
   }
@@ -80,6 +93,9 @@
       s.customWords = Array.isArray(s.customWords) ? s.customWords : [];
       s.nextCustomId = Number(s.nextCustomId) || 900000;
       s.essayMarks = (s.essayMarks && typeof s.essayMarks === 'object') ? s.essayMarks : {};
+      s.dailyTasks = (s.dailyTasks && typeof s.dailyTasks === 'object') ? s.dailyTasks : {};
+      s.reviewCards = Array.isArray(s.reviewCards) ? s.reviewCards : [];
+      s.nextReviewId = Number(s.nextReviewId) || (s.reviewCards.reduce(function (m, c) { return Math.max(m, Number(c.id) || 0); }, 0) + 1);
       s.streak = Object.assign(base.streak, s.streak || {});
       s.createdAt = s.createdAt || base.createdAt;
       return s;
@@ -266,6 +282,8 @@
       rec.interval = 10;
       rec.due = now + 10 * 60000;
       d.wrong += 1;
+      // 出错的单词自动进入复盘本
+      addWordReviewCard(id);
     } else {
       rec.correct += 1;
       rec.reps += 1;
@@ -388,7 +406,16 @@
 
   function queueForScope(scope, limit, group) {
     var n = limit || 99999;
-    if (scope === 'new') return newQueue(n, group);
+    if (scope === 'new') {
+      var q = newQueue(n, group);
+      if (state.settings.freqFirst) {
+        q.sort(function (a, b) {
+          var fa = Number(wordById(a).f) || 0, fb = Number(wordById(b).f) || 0;
+          return fb - fa;
+        });
+      }
+      return q;
+    }
     if (scope === 'due') return dueQueue(n, group);
     if (scope === 'custom') return WORDS.filter(isCustom).map(function (w) { return w.id; }).slice(0, n);
     var field = scope === 'unfamiliar' ? 'unfamiliar' : scope === 'wrong' ? 'wrongMarked' : scope === 'star' ? 'star' : null;
@@ -481,6 +508,168 @@
     };
   }
 
+  /* ---------- 考试倒计时 ---------- */
+
+  function parseDateKey(key) {
+    var p = String(key || '').split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  /* 距目标日期还有几天（按自然日计算，0=今天，负数=已过） */
+  function daysUntil(key) {
+    var target = parseDateKey(key);
+    if (!target) return null;
+    var now = new Date();
+    var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((target.getTime() - todayStart.getTime()) / DAY);
+  }
+
+  function countdown() {
+    var st = state.settings;
+    var examDays = daysUntil(st.examDate);
+    var cetDays = daysUntil(st.cetDate);
+    var items = [];
+    if (examDays !== null) items.push({ key: 'exam', name: st.examName || '考研初试', date: st.examDate, days: examDays });
+    if (cetDays !== null) items.push({ key: 'cet', name: st.cetName || '英语六级', date: st.cetDate, days: cetDays });
+    items.sort(function (a, b) { return a.days - b.days; });
+    return items;
+  }
+
+  /* ---------- 每日任务勾选 ---------- */
+
+  var DAILY_TASK_KEYS = ['newDone', 'reviewDone', 'wrongClear'];
+
+  function dailyTasks(key) {
+    key = key || dateKey();
+    var row = state.dailyTasks[key];
+    if (!row) {
+      row = {};
+      DAILY_TASK_KEYS.forEach(function (k) { row[k] = false; });
+    }
+    return row;
+  }
+
+  function toggleDailyTask(name, key) {
+    if (DAILY_TASK_KEYS.indexOf(name) < 0) return dailyTasks(key);
+    key = key || dateKey();
+    if (!state.dailyTasks[key]) {
+      state.dailyTasks[key] = {};
+      DAILY_TASK_KEYS.forEach(function (k) { state.dailyTasks[key][k] = false; });
+    }
+    state.dailyTasks[key][name] = !state.dailyTasks[key][name];
+    save();
+    return state.dailyTasks[key];
+  }
+
+  /* ---------- 复盘本：把错误变成可复习卡片 ---------- */
+
+  /* data: { type:'word'|'essay'|'reading', refId, title, front, back, source } */
+  function addReviewCard(data) {
+    if (!data) return null;
+    var id = Number(state.nextReviewId) || 1;
+    state.nextReviewId = id + 1;
+    var card = {
+      id: id,
+      type: data.type || 'note',
+      refId: data.refId || '',
+      title: String(data.title || '复盘卡片'),
+      front: String(data.front || ''),
+      back: String(data.back || ''),
+      source: String(data.source || ''),
+      createdAt: Date.now(),
+      due: 0,          // 0 表示随时可复习
+      level: 0,
+      reps: 0,
+      known: 0,
+      unknown: 0,
+      last: 0,
+      archived: false
+    };
+    state.reviewCards.unshift(card);
+    save();
+    return card;
+  }
+
+  /* 从出错的单词生成复盘卡片（同一词只保留一张，已存在的则更新来源时间） */
+  function addWordReviewCard(id) {
+    var w = wordById(Number(id));
+    if (!w) return null;
+    var existing = state.reviewCards.filter(function (c) {
+      return c.type === 'word' && String(c.refId) === String(w.id);
+    })[0];
+    if (existing) {
+      existing.level = 0;
+      existing.due = 0;
+      existing.last = 0;
+      save();
+      return existing;
+    }
+    return addReviewCard({
+      type: 'word',
+      refId: w.id,
+      title: w.w + ' · ' + (w.short || ''),
+      front: w.w + (w.p ? ' ' + w.p : ''),
+      back: (w.m || '') + (w.e ? '\n例：' + w.e : ''),
+      source: '单词复习出错'
+    });
+  }
+
+  function reviewCards() { return state.reviewCards.slice(); }
+
+  function reviewCardById(id) {
+    id = Number(id);
+    return state.reviewCards.filter(function (c) { return c.id === id; })[0] || null;
+  }
+
+  function removeReviewCard(id) {
+    id = Number(id);
+    var before = state.reviewCards.length;
+    state.reviewCards = state.reviewCards.filter(function (c) { return c.id !== id; });
+    if (state.reviewCards.length !== before) { save(); return true; }
+    return false;
+  }
+
+  function gradeReviewCard(id, known) {
+    var card = reviewCardById(id);
+    if (!card) return null;
+    card.last = Date.now();
+    card.reps += 1;
+    if (known) {
+      card.known += 1;
+      card.level = Math.min(5, card.level + 1);
+      var gaps = [0, 1440, 4320, 10080, 20160, 43200]; // 分钟：1天/3天/7天/14天/30天
+      card.due = card.level >= 5 ? 0 : card.last + gaps[card.level] * 60000;
+      if (card.level >= 5) card.due = 0;
+    } else {
+      card.unknown += 1;
+      card.level = 0;
+      card.due = 0; // 立即再复习
+    }
+    save();
+    return card;
+  }
+
+  function reviewCardsDue() {
+    var now = Date.now();
+    return state.reviewCards.filter(function (c) {
+      return !c.archived && (!c.due || c.due <= now);
+    });
+  }
+
+  function reviewStats() {
+    var list = state.reviewCards;
+    var typeCount = { word: 0, essay: 0, reading: 0, note: 0 };
+    list.forEach(function (c) { typeCount[c.type] = (typeCount[c.type] || 0) + 1; });
+    return {
+      total: list.length,
+      due: reviewCardsDue().length,
+      mastered: list.filter(function (c) { return c.level >= 5; }).length,
+      typeCount: typeCount
+    };
+  }
+
   function exportData() {
     return JSON.stringify({ exportedAt: new Date().toISOString(), state: state }, null, 2);
   }
@@ -490,9 +679,15 @@
     var s = obj && obj.state ? obj.state : obj;
     if (!s || s.v !== 1 || typeof s.records !== 'object') throw new Error('文件格式不正确');
     state = s;
+    var base = defaultState();
+    state.settings = Object.assign(base.settings, state.settings || {});
     state.customWords = Array.isArray(state.customWords) ? state.customWords : [];
     state.nextCustomId = Number(state.nextCustomId) || 900000;
     state.essayMarks = (state.essayMarks && typeof state.essayMarks === 'object') ? state.essayMarks : {};
+    state.dailyTasks = (state.dailyTasks && typeof state.dailyTasks === 'object') ? state.dailyTasks : {};
+    state.reviewCards = Array.isArray(state.reviewCards) ? state.reviewCards : [];
+    state.nextReviewId = Number(state.nextReviewId) || (state.reviewCards.reduce(function (m, c) { return Math.max(m, Number(c.id) || 0); }, 0) + 1);
+    state.streak = Object.assign(base.streak, state.streak || {});
     rebuildIndex();
     save();
     return true;
@@ -719,6 +914,20 @@
     RATINGS: RATINGS,
     settings: function () { return state.settings; },
     setSetting: function (k, v) { state.settings[k] = v; save(); },
+    defaults: { examDate: DEFAULT_EXAM_DATE, cetDate: DEFAULT_CET_DATE },
+    countdown: countdown,
+    daysUntil: daysUntil,
+    dailyTasks: dailyTasks,
+    toggleDailyTask: toggleDailyTask,
+    DAILY_TASK_KEYS: DAILY_TASK_KEYS,
+    addReviewCard: addReviewCard,
+    addWordReviewCard: addWordReviewCard,
+    reviewCards: reviewCards,
+    reviewCardById: reviewCardById,
+    removeReviewCard: removeReviewCard,
+    gradeReviewCard: gradeReviewCard,
+    reviewCardsDue: reviewCardsDue,
+    reviewStats: reviewStats,
     state: function () { return state; },
     subscribe: function (fn) { listeners.push(fn); },
     record: record,
