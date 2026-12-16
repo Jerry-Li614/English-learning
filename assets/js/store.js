@@ -75,6 +75,11 @@
       dailyTasks: {},   // { 'YYYY-MM-DD': { newDone, reviewDone, wrongClear } }
       reviewCards: [],  // 复盘本卡片
       nextReviewId: 1,
+      /* 阶段化新学：阶段游标 + 进行中的会话（均持久化，刷新/关闭后能续接）
+       * cursor = 当前阶段起始的词库索引；阶段号 = floor(cursor / dailyNew) + 1 */
+      newProgress: { cursor: 0, lastDate: '' },
+      newSession: null,   // 进行中/最近一次的新学会话快照
+      newSkipped: {},     // { [wordId]: true } 跳阶段时跳过的词（供展示，不再作为新词出现）
       streak: { current: 0, best: 0, last: '', total: 0 }
     };
   }
@@ -96,6 +101,10 @@
       s.dailyTasks = (s.dailyTasks && typeof s.dailyTasks === 'object') ? s.dailyTasks : {};
       s.reviewCards = Array.isArray(s.reviewCards) ? s.reviewCards : [];
       s.nextReviewId = Number(s.nextReviewId) || (s.reviewCards.reduce(function (m, c) { return Math.max(m, Number(c.id) || 0); }, 0) + 1);
+      s.newProgress = Object.assign(base.newProgress, s.newProgress || {});
+      s.newProgress.cursor = Number(s.newProgress.cursor) || 0;
+      s.newSession = (s.newSession && typeof s.newSession === 'object' && Array.isArray(s.newSession.queue)) ? s.newSession : null;
+      s.newSkipped = (s.newSkipped && typeof s.newSkipped === 'object') ? s.newSkipped : {};
       s.streak = Object.assign(base.streak, s.streak || {});
       s.createdAt = s.createdAt || base.createdAt;
       return s;
@@ -423,6 +432,136 @@
     return filteredQueue(field, group).slice(0, n);
   }
 
+  /* ---------- 阶段化新学 ---------- */
+  /* 阶段 = 词库中连续 dailyNew 个词的一个切片；阶段游标 cursor 指向当前阶段起始索引。
+   * 进度（游标、会话）持久化在 localStorage，刷新/关闭后从中断处续接。 */
+
+  function stageSize() { return Math.max(1, Number(state.settings.dailyNew) || 20); }
+
+  /* 当前阶段信息；start 是阶段在 WORDS 中的起始索引，end 是结束索引（不含） */
+  function stageInfo() {
+    var size = stageSize();
+    var raw = Number(state.newProgress.cursor) || 0;
+    if (raw < 0) raw = 0;
+    if (raw > WORDS.length) raw = WORDS.length;
+    var stage = Math.floor(raw / size) + 1;
+    var start = Math.min(WORDS.length, Math.floor(raw / size) * size);
+    var end = Math.min(WORDS.length, start + size);
+    var remainingIds = [];
+    var done = 0;
+    for (var i = start; i < end; i++) {
+      var w = WORDS[i];
+      if (isNewWord(w) && !state.newSkipped[w.id]) remainingIds.push(w.id);
+      else done++;
+    }
+    return {
+      size: size, stage: stage, start: start, end: end,
+      total: end - start, done: done, remaining: remainingIds.length,
+      ids: remainingIds, cursor: start
+    };
+  }
+
+  /* 兼容旧数据：若当前阶段已全部学过/跳过，则把游标顺延到还有新词的阶段。
+   * 幂等；在启动与开始新学时调用，避免阶段号停在已完成的旧阶段。 */
+  function syncStageCursor() {
+    var size = stageSize();
+    var moved = false;
+    for (var guard = 0; guard < Math.ceil(WORDS.length / size) + 1; guard++) {
+      var info = stageInfo();
+      if (info.remaining > 0 || info.start >= WORDS.length) break;
+      state.newProgress.cursor = Math.min(WORDS.length, info.start + size);
+      moved = true;
+    }
+    if (moved) save();
+    return stageInfo();
+  }
+
+  /* 当前阶段尚未学过、且未被跳过的词 id 队列（可高频优先） */
+  function stageQueue() {
+    var info = syncStageCursor();
+    var ids = info.ids.slice();
+    if (state.settings.freqFirst) {
+      ids.sort(function (a, b) {
+        var fa = Number(wordById(a).f) || 0, fb = Number(wordById(b).f) || 0;
+        return fb - fa;
+      });
+    }
+    return ids;
+  }
+
+  /* 完成当前阶段：游标推进到本阶段末尾（下一阶段起点，仍是 size 的整数倍） */
+  function completeStage(stage, stageStart) {
+    var info = stageInfo();
+    // 会话所属阶段已过期时不推进（阶段大小 dailyNew 改变可能导致边界变化）
+    if (stage && stageStart !== undefined && Number(stageStart) !== info.start) return info;
+    if (stage && stageStart === undefined && info.stage !== stage) return info;
+    var next = Math.min(WORDS.length, info.start + info.size);
+    state.newProgress.cursor = next;
+    state.newProgress.lastDate = dateKey();
+    save();
+    return stageInfo();
+  }
+
+  /* 提前跳到下一阶段：把本阶段剩余未学的词记为「已跳过」，游标推进到下一阶段 */
+  function skipToNextStage() {
+    var info = stageInfo();
+    info.ids.forEach(function (id) { state.newSkipped[id] = true; });
+    state.newProgress.cursor = Math.min(WORDS.length, info.start + info.size);
+    state.newProgress.lastDate = dateKey();
+    save();
+    return stageInfo();
+  }
+
+  /* 把跳过的词重新放回新学队列（清空跳过标记） */
+  function rejoinSkipped() {
+    var n = Object.keys(state.newSkipped).length;
+    state.newSkipped = {};
+    save();
+    return n;
+  }
+
+  function skippedCount() { return Object.keys(state.newSkipped).length; }
+
+  /* 会话快照：进行中的新学会话完整保存在 state.newSession */
+  function saveNewSession(session) {
+    if (!session) state.newSession = null;
+    else {
+      state.newSession = {
+        mode: session.mode || 'new',
+        stage: session.stage || 0,
+        stageStart: session.stageStart || 0,
+        queue: (session.queue || []).slice(),
+        idx: Number(session.idx) || 0,
+        flipped: !!session.flipped,
+        results: (session.results || []).slice(),
+        startedAt: Number(session.startedAt) || Date.now(),
+        finished: !!session.finished,
+        scope: session.scope || 'new'
+      };
+      state.newProgress.lastDate = dateKey();
+    }
+    save();
+  }
+
+  function getNewSession() {
+    var s = state.newSession;
+    if (!s || !Array.isArray(s.queue) || s.finished) return null;
+    return s;
+  }
+
+  function clearNewSession() { state.newSession = null; save(); }
+
+  function stageStats() {
+    var info = stageInfo();
+    return {
+      stage: info.stage, size: info.size,
+      done: info.done, remaining: info.remaining, total: info.total,
+      skipped: skippedCount(),
+      lastDate: state.newProgress.lastDate,
+      hasSession: !!getNewSession()
+    };
+  }
+
   /* ---------- 统计 ---------- */
 
   function counts() {
@@ -687,6 +826,10 @@
     state.dailyTasks = (state.dailyTasks && typeof state.dailyTasks === 'object') ? state.dailyTasks : {};
     state.reviewCards = Array.isArray(state.reviewCards) ? state.reviewCards : [];
     state.nextReviewId = Number(state.nextReviewId) || (state.reviewCards.reduce(function (m, c) { return Math.max(m, Number(c.id) || 0); }, 0) + 1);
+    state.newProgress = Object.assign(base.newProgress, state.newProgress || {});
+    state.newProgress.cursor = Number(state.newProgress.cursor) || 0;
+    state.newSession = (state.newSession && typeof state.newSession === 'object' && Array.isArray(state.newSession.queue)) ? state.newSession : null;
+    state.newSkipped = (state.newSkipped && typeof state.newSkipped === 'object') ? state.newSkipped : {};
     state.streak = Object.assign(base.streak, state.streak || {});
     rebuildIndex();
     save();
@@ -942,6 +1085,18 @@
     dueQueue: dueQueue,
     filteredQueue: filteredQueue,
     queueForScope: queueForScope,
+    stageSize: stageSize,
+    stageInfo: stageInfo,
+    syncStageCursor: syncStageCursor,
+    stageQueue: stageQueue,
+    completeStage: completeStage,
+    skipToNextStage: skipToNextStage,
+    rejoinSkipped: rejoinSkipped,
+    skippedCount: skippedCount,
+    saveNewSession: saveNewSession,
+    getNewSession: getNewSession,
+    clearNewSession: clearNewSession,
+    stageStats: stageStats,
     counts: counts,
     groupStats: groupStats,
     dayStats: dayStats,

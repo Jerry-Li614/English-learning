@@ -848,3 +848,23 @@ mark.essay-hl {
   .root-word { flex: 1 1 100%; }
   .form-row label { min-width: 100%; }
 }
+
+/* ============ 阶段化新学：进度继承与阶段推进 ============ */
+.stage-card { background: linear-gradient(135deg, var(--primary-soft), var(--card)); border: 1px solid var(--primary-soft); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.stage-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.stage-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff; border-radius: 20px; padding: 4px 12px; font-weight: 700; font-size: 13px; }
+.stage-badge .icon { width: 15px; height: 15px; }
+.stage-meta { font-size: 12px; color: var(--muted); }
+.stage-card .progress { height: 7px; background: var(--line); border-radius: 6px; overflow: hidden; }
+.stage-card .progress i { display: block; height: 100%; background: var(--primary); border-radius: 6px; transition: width .3s; }
+.stage-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 9px; }
+.stage-foot .muted { font-size: 11px; }
+.stage-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.stage-skipped { margin-top: 9px; font-size: 11px; color: var(--muted); }
+.stage-skipped .link { color: var(--primary); }
+.session-bar .icon-btn[title] { color: var(--primary); }
+@media (max-width: 560px) {
+  .stage-card { padding: 12px 14px; }
+  .stage-foot { flex-direction: column; align-items: flex-start; }
+  .stage-actions { width: 100%; }
+}

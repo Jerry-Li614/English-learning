@@ -360,17 +360,20 @@
       groupsHtml.push('<button class="mini-group" data-action="group" data-group="' + g + '"><span>第 ' + g + ' 组</span><div class="progress"><i style="width:' + gs.percent + '%"></i></div><small>' + gs.learned + '/' + gs.total + '</small></button>');
     }
     var cdHtml = countdownHtml();
+    var stageInfoHome = S.syncStageCursor();
+    var hasResume = !!(ui.session && !ui.session.finished && ui.session.scope === 'new');
     return header('学习总览', '黄昏聆听者专属考研英语复习 · 六级 + 考研词汇与真题打分') +
       cdHtml +
+      stageProgressHtml() +
       '<section class="hero card">' +
         '<div class="hero-copy"><span class="eyebrow">今日目标</span>' +
         (slog ? '<blockquote class="hero-slogan" id="heroSlogan"><p class="slogan-en">“' + esc(slog.en) + '”</p><span class="slogan-zh">' + esc(slog.zh) + '</span></blockquote>' : '') +
         '<h1>把每一个词，变成你的词。</h1>' +
         '<p>词库共 ' + c.total + ' 词 · 已学习 ' + c.learned + ' 词 · 连续打卡 ' + S.state().streak.current + ' 天</p>' +
         '<div class="hero-actions">' +
-          '<button class="btn primary" data-action="start" data-scope="new">' + icon('study') + '开始新学<span class="btn-count">' + Math.min(p.newLeft, p.newTarget) + '</span></button>' +
+          '<button class="btn primary" data-action="start" data-scope="new"' + (stageInfoHome.remaining ? '' : ' disabled') + '>' + icon('study') + '开始新学<span class="btn-count">' + stageInfoHome.remaining + '</span></button>' +
           '<button class="btn secondary" data-action="start" data-scope="due">' + icon('review') + '复习待办<span class="btn-count">' + p.reviewDue + '</span></button>' +
-          (ui.session && !ui.session.finished ? '<button class="btn ghost" data-action="resume">' + icon('right') + '继续上次</button>' : '') +
+          (hasResume ? '<button class="btn ghost" data-action="resume-stage">' + icon('right') + '继续上次（第 ' + (Number(ui.session.idx) + 1) + ' 词）</button>' : '') +
         '</div></div>' +
         ring(learnedPct, 148, 13, 'var(--primary)', learnedPct + '%', '总进度') +
       '</section>' +
@@ -497,6 +500,26 @@
       icon('star') + '<span>' + (on ? '已收藏' : '收藏') + '</span></button>';
   }
 
+  /* 阶段进度条：显示第 N 阶段、本阶段已学/总数、累计已跳过 */
+  function stageProgressHtml() {
+    var info = S.syncStageCursor();
+    var st = S.stageStats();
+    var percent = pct(info.done, info.total);
+    var saved = S.getNewSession();
+    var resume = saved && saved.queue && saved.idx < saved.queue.length;
+    return '<section class="stage-card">' +
+      '<div class="stage-head"><span class="stage-badge">' + icon('layers') + '第 ' + info.stage + ' 阶段</span>' +
+      '<span class="stage-meta">本阶段 ' + info.done + '/' + info.total + ' 词 · 每阶段 ' + info.size + ' 词</span></div>' +
+      '<div class="progress"><i style="width:' + percent + '%"></i></div>' +
+      '<div class="stage-foot"><span class="muted">进度自动保存，随时从中断处继续。阶段大小由「每日新词目标」决定。</span>' +
+      '<span class="stage-actions">' +
+        (resume ? '<button class="btn tiny primary" data-action="resume-stage">' + icon('right') + '继续上次（第 ' + (Number(saved.idx) + 1) + ' 词）</button>' : '') +
+        '<button class="btn tiny ghost" data-action="stage-next">' + icon('flag') + '提前进入下一阶段</button>' +
+      '</span></div>' +
+      (st.skipped ? '<div class="stage-skipped">已跳过 ' + st.skipped + ' 词，可 <button class="link" data-action="stage-rejoin">重新放回新学队列</button></div>' : '') +
+      '</section>';
+  }
+
   function sessionView(mode) {
     var s = ui.session;
     if (!s || s.mode !== mode) {
@@ -505,18 +528,21 @@
       var p = S.plan();
       var num = isNew ? Math.min(p.newLeft, p.newTarget) : isStar ? S.counts().star : p.reviewDue;
       var title = isNew ? '学习新词' : isStar ? '星标单词' : '间隔复习';
-      var sub = isNew ? '按考试优先级学习尚未接触的单词' : isStar ? '集中学习你在词卡上收藏的单词' : '到期单词按记忆紧迫度排序';
-      var lead = isNew ? '准备学习 ' + num + ' 个新词' : isStar ? (num ? '有 ' + num + ' 个星标单词可以学习' : '还没有星标单词') : '有 ' + num + ' 个单词等待复习';
-      var desc = isNew ? '看词 → 回想 → 翻面 → 按熟悉度评分。系统会根据评分安排下次复习。'
+      var sub = isNew ? '按阶段推进，进度自动保存，下次从中断处继续' : isStar ? '集中学习你在词卡上收藏的单词' : '到期单词按记忆紧迫度排序';
+      var info = isNew ? S.syncStageCursor() : null;
+      var lead = isNew ? '第 ' + info.stage + ' 阶段 · 本阶段还有 ' + info.remaining + ' 词' : isStar ? (num ? '有 ' + num + ' 个星标单词可以学习' : '还没有星标单词') : '有 ' + num + ' 个单词等待复习';
+      var desc = isNew ? '看词 → 回想 → 翻面 → 按熟悉度评分。每个词评完都会自动保存，刷新或关闭后再进来可从中断的那张卡继续；想多背可提前进入下一阶段。'
         : isStar ? '词卡会显示每个单词在考试中的出现频率，评分后仍按间隔重复安排复习。'
         : '先自行回忆释义，再翻面核对，评分会重新计算记忆间隔。';
       return header(title, sub) +
+        (isNew ? stageProgressHtml() : '') +
         '<section class="card launch">' + icon(isNew ? 'study' : isStar ? 'star' : 'review', 'big') +
         '<h3>' + lead + '</h3>' +
         '<p>' + desc + '</p>' +
         freqLegendHtml() +
         '<div class="launch-actions">' +
-          '<button class="btn primary" data-action="start" data-scope="' + (isNew ? 'new' : isStar ? 'star' : 'due') + '"' + (isStar && !num ? ' disabled' : '') + '>' + icon('right') + (isNew ? '开始学习' : isStar ? '开始学习星标词' : '开始复习') + '</button>' +
+          '<button class="btn primary" data-action="start" data-scope="' + (isNew ? 'new' : isStar ? 'star' : 'due') + '"' + ((isStar && !num) || (isNew && !info.remaining) ? ' disabled' : '') + '>' + icon('right') + (isNew ? '开始本阶段' : isStar ? '开始学习星标词' : '开始复习') + '</button>' +
+          (isNew ? '<button class="btn ghost" data-action="stage-next">' + icon('flag') + '提前进入下一阶段</button>' : '') +
           (isNew ? '<button class="btn ghost" data-action="nav" data-route="groups">按分组学习</button>' : '') +
           (isStar ? '<button class="btn ghost" data-action="nav" data-route="stars">管理星标单词</button>' : '') +
         '</div></section>';
@@ -529,13 +555,45 @@
   function viewReview() { return sessionView('due'); }
 
   function startSession(scope, group) {
-    var limit = scope === 'new' ? Math.max(1, Number(S.settings().dailyNew) || 20) : 0;
-    var queue = S.queueForScope(scope, limit, group || null);
-    if (!queue.length) { toast(scope === 'new' ? '今日新词已完成，明天继续吧' : scope === 'star' ? '还没有星标单词，先在词卡上点「收藏」吧' : '暂时没有到期单词'); return; }
+    var queue, stage = 0, stageStart = 0;
+    if (scope === 'new') {
+      // 阶段化新学：优先续接已保存的未完成会话，否则从当前阶段起点开始
+      var saved = S.getNewSession();
+      if (saved && saved.queue && saved.idx < saved.queue.length) {
+        ui.session = {
+          mode: 'new', scope: 'new', group: null,
+          stage: Number(saved.stage) || 0, stageStart: Number(saved.stageStart) || 0,
+          queue: saved.queue.slice(), idx: Number(saved.idx) || 0,
+          flipped: !!saved.flipped, startedAt: Number(saved.startedAt) || Date.now(),
+          results: (saved.results || []).slice(), finished: false
+        };
+        ui.clozeRevealed = false;
+        if (route() !== 'study') go('study'); else render();
+        return;
+      }
+      var info = S.syncStageCursor();
+      queue = info.ids.slice();
+      if (S.settings().freqFirst) {
+        queue.sort(function (a, b) {
+          var fa = Number(S.wordById(a).f) || 0, fb = Number(S.wordById(b).f) || 0;
+          return fb - fa;
+        });
+      }
+      stage = info.stage; stageStart = info.start;
+    } else {
+      var limit = 0;
+      queue = S.queueForScope(scope, limit, group || null);
+    }
+    if (!queue.length) {
+      toast(scope === 'new' ? '当前阶段的新词已学完，点「提前进入下一阶段」继续往下背' : scope === 'star' ? '还没有星标单词，先在词卡上点「收藏」吧' : '暂时没有到期单词');
+      return;
+    }
     ui.session = {
-      mode: scope, scope: scope, group: group || null, queue: queue, idx: 0,
+      mode: scope, scope: scope, stage: stage, stageStart: stageStart,
+      group: group || null, queue: queue, idx: 0,
       flipped: false, startedAt: Date.now(), results: [], finished: false
     };
+    if (scope === 'new') S.saveNewSession(ui.session);
     var target = scope === 'new' ? 'study' : scope === 'star' ? 'stars' : 'review';
     if (route() !== target) go(target);
     else render();
@@ -587,10 +645,11 @@
     if (!w) { s.finished = true; return sessionSummary(mode); }
     var rec = S.record(w.id) || { level: 0 };
     var total = s.queue.length;
-    var label = s.scope === 'custom-list' ? (s.label || '专题学习') : s.group === 'custom' ? '个人词库' : (s.group ? '第 ' + s.group + ' 组' : (mode === 'new' ? '新词' : mode === 'star' ? '星标词' : '复习'));
-    return header(mode === 'new' ? '学习新词' : mode === 'star' ? '星标单词' : '间隔复习', label + ' · 按 ' + (S.settings().autoSpeak ? '自动朗读' : '点击喇叭朗读')) +
+    var label = s.scope === 'custom-list' ? (s.label || '专题学习') : s.group === 'custom' ? '个人词库' : (s.group ? '第 ' + s.group + ' 组' : (s.scope === 'new' && s.stage ? '第 ' + s.stage + ' 阶段' : mode === 'new' ? '新词' : mode === 'star' ? '星标词' : '复习'));
+    return header(mode === 'new' ? '学习新词' : mode === 'star' ? '星标单词' : '间隔复习', label + ' · 进度已自动保存 · ' + (S.settings().autoSpeak ? '自动朗读' : '点击喇叭朗读')) +
       '<div class="session-bar"><button class="icon-btn" data-action="nav" data-route="' + (mode === 'new' ? 'study' : mode === 'star' ? 'stars' : 'review') + '">' + icon('left') + '</button>' +
-      '<div class="progress grow"><i style="width:' + pct(s.idx, total) + '%"></i></div><span>' + (s.idx + 1) + ' / ' + total + '</span></div>' +
+      '<div class="progress grow"><i style="width:' + pct(s.idx, total) + '%"></i></div><span>' + (s.idx + 1) + ' / ' + total + '</span>' +
+      (s.scope === 'new' ? '<button class="icon-btn" data-action="stage-next" title="提前进入下一阶段">' + icon('flag') + '</button>' : '') + '</div>' +
       '<div class="card-stage">' +
         '<div class="flashcard' + (s.flipped ? ' flipped' : '') + '" data-action="flip">' +
           '<div class="flashcard-inner">' +
@@ -625,11 +684,15 @@
     var total = s.results.length;
     var good = s.results.filter(function (r) { return r >= 2; }).length;
     var acc = pct(good, total);
-    return header('学习完成', mode === 'new' ? '新词学习小结' : mode === 'star' ? '星标词复习小结' : '复习小结') +
+    var isStage = s.scope === 'new' && s.stage;
+    var nextStage = isStage ? (s.stage + 1) : 0;
+    return header(isStage ? '阶段完成' : '学习完成', isStage ? ('第 ' + s.stage + ' 阶段 · 已达标') : mode === 'new' ? '新词学习小结' : mode === 'star' ? '星标词复习小结' : '复习小结') +
       '<section class="card summary">' + ring(acc, 150, 13, 'var(--primary)', acc + '%', '掌握率') +
         '<div><h3>本次共 ' + total + ' 词</h3><p>认识 / 简单 ' + good + ' 词，需再巩固 ' + (total - good) + ' 词</p>' +
+        (isStage ? '<p class="muted small">今日目标已达成。想多背可以直接进入下一阶段，进度同样会自动保存。</p>' : '') +
         '<div class="summary-actions">' +
-          (mode === 'star' ? '<button class="btn primary" data-action="clear-session">返回星标单词</button>' : '<button class="btn primary" data-action="start" data-scope="due">复习错词与到期词</button>') +
+          (isStage ? '<button class="btn primary" data-action="stage-continue">' + icon('right') + '继续第 ' + nextStage + ' 阶段（多背）</button>' : '') +
+          (mode === 'star' ? '<button class="btn primary" data-action="clear-session">返回星标单词</button>' : '<button class="btn ghost" data-action="start" data-scope="due">复习错词与到期词</button>') +
           '<button class="btn ghost" data-action="nav" data-route="home">返回首页</button>' +
         '</div></div></section>';
   }
@@ -648,8 +711,11 @@
     ui.clozeRevealed = false;
     if (s.idx >= s.queue.length) {
       s.finished = true;
-      S.finishSession({ mode: s.mode, count: s.queue.length, accuracy: pct(s.results.filter(function (x) { return x >= 2; }).length, s.results.length), minutes: Math.max(1, Math.round((Date.now() - s.startedAt) / 60000)), scope: s.group === 'custom' ? '个人词库' : (s.group ? '第' + s.group + '组' : '全部') });
+      S.finishSession({ mode: s.mode, count: s.queue.length, accuracy: pct(s.results.filter(function (x) { return x >= 2; }).length, s.results.length), minutes: Math.max(1, Math.round((Date.now() - s.startedAt) / 60000)), scope: s.group === 'custom' ? '个人词库' : (s.group ? '第' + s.group + '组' : '阶段 ' + (s.stage || 1)) });
+      // 阶段完成：推进游标；保留已完成的会话快照用于结算页
+      if (s.scope === 'new' && s.stage) S.completeStage(s.stage, s.stageStart);
     }
+    if (s.scope === 'new') S.saveNewSession(s);
     render();
   }
 
@@ -1846,7 +1912,29 @@
     var scope = t.getAttribute('data-scope');
     if (a === 'nav') { if (t.getAttribute('data-route') === 'home' && route() === 'home') pickSlogan(); go(t.getAttribute('data-route')); return; }
     if (a === 'start') { startSession(scope, t.getAttribute('data-group') ? Number(t.getAttribute('data-group')) : null); return; }
-    if (a === 'resume') { go(ui.session.mode === 'new' ? 'study' : 'review'); return; }
+    if (a === 'resume' || a === 'resume-stage') {
+      if (ui.session && !ui.session.finished) go(ui.session.mode === 'new' ? 'study' : 'review');
+      else if (a === 'resume-stage') startSession('new');
+      return;
+    }
+    /* 阶段化新学：提前进入下一阶段 */
+    if (a === 'stage-next') {
+      var inSession = ui.session && !ui.session.finished && ui.session.scope === 'new';
+      var msg = inSession
+        ? '提前进入下一阶段？本阶段剩余的词会被跳过（之后可在阶段卡片里重新放回），当前这张卡不会计入本阶段。继续吗？'
+        : '提前进入下一阶段？当前阶段剩余未学的词会被跳过，继续吗？';
+      if (!global.confirm(msg)) return;
+      S.skipToNextStage();
+      ui.session = null;
+      ui.clozeRevealed = false;
+      S.clearNewSession();
+      S.syncStageCursor();
+      if (route() !== 'study') go('study');
+      else render();
+      toast('已进入下一阶段，进度已保存');
+      return;
+    }
+    if (a === 'stage-rejoin') { var rn = S.rejoinSkipped(); render(); toast(rn ? '已把 ' + rn + ' 个词重新放回新学队列' : '没有可恢复的跳过词'); return; }
     if (a === 'flip') { if (ui.session && !ui.session.finished) { ui.session.flipped = !ui.session.flipped; ui.clozeRevealed = false; render(); } return; }
     if (a === 'rate') { doRate(Number(t.getAttribute('data-r'))); return; }
     if (a === 'cloze-reveal') { e.stopPropagation(); ui.clozeRevealed = true; render(); return; }
@@ -1979,6 +2067,12 @@
     if (a === 'personal-quiz') { ui.quiz = null; ui.quizScope = 'custom'; go('quiz'); return; }
     if (a === 'star-quiz') { ui.quiz = null; ui.quizScope = 'star'; go('quiz'); return; }
     if (a === 'clear-session') { ui.session = null; render(); return; }
+    if (a === 'stage-continue') {
+      ui.session = null; ui.clozeRevealed = false;
+      S.syncStageCursor();
+      startSession('new');
+      return;
+    }
     if (a === 'dict-level') { ui.dictLevel = t.getAttribute('data-level') || 'all'; render(); return; }
 
     /* 词根串记 */
@@ -2140,7 +2234,21 @@
 
   global.addEventListener('hashchange', render);
 
-  /* 启动 */
+  /* 启动：恢复上次中断的新学会话（含当前卡片位置与翻面状态） */
+  function restoreSession() {
+    var saved = S.getNewSession();
+    if (!saved) { ui.session = null; return; }
+    ui.session = {
+      mode: saved.mode || 'new', scope: saved.scope || 'new',
+      stage: Number(saved.stage) || 0, stageStart: Number(saved.stageStart) || 0,
+      group: saved.group || null, label: saved.label || '',
+      queue: saved.queue.slice(), idx: Number(saved.idx) || 0,
+      flipped: !!saved.flipped, startedAt: Number(saved.startedAt) || Date.now(),
+      results: (saved.results || []).slice(), finished: false
+    };
+    ui.clozeRevealed = false;
+  }
+  restoreSession();
   setTheme(S.settings().theme === 'dark' ? 'dark' : 'light');
   render();
 
