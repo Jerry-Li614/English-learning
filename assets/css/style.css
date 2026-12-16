@@ -868,3 +868,58 @@ mark.essay-hl {
   .stage-foot { flex-direction: column; align-items: flex-start; }
   .stage-actions { width: 100%; }
 }
+
+/* ============ 复习总览：待复习词分组 + 逐组练习测试 ============ */
+.empty-review { text-align: center; padding: 34px 20px; }
+.empty-review > .icon { width: 46px; height: 46px; color: var(--primary); }
+.empty-review h3 { margin: 12px 0 6px; }
+.empty-review p { color: var(--muted); margin: 0 0 14px; }
+.empty-review .launch-actions { justify-content: center; }
+.review-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.review-stat { text-align: center; padding: 4px 0; }
+.review-stat strong { display: block; font-size: 24px; line-height: 1.2; color: var(--primary); }
+.review-stat span { font-size: 11px; color: var(--muted); }
+.review-settings { margin-bottom: 16px; }
+.review-size-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.review-size-row > strong { font-size: 13px; white-space: nowrap; }
+.review-size-row .chip-row { margin: 0; }
+.review-size-custom { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.review-size-custom input { width: 86px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); border-radius: 9px; padding: 7px 10px; outline: none; }
+.review-size-custom input:focus { border-color: var(--primary); }
+.review-type-grid { grid-template-columns: repeat(5, 1fr); }
+.review-type-grid .type-card { padding: 11px; }
+.review-type-grid .type-card strong { font-size: 12px; }
+.review-type-grid .type-card small { font-size: 10px; }
+.review-settings-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.review-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.review-group-card { margin: 0; padding: 15px 16px; }
+.review-group-card.done { border-color: var(--secondary-soft); }
+.review-group-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 9px; }
+.review-group-head > div { display: flex; align-items: baseline; gap: 8px; }
+.review-group-head strong { font-size: 14px; }
+.review-group-count { font-size: 11px; color: var(--muted); }
+.review-group-status { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); background: var(--card-2); border: 1px solid var(--line); border-radius: 20px; padding: 2px 9px; }
+.review-group-status.done { color: var(--secondary); background: var(--secondary-soft); border-color: transparent; }
+.review-group-status .icon { width: 13px; height: 13px; }
+.review-group-card .progress { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; }
+.review-group-card .progress i { display: block; height: 100%; background: var(--primary); border-radius: 6px; transition: width .3s; }
+.review-group-card.done .progress i { background: var(--secondary); }
+.review-group-words { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; max-height: 168px; overflow-y: auto; }
+.review-word-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card-2); border: 1px solid var(--line); border-radius: 9px; padding: 5px 9px; color: var(--text); cursor: pointer; font-size: 12px; transition: .15s; }
+.review-word-chip:hover { border-color: var(--primary); }
+.review-word { font-weight: 700; }
+.review-meaning { color: var(--muted); font-size: 11px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.review-word-chip .freq-badge { font-size: 9px; padding: 1px 6px; }
+.review-group-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.review-group-foot .muted { font-size: 11px; }
+@media (max-width: 900px) {
+  .review-type-grid { grid-template-columns: repeat(3, 1fr); }
+  .review-groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .review-summary { grid-template-columns: repeat(2, 1fr); }
+  .review-type-grid { grid-template-columns: repeat(2, 1fr); }
+  .review-size-custom { flex-wrap: wrap; }
+}
+
+.review-size-custom .btn { flex: none; }

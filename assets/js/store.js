@@ -64,7 +64,7 @@
         dailyNew: 20, autoSpeak: false, accent: 'en-US', theme: 'light',
         examDate: DEFAULT_EXAM_DATE, examName: '考研初试',
         cetDate: DEFAULT_CET_DATE, cetName: '英语六级',
-        freqFirst: false, clozeMode: false
+        freqFirst: false, clozeMode: false, reviewGroupSize: 20
       },
       records: {},
       days: {},
@@ -80,6 +80,8 @@
       newProgress: { cursor: 0, lastDate: '' },
       newSession: null,   // 进行中/最近一次的新学会话快照
       newSkipped: {},     // { [wordId]: true } 跳阶段时跳过的词（供展示，不再作为新词出现）
+      /* 复习计划：待复习词快照 + 按组拆分 + 每组练习结果 */
+      reviewPlan: null,   // { ids, groupSize, types, groups:[{ids,done,correct,total}], createdAt, updatedAt }
       streak: { current: 0, best: 0, last: '', total: 0 }
     };
   }
@@ -105,6 +107,8 @@
       s.newProgress.cursor = Number(s.newProgress.cursor) || 0;
       s.newSession = (s.newSession && typeof s.newSession === 'object' && Array.isArray(s.newSession.queue)) ? s.newSession : null;
       s.newSkipped = (s.newSkipped && typeof s.newSkipped === 'object') ? s.newSkipped : {};
+      s.settings.reviewGroupSize = sanitizeGroupSize(s.settings.reviewGroupSize);
+      s.reviewPlan = normalizeReviewPlan(s.reviewPlan);
       s.streak = Object.assign(base.streak, s.streak || {});
       s.createdAt = s.createdAt || base.createdAt;
       return s;
@@ -562,6 +566,198 @@
     };
   }
 
+  /* ---------- 复习计划：总览 + 按组练习测试 ---------- */
+  /* reviewPlan 是本次复习的待复习词快照，按 reviewGroupSize 切成若干组。
+   * 每组用「练习测试」题型逐组测，结果按词记录，因此调整组大小后可保留已测结果。 */
+
+  var VALID_REVIEW_TYPES = ['meaning', 'word', 'cloze', 'spell', 'listen'];
+
+  function sanitizeGroupSize(n) {
+    n = Number(n);
+    if (!isFinite(n) || n < 1) n = 20;
+    return Math.max(1, Math.min(200, Math.round(n)));
+  }
+
+  function normalizeTypes(types) {
+    if (!Array.isArray(types)) return ['meaning', 'word'];
+    var out = [];
+    types.forEach(function (t) {
+      if (VALID_REVIEW_TYPES.indexOf(t) >= 0 && out.indexOf(t) < 0) out.push(t);
+    });
+    return out.length ? out : ['meaning', 'word'];
+  }
+
+  /* 按新组大小重新切分，并沿用旧组里按词保存的作答结果 */
+  function chunkGroups(ids, size, oldGroups) {
+    var outcomes = {};
+    var attempts = {};
+    var finished = {};
+    (oldGroups || []).forEach(function (g) {
+      if (!g || !Array.isArray(g.ids)) return;
+      var o = g.outcomes || {};
+      var att = Number(g.attempts) || 0;
+      g.ids.forEach(function (id) {
+        if (Object.prototype.hasOwnProperty.call(o, id)) outcomes[id] = !!o[id];
+        if (att) attempts[id] = Math.max(attempts[id] || 0, att);
+        if (g.done && g.finishedAt) finished[id] = Number(g.finishedAt) || 0;
+      });
+    });
+    var out = [];
+    for (var i = 0; i < ids.length; i += size) {
+      var chunk = ids.slice(i, i + size);
+      var groupOutcomes = {};
+      var correct = 0, tested = 0, maxAttempts = 0, lastFinished = 0;
+      chunk.forEach(function (id) {
+        if (Object.prototype.hasOwnProperty.call(outcomes, id)) {
+          groupOutcomes[id] = outcomes[id];
+          tested++;
+          if (outcomes[id]) correct++;
+        }
+        maxAttempts = Math.max(maxAttempts, attempts[id] || 0);
+        lastFinished = Math.max(lastFinished, finished[id] || 0);
+      });
+      var done = tested === chunk.length;
+      out.push({
+        ids: chunk,
+        outcomes: groupOutcomes,
+        tested: tested,
+        correct: correct,
+        total: chunk.length,
+        done: done,
+        attempts: maxAttempts,
+        finishedAt: done ? lastFinished : 0
+      });
+    }
+    return out;
+  }
+
+  function normalizeReviewPlan(p) {
+    if (!p || typeof p !== 'object' || !Array.isArray(p.ids)) return null;
+    var ids = [], seen = {};
+    p.ids.forEach(function (id) {
+      id = Number(id);
+      if (id && !seen[id]) { seen[id] = 1; ids.push(id); }
+    });
+    var size = sanitizeGroupSize(p.groupSize);
+    return {
+      ids: ids,
+      groupSize: size,
+      types: normalizeTypes(p.types),
+      groups: chunkGroups(ids, size, Array.isArray(p.groups) ? p.groups : []),
+      createdAt: Number(p.createdAt) || Date.now(),
+      updatedAt: Number(p.updatedAt) || Date.now()
+    };
+  }
+
+  function reviewGroupSize() { return sanitizeGroupSize(state.settings.reviewGroupSize); }
+
+  function setReviewGroupSize(n) {
+    var size = sanitizeGroupSize(n);
+    state.settings.reviewGroupSize = size;
+    if (state.reviewPlan) {
+      state.reviewPlan.groupSize = size;
+      state.reviewPlan.groups = chunkGroups(state.reviewPlan.ids, size, state.reviewPlan.groups);
+      state.reviewPlan.updatedAt = Date.now();
+    }
+    save();
+    return size;
+  }
+
+  /* 生成/重新生成本次复习总览：默认取全部到期词，可显式传 ids */
+  function buildReviewPlan(opts) {
+    opts = opts || {};
+    var ids = Array.isArray(opts.ids) ? opts.ids.slice() : dueQueue(0);
+    var seen = {}, clean = [];
+    ids.forEach(function (id) {
+      id = Number(id);
+      if (id && !seen[id]) { seen[id] = 1; clean.push(id); }
+    });
+    var size = sanitizeGroupSize(opts.groupSize === undefined ? reviewGroupSize() : opts.groupSize);
+    state.settings.reviewGroupSize = size;
+    state.reviewPlan = {
+      ids: clean,
+      groupSize: size,
+      types: normalizeTypes(opts.types),
+      groups: chunkGroups(clean, size, []),
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    };
+    save();
+    return state.reviewPlan;
+  }
+
+  function getReviewPlan() {
+    var plan = state.reviewPlan;
+    if (!plan) return null;
+    // 自定义词被删除后，清理失效 id 并重新切组
+    var valid = plan.ids.filter(function (id) { return !!BY_ID[id]; });
+    if (valid.length !== plan.ids.length) {
+      plan.ids = valid;
+      plan.groups = chunkGroups(valid, plan.groupSize, plan.groups);
+      plan.updatedAt = Date.now();
+      save();
+    }
+    return plan;
+  }
+
+  function setReviewPlanTypes(types) {
+    var plan = state.reviewPlan;
+    if (!plan) return null;
+    plan.types = normalizeTypes(types);
+    plan.updatedAt = Date.now();
+    save();
+    return plan;
+  }
+
+  /* 记录一组的测试结果：results = [{ id, ok }] */
+  function recordReviewGroupResult(index, results) {
+    var plan = state.reviewPlan;
+    if (!plan || !plan.groups[index]) return null;
+    var g = plan.groups[index];
+    var answered = {};
+    (results || []).forEach(function (r) {
+      if (r && r.id !== undefined) answered[Number(r.id)] = !!r.ok;
+    });
+    var outcomes = {};
+    var correct = 0;
+    g.ids.forEach(function (id) {
+      // 未作答（中途退出）按错误计入，避免整组被误标为完成
+      outcomes[id] = !!answered[id];
+      if (outcomes[id]) correct++;
+    });
+    g.outcomes = outcomes;
+    g.tested = g.ids.length;
+    g.correct = correct;
+    g.total = g.ids.length;
+    g.done = true;
+    g.attempts = (Number(g.attempts) || 0) + 1;
+    g.finishedAt = Date.now();
+    plan.updatedAt = Date.now();
+    save();
+    return g;
+  }
+
+  function clearReviewPlan() { state.reviewPlan = null; save(); }
+
+  function reviewPlanStats() {
+    var plan = getReviewPlan();
+    if (!plan) return { total: 0, groups: 0, doneGroups: 0, tested: 0, correct: 0, accuracy: 0 };
+    var tested = 0, correct = 0, doneGroups = 0;
+    plan.groups.forEach(function (g) {
+      if (g.done) doneGroups++;
+      tested += Number(g.tested) || 0;
+      correct += Number(g.correct) || 0;
+    });
+    return {
+      total: plan.ids.length,
+      groups: plan.groups.length,
+      doneGroups: doneGroups,
+      tested: tested,
+      correct: correct,
+      accuracy: tested ? Math.round(correct / tested * 100) : 0
+    };
+  }
+
   /* ---------- 统计 ---------- */
 
   function counts() {
@@ -830,6 +1026,8 @@
     state.newProgress.cursor = Number(state.newProgress.cursor) || 0;
     state.newSession = (state.newSession && typeof state.newSession === 'object' && Array.isArray(state.newSession.queue)) ? state.newSession : null;
     state.newSkipped = (state.newSkipped && typeof state.newSkipped === 'object') ? state.newSkipped : {};
+    state.settings.reviewGroupSize = sanitizeGroupSize(state.settings.reviewGroupSize);
+    state.reviewPlan = normalizeReviewPlan(state.reviewPlan);
     state.streak = Object.assign(base.streak, state.streak || {});
     rebuildIndex();
     save();
@@ -1097,6 +1295,14 @@
     getNewSession: getNewSession,
     clearNewSession: clearNewSession,
     stageStats: stageStats,
+    reviewGroupSize: reviewGroupSize,
+    setReviewGroupSize: setReviewGroupSize,
+    buildReviewPlan: buildReviewPlan,
+    getReviewPlan: getReviewPlan,
+    setReviewPlanTypes: setReviewPlanTypes,
+    recordReviewGroupResult: recordReviewGroupResult,
+    clearReviewPlan: clearReviewPlan,
+    reviewPlanStats: reviewPlanStats,
     counts: counts,
     groupStats: groupStats,
     dayStats: dayStats,

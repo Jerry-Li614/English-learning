@@ -323,7 +323,7 @@
     v.innerHTML = (views[r] || viewHome)();
     v.scrollTop = 0;
     doc.documentElement.scrollTop = 0;
-    if (r === 'study' || r === 'review') bindSessionAutoSpeak();
+    if (r === 'study' || r === 'stars') bindSessionAutoSpeak();
     if (global.ScoreDesk && r.indexOf('grading') === 0) {
       var sName = r === 'grading' ? 'writing' : r === 'grading-item' ? 'item' : r === 'grading-versions' ? 'versions' : r === 'grading-reading' ? 'reading' : r === 'grading-read' ? 'read' : 'stats';
       global.ScoreDesk.afterRender(sName, (r === 'grading-item' || r === 'grading-read') ? hashParam('id') : '');
@@ -372,7 +372,7 @@
         '<p>词库共 ' + c.total + ' 词 · 已学习 ' + c.learned + ' 词 · 连续打卡 ' + S.state().streak.current + ' 天</p>' +
         '<div class="hero-actions">' +
           '<button class="btn primary" data-action="start" data-scope="new"' + (stageInfoHome.remaining ? '' : ' disabled') + '>' + icon('study') + '开始新学<span class="btn-count">' + stageInfoHome.remaining + '</span></button>' +
-          '<button class="btn secondary" data-action="start" data-scope="due">' + icon('review') + '复习待办<span class="btn-count">' + p.reviewDue + '</span></button>' +
+          '<button class="btn secondary" data-action="review-start">' + icon('review') + '复习待办<span class="btn-count">' + p.reviewDue + '</span></button>' +
           (hasResume ? '<button class="btn ghost" data-action="resume-stage">' + icon('right') + '继续上次（第 ' + (Number(ui.session.idx) + 1) + ' 词）</button>' : '') +
         '</div></div>' +
         ring(learnedPct, 148, 13, 'var(--primary)', learnedPct + '%', '总进度') +
@@ -552,7 +552,117 @@
   }
 
   function viewStudy() { return sessionView('new'); }
-  function viewReview() { return sessionView('due'); }
+
+  /* ---------------- 复习总览：主要复习模式 ---------------- */
+  /* 进入复习先生成/读取本次待复习词总览，按可调整的组大小切分，
+   * 再用现有练习测试题型逐组测试。 */
+
+  function ensureReviewPlan() {
+    var plan = S.getReviewPlan();
+    if (plan) return plan;
+    var ids = S.dueQueue(0);
+    if (!ids.length) return null;
+    return S.buildReviewPlan({ ids: ids });
+  }
+
+  function reviewTypeGrid(plan) {
+    var types = plan ? plan.types : ui.quizTypes;
+    return '<div class="type-grid review-type-grid">' + QUIZ_TYPES.map(function (t) {
+      var on = types.indexOf(t.key) >= 0;
+      return '<button class="type-card' + (on ? ' on' : '') + '" data-action="review-type" data-type="' + t.key + '">' +
+        '<span class="type-check">' + (on ? icon('check') : '') + '</span><strong>' + t.name + '</strong><small>' + t.desc + '</small></button>';
+    }).join('') + '</div>';
+  }
+
+  function viewReview() {
+    var plan = ensureReviewPlan();
+    if (!plan || !plan.ids.length) {
+      return header('间隔复习', '先生成总览，再按组用练习测试复习') +
+        '<section class="card empty-review">' + icon('review') +
+        '<h3>当前没有到期单词</h3>' +
+        '<p>到期词已全部复习完。也可以直接用其他范围生成一份复习总览。</p>' +
+        freqLegendHtml() +
+        '<div class="launch-actions">' +
+        '<button class="btn secondary" data-action="review-build" data-scope="all">' + icon('quiz') + '用全部词库生成总览</button>' +
+        '<button class="btn ghost" data-action="review-build" data-scope="wrong">用错词本生成总览</button>' +
+        '<button class="btn ghost" data-action="nav" data-route="study">去学习新词</button>' +
+        '</div></section>';
+    }
+    var st = S.reviewPlanStats();
+    var size = S.reviewGroupSize();
+    return header('间隔复习', '本次共 ' + st.total + ' 个待复习词 · 按组用练习测试逐个完成') +
+      '<section class="card review-summary">' +
+        '<div class="review-stat"><strong>' + st.total + '</strong><span>待复习词</span></div>' +
+        '<div class="review-stat"><strong>' + st.groups + '</strong><span>分组数</span></div>' +
+        '<div class="review-stat"><strong>' + st.doneGroups + '/' + st.groups + '</strong><span>已完成组</span></div>' +
+        '<div class="review-stat"><strong>' + st.accuracy + '%</strong><span>本轮正确率</span></div>' +
+      '</section>' +
+      '<section class="card review-settings">' +
+        '<div class="card-head"><h3>复习设置</h3><span class="muted">调整后立即重新分组，已测结果会保留</span></div>' +
+        '<div class="review-size-row"><strong>每组词数</strong><div class="chip-row">' +
+        [5, 10, 15, 20, 30, 50].map(function (n) {
+          return '<button class="filter-chip' + (size === n ? ' on' : '') + '" data-action="review-group-size" data-size="' + n + '">' + n + ' 词/组</button>';
+        }).join('') + '</div></div>' +
+        '<div class="review-size-custom"><span>自定义</span>' +
+          '<input id="reviewGroupSizeInput" type="number" min="1" max="200" value="' + size + '" aria-label="每组词数" />' +
+          '<button class="btn tiny secondary" data-action="review-size-custom">' + icon('check') + '应用</button>' +
+        '</div>' +
+        '<div class="card-head spaced"><h3>题型（可多选，轮流出题）</h3></div>' +
+        reviewTypeGrid(plan) +
+        '<div class="review-settings-actions">' +
+          '<button class="btn tiny ghost" data-action="review-build" data-scope="due">' + icon('reset') + '按当前到期词重新生成</button>' +
+          '<button class="btn tiny ghost" data-action="review-clear">清空总览</button>' +
+        '</div>' +
+      '</section>' +
+      freqLegendHtml() +
+      '<div class="review-groups">' + plan.groups.map(function (g, i) {
+        var status = g.done
+          ? '<span class="review-group-status done">' + icon('check') + '已完成 · ' + pct(g.correct, g.total) + '%</span>'
+          : (g.tested ? '<span class="review-group-status">部分完成 ' + g.tested + '/' + g.total + '</span>'
+                      : '<span class="review-group-status">未开始</span>');
+        return '<section class="card review-group-card' + (g.done ? ' done' : '') + '">' +
+          '<div class="review-group-head"><div><strong>第 ' + (i + 1) + ' 组</strong><span class="review-group-count">' + g.total + ' 词</span></div>' + status + '</div>' +
+          '<div class="progress"><i style="width:' + pct(g.tested, g.total) + '%"></i></div>' +
+          '<div class="review-group-words">' + g.ids.map(function (id) {
+            var w = S.wordById(id);
+            if (!w) return '';
+            return '<button class="review-word-chip" data-action="open-word" data-id="' + id + '" title="点开查看词卡">' +
+              '<span class="review-word">' + esc(w.w) + '</span><span class="review-meaning">' + esc(w.short) + '</span>' + freqBadgeHtml(w) + '</button>';
+          }).join('') + '</div>' +
+          '<div class="review-group-foot"><span class="muted">' +
+            (g.done ? '答对 ' + g.correct + '/' + g.total + ' · 已测 ' + g.attempts + ' 次' : '用练习测试逐词检验，答错自动进生词本') +
+            '</span><button class="btn tiny ' + (g.done ? 'secondary' : 'primary') + '" data-action="review-group-start" data-index="' + i + '">' +
+            icon('quiz') + (g.done ? '重新测试' : '开始测试') + '</button></div>' +
+          '</section>';
+      }).join('') + '</div>';
+  }
+
+  function buildReviewPlanByScope(scope) {
+    var ids = scope === 'all' ? S.WORDS.map(function (w) { return w.id; }) : S.queueForScope(scope, 0);
+    if (!ids.length) { toast('该范围内暂无单词'); return; }
+    S.buildReviewPlan({ ids: ids });
+    ui.quiz = null;
+    go('review');
+  }
+
+  function startReviewGroup(index) {
+    var plan = S.getReviewPlan();
+    if (!plan || !plan.groups[index]) { toast('复习总览已清空'); go('review'); return; }
+    var group = plan.groups[index];
+    var ids = group.ids.filter(function (id) { return !!S.wordById(id); });
+    if (!ids.length) { toast('这一组没有可用单词'); return; }
+    for (var i = ids.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), tmp = ids[i];
+      ids[i] = ids[j]; ids[j] = tmp;
+    }
+    var types = plan.types.length ? plan.types : ['meaning'];
+    ui.quiz = {
+      questions: ids.map(function (id, i) { return buildQuestion(id, types[i % types.length]); }),
+      idx: 0, picked: -1, answerState: null, results: [], finished: false, startedAt: Date.now(),
+      source: 'review', groupIndex: index
+    };
+    go('quiz');
+  }
 
   function startSession(scope, group) {
     var queue, stage = 0, stageStart = 0;
@@ -692,7 +802,7 @@
         (isStage ? '<p class="muted small">今日目标已达成。想多背可以直接进入下一阶段，进度同样会自动保存。</p>' : '') +
         '<div class="summary-actions">' +
           (isStage ? '<button class="btn primary" data-action="stage-continue">' + icon('right') + '继续第 ' + nextStage + ' 阶段（多背）</button>' : '') +
-          (mode === 'star' ? '<button class="btn primary" data-action="clear-session">返回星标单词</button>' : '<button class="btn ghost" data-action="start" data-scope="due">复习错词与到期词</button>') +
+          (mode === 'star' ? '<button class="btn primary" data-action="clear-session">返回星标单词</button>' : '<button class="btn ghost" data-action="review-start">复习错词与到期词</button>') +
           '<button class="btn ghost" data-action="nav" data-route="home">返回首页</button>' +
         '</div></div></section>';
   }
@@ -736,8 +846,9 @@
 
   function viewQuiz() {
     var q = ui.quiz;
-    if (!q || q.finished) return quizSetup();
+    if (!q) return quizSetup();
     if (q.idx >= q.questions.length) return quizResult();
+    if (q.finished) return quizSetup();
     return quizQuestion();
   }
 
@@ -893,7 +1004,10 @@
     q.answerState = null;
     if (q.idx >= q.questions.length) {
       q.finished = true;
-      S.finishSession({ mode: 'quiz', count: q.results.length, accuracy: pct(q.results.filter(function (r) { return r.ok; }).length, q.results.length), minutes: Math.max(1, Math.round((Date.now() - q.startedAt) / 60000)), scope: '测试' });
+      if (q.source === 'review' && q.groupIndex !== undefined) {
+        S.recordReviewGroupResult(q.groupIndex, q.results);
+      }
+      S.finishSession({ mode: 'quiz', count: q.results.length, accuracy: pct(q.results.filter(function (r) { return r.ok; }).length, q.results.length), minutes: Math.max(1, Math.round((Date.now() - q.startedAt) / 60000)), scope: q.source === 'review' ? '复习第 ' + (q.groupIndex + 1) + ' 组' : '测试' });
     }
     render();
     if (q.idx < q.questions.length) {
@@ -909,11 +1023,27 @@
     var q = ui.quiz;
     var right = q.results.filter(function (r) { return r.ok; }).length;
     var wrong = q.results.filter(function (r) { return !r.ok; });
-    return header('测试完成', '答错的词已自动加入生词本与错词本') +
+    var isReview = q.source === 'review';
+    var nextIndex = -1;
+    if (isReview) {
+      var plan = S.getReviewPlan();
+      if (plan) {
+        for (var i = 0; i < plan.groups.length; i++) {
+          if (!plan.groups[i].done && i !== q.groupIndex) { nextIndex = i; break; }
+        }
+      }
+    }
+    var actions = isReview
+      ? '<button class="btn primary" data-action="nav" data-route="review">返回复习总览</button>' +
+        '<button class="btn secondary" data-action="review-group-start" data-index="' + q.groupIndex + '">重测本组</button>' +
+        (nextIndex >= 0 ? '<button class="btn ghost" data-action="review-group-start" data-index="' + nextIndex + '">直接开始下一组</button>' : '')
+      : '<button class="btn primary" data-action="quiz-again">再来一组</button><button class="btn ghost" data-action="nav" data-route="home">返回首页</button>';
+    return header(isReview ? '第 ' + (q.groupIndex + 1) + ' 组复习完成' : '测试完成',
+      isReview ? '本组成绩已记录到复习总览' : '答错的词已自动加入生词本与错词本') +
       '<section class="card summary">' + ring(pct(right, q.results.length), 150, 13, 'var(--primary)', right + '/' + q.results.length, '答对题数') +
       '<div><h3>' + (right === q.results.length ? '全部正确，继续保持！' : '再巩固 ' + wrong.length + ' 个词就完美了') + '</h3>' +
       '<p>正确率 ' + pct(right, q.results.length) + '% · 用时约 ' + Math.max(1, Math.round((Date.now() - q.startedAt) / 60000)) + ' 分钟</p>' +
-      '<div class="summary-actions"><button class="btn primary" data-action="quiz-again">再来一组</button><button class="btn ghost" data-action="nav" data-route="home">返回首页</button></div></div></section>' +
+      '<div class="summary-actions">' + actions + '</div></div></section>' +
       (wrong.length ? '<section class="card"><div class="card-head"><h3>错题回顾</h3></div><div class="word-list">' + wrong.slice(0, 20).map(function (r) {
         var w = S.wordById(r.id);
         return '<button class="word-row" data-action="open-word" data-id="' + w.id + '"><div><strong>' + esc(w.w) + '</strong><span>' + esc(w.short) + '</span></div>' + icon('right') + '</button>';
@@ -1813,7 +1943,7 @@
     return header('复习计划', '根据遗忘曲线自动安排每日任务') +
       '<section class="card plan-hero"><div><span class="eyebrow">今日计划</span><h3>' + (p.newLeft > 0 ? '新学 ' + p.newLeft + ' 词' : '新学任务已完成') + ' · 复习 ' + p.reviewDue + ' 词</h3>' +
       '<p>设置中的每日新词目标为 ' + p.newTarget + ' 词；到期单词会自动进入复习队列。</p>' +
-      '<div class="hero-actions"><button class="btn primary" data-action="start" data-scope="new">开始新学</button><button class="btn secondary" data-action="start" data-scope="due">开始复习</button></div></div>' +
+      '<div class="hero-actions"><button class="btn primary" data-action="start" data-scope="new">开始新学</button><button class="btn secondary" data-action="review-start">开始复习</button></div></div>' +
       ring(pct(p.newDone, p.newTarget), 130, 12, 'var(--primary)', p.newDone + '/' + p.newTarget, '今日新学') + '</section>' +
       '<div class="two-col">' +
         '<section class="card"><div class="card-head"><h3>未来 7 天到期量</h3></div>' + barChart(days) + '</section>' +
@@ -1966,14 +2096,53 @@
     if (a === 'quiz-count') { ui.quizCount = Number(t.getAttribute('data-count')); render(); return; }
     if (a === 'quiz-start') { startQuiz(); return; }
     if (a === 'quiz-again') { ui.quiz = null; render(); return; }
-    if (a === 'quiz-quit') { ui.quiz = null; go('quiz'); return; }
+    if (a === 'quiz-quit') {
+      var fromReview = ui.quiz && ui.quiz.source === 'review';
+      ui.quiz = null;
+      go(fromReview ? 'review' : 'quiz');
+      return;
+    }
     if (a === 'quiz-option') { answerQuiz(Number(t.getAttribute('data-i')), true); return; }
     if (a === 'quiz-next') { nextQuiz(); return; }
+    /* 复习总览：所有「开始复习」入口先进入总览，再按组测试 */
+    if (a === 'review-start') { ui.quiz = null; go('review'); return; }
+    if (a === 'review-build') { buildReviewPlanByScope(scope || 'due'); return; }
+    if (a === 'review-clear') { S.clearReviewPlan(); ui.quiz = null; go('review'); toast('复习总览已清空'); return; }
+    if (a === 'review-group-size') { S.setReviewGroupSize(Number(t.getAttribute('data-size'))); render(); return; }
+    if (a === 'review-size-custom') {
+      var input = doc.getElementById('reviewGroupSizeInput');
+      var val = input ? Number(input.value) : 0;
+      if (!val || val < 1) { toast('请输入 1–200 之间的组大小'); return; }
+      S.setReviewGroupSize(val);
+      render();
+      toast('已设为每组 ' + S.reviewGroupSize() + ' 词');
+      return;
+    }
+    if (a === 'review-type') {
+      var rty = t.getAttribute('data-type');
+      var plan = S.getReviewPlan();
+      if (!plan) { toast('请先生成复习总览'); return; }
+      var rix = plan.types.indexOf(rty);
+      var nextTypes = plan.types.slice();
+      if (rix >= 0) nextTypes.splice(rix, 1); else nextTypes.push(rty);
+      S.setReviewPlanTypes(nextTypes);
+      render();
+      return;
+    }
+    if (a === 'review-group-start') { startReviewGroup(Number(t.getAttribute('data-index'))); return; }
     if (a === 'group-filter') { ui.groupFilter = t.getAttribute('data-filter'); ui.groupPage = 1; render(); return; }
     if (a === 'group-more') { ui.groupPage += 1; render(); return; }
     if (a === 'group') { var g = Number(t.getAttribute('data-group')); ui.session = null; ui.groupFilter = 'all'; go('groups'); return; }
     if (a === 'group-study') { startSession('new', Number(t.getAttribute('data-group'))); return; }
-    if (a === 'group-review') { startSession('due', Number(t.getAttribute('data-group'))); return; }
+    if (a === 'group-review') {
+      var rg = Number(t.getAttribute('data-group'));
+      var rids = S.queueForScope('due', 0, rg);
+      if (!rids.length) { toast('本组没有到期单词'); return; }
+      S.buildReviewPlan({ ids: rids });
+      ui.quiz = null;
+      go('review');
+      return;
+    }
     if (a === 'group-quiz') { groupQuiz(Number(t.getAttribute('data-group'))); return; }
     if (a === 'book-tab') { ui.bookTab = t.getAttribute('data-tab'); render(); setTimeout(function () { var el = doc.getElementById('bookSearch'); if (el && ui.bookQuery) el.focus(); }, 0); return; }
     if (a === 'open-dictionary') { go('dictionary'); return; }
@@ -2063,7 +2232,14 @@
       return;
     }
     if (a === 'personal-study') { startSession('new', 'custom'); return; }
-    if (a === 'personal-review') { startSession('due', 'custom'); return; }
+    if (a === 'personal-review') {
+      var prIds = S.queueForScope('due', 0, 'custom');
+      if (!prIds.length) { toast('个人词库暂无到期单词'); return; }
+      S.buildReviewPlan({ ids: prIds });
+      ui.quiz = null;
+      go('review');
+      return;
+    }
     if (a === 'personal-quiz') { ui.quiz = null; ui.quizScope = 'custom'; go('quiz'); return; }
     if (a === 'star-quiz') { ui.quiz = null; ui.quizScope = 'star'; go('quiz'); return; }
     if (a === 'clear-session') { ui.session = null; render(); return; }
