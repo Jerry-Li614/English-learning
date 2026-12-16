@@ -1,0 +1,136 @@
+# 六级作文 21-28
+@@ cet6-21 | cet6
+TITLE: The Importance of Critical Thinking
+TITLEZH: 批判性思维的重要性
+TOPIC: 思维与学习
+EN: In an age when information floods our screens every day, critical thinking has become an essential skill rather than a luxury. It enables us to distinguish truth from falsehood and to make sound judgments instead of following others blindly.
+EN: Critical thinking begins with a questioning attitude. When we read a piece of news or hear a bold claim, we should ask where the information comes from, whether the evidence is reliable and whether other explanations exist. Moreover, we ought to listen to different voices with an open mind, because examining opposing views helps us avoid one-sided conclusions. In class, students who dare to challenge authority and raise reasonable doubts often gain a deeper understanding.
+EN: Of course, being critical does not mean rejecting everything or doubting for the sake of doubt. It means thinking independently on the basis of facts and logic. Therefore, we should cultivate the habit of reading widely, comparing sources and reflecting on our own biases. Only in this way can we stay clear-headed in a noisy world.
+ZH: 在信息每天都铺满屏幕的时代，批判性思维已成为一项必备技能，而非奢侈品。它让我们能够明辨是非，做出明智的判断，而不是盲目从众。
+ZH: 批判性思维始于一种质疑的态度。当我们读到一条新闻或听到一个大胆的论断时，应当追问信息来源何处、证据是否可靠、是否还存在其他解释。此外，我们应以开放的心态倾听不同的声音，因为审视对立观点有助于我们避免片面的结论。在课堂上，敢于挑战权威、提出合理疑问的学生往往能获得更深入的理解。
+ZH: 当然，批判并不意味着否定一切，也不是为了怀疑而怀疑。它意味着在事实和逻辑的基础上独立思考。因此，我们应当培养广泛阅读、比较信息来源、反思自身偏见的习惯。唯有如此，我们才能在喧嚣的世界中保持清醒的头脑。
+TIP: critical thinking || 批判性思维
+TIP: distinguish truth from falsehood || 明辨是非
+TIP: following others blindly || 盲目从众
+TIP: questioning attitude || 质疑的态度
+TIP: one-sided conclusions || 片面的结论
+TIP: thinking independently || 独立思考
+
+@@ cet6-22 | cet6
+TITLE: Building Cultural Confidence
+TITLEZH: 树立文化自信
+TOPIC: 文化与传承
+EN: With the rapid development of China's economy, cultural confidence has become an increasingly hot topic among young people. As a nation with a long history, we have every reason to be proud of our traditional culture.
+EN: Cultural confidence does not mean closing our doors to the outside world. On the contrary, it means understanding and cherishing our own heritage first, and then sharing it with others in an open manner. In recent years, many young people have fallen in love with traditional costumes, classical poetry and intangible cultural heritage. Some of them even bring these elements to social media, where they attract millions of viewers at home and abroad. Their enthusiasm shows that tradition can be stylish and relevant today.
+EN: As college students, we can build cultural confidence by reading classics, visiting museums and learning about folk arts. More importantly, we should treat foreign cultures with respect while staying firm in our own identity. Only when we know who we are can we stand confidently in the world.
+ZH: 随着中国经济的快速发展，文化自信已成为年轻人中越来越热门的话题。作为一个拥有悠久历史的国家，我们完全有理由为自己的传统文化感到自豪。
+ZH: 文化自信并不意味着对外界关上门。相反，它意味着先理解并珍视自己的遗产，再以开放的方式与他人分享。近年来，许多年轻人爱上了传统服饰、古典诗词和非物质文化遗产，有些人甚至把这些元素带到社交媒体上，吸引了海内外数百万观众。他们的热情表明，传统在今天也可以时尚而有生命力。
+ZH: 作为大学生，我们可以通过阅读经典、参观博物馆、了解民间艺术来树立文化自信。更重要的是，我们应在尊重外国文化的同时坚定自己的身份认同。只有知道自己是谁，我们才能自信地屹立于世界。
+TIP: cultural confidence || 文化自信
+TIP: every reason to || 完全有理由
+TIP: On the contrary || 相反
+TIP: intangible cultural heritage || 非物质文化遗产
+TIP: foreign cultures || 外国文化
+TIP: staying firm in || 坚定于
+
+@@ cet6-23 | cet6
+TITLE: Living a Low-Carbon Life
+TITLEZH: 过低碳生活
+TOPIC: 环保与生活
+EN: Global warming and environmental pollution have sounded an alarm for all of us. Living a low-carbon life is no longer a slogan but an urgent responsibility for every citizen.
+EN: Actually, a low-carbon lifestyle can be practiced in many small ways. We can save electricity by turning off lights when leaving a room, and save water by taking shorter showers. Instead of driving to nearby places, we may walk or ride a shared bike, which is both healthy and eco-friendly. We can also bring our own shopping bags and refuse disposable tableware. Though these actions seem tiny, they add up to a significant reduction in carbon emissions.
+EN: Some people argue that individual efforts are too small to make a difference. However, if millions of people change their habits, the impact will be enormous. Let us start from ourselves and from today, and pass the green lifestyle on to our families and friends. A cleaner planet depends on the choices we make every day.
+ZH: 全球变暖和环境污染已经为我们所有人敲响了警钟。过低碳生活不再是一句口号，而是每个公民紧迫的责任。
+ZH: 其实，低碳生活方式可以通过许多小事来践行。离开房间时随手关灯可以省电，缩短淋浴时间可以节水。去附近的地方不必开车，我们可以步行或骑共享单车，这既健康又环保。我们还可以自带购物袋，拒绝一次性餐具。这些行动看似微小，累积起来却能显著减少碳排放。
+ZH: 有人认为个人努力太渺小，起不了作用。然而，如果千千万万的人都改变习惯，其影响将是巨大的。让我们从自己做起、从今天做起，把绿色生活方式传递给家人和朋友。更清洁的地球取决于我们每天做出的选择。
+TIP: low-carbon life || 低碳生活
+TIP: urgent responsibility || 紧迫的责任
+TIP: eco-friendly || 环保的
+TIP: disposable tableware || 一次性餐具
+TIP: add up to || 累积成
+TIP: carbon emissions || 碳排放
+
+@@ cet6-24 | cet6
+TITLE: The Value of Honesty
+TITLEZH: 诚信的价值
+TOPIC: 品德与人际
+EN: Honesty is one of the traditional virtues of the Chinese nation and the foundation of a harmonious society. Without honesty, trust between people would collapse and cooperation would become impossible.
+EN: In daily life, honesty can be seen in many details. Students should be honest in exams and never cheat to get high scores. Businessmen should keep their promises and never sell fake goods. Friends should be sincere with each other instead of telling lies. Although a lie may bring temporary benefits, it will eventually damage one's reputation. Once trust is lost, it is extremely difficult to rebuild.
+EN: In contrast, an honest person may sometimes suffer a small loss, but he wins the respect of others and a clear conscience. As the saying goes, honesty is the best policy. Therefore, we should cultivate honesty from an early age, be true to ourselves and others, and let integrity shine in every corner of society.
+ZH: 诚信是中华民族的传统美德之一，也是和谐社会的基石。没有诚信，人与人之间的信任就会崩塌，合作也将无从谈起。
+ZH: 在日常生活中，诚信体现在许多细节里。学生应在考试中诚实作答，绝不为拿高分而作弊。商人应信守承诺，绝不售卖假货。朋友之间应真诚相待，而不是说谎。谎言也许能带来暂时的好处，但最终会损害一个人的名声。信任一旦失去，就极难重建。
+ZH: 相反，诚实的人有时可能会吃一点小亏，但他赢得了他人的尊重和问心无愧。俗话说，诚实为上策。因此，我们应从小培养诚信，对自己和他人真诚，让诚信在社会每个角落闪光。
+TIP: traditional virtues || 传统美德
+TIP: keep their promises || 信守承诺
+TIP: temporary benefits || 暂时的好处
+TIP: damage one's reputation || 损害名声
+TIP: clear conscience || 问心无愧
+TIP: honesty is the best policy || 诚实为上策
+
+@@ cet6-25 | cet6
+TITLE: The Art of Communication
+TITLEZH: 沟通的艺术
+TOPIC: 人际与沟通
+EN: In a world where everyone is connected by smartphones, many people still find it difficult to communicate well. Effective communication is an art that affects our study, work and personal relationships.
+EN: Good communication starts with listening. When others are talking, we should listen patiently instead of interrupting them or checking our phones. Besides, we need to express ourselves clearly and politely. Choosing proper words and controlling our tone can prevent unnecessary misunderstandings. What is more, empathy plays a vital role. Trying to put ourselves in others' shoes helps us understand their feelings and respond in a considerate way. Even when we disagree, we can voice our opinions without hurting others.
+EN: Communication is a two-way street. By listening with patience, speaking with sincerity and showing respect for differences, we can build bridges rather than walls. Let us practice these skills in daily life and become better communicators.
+ZH: 在一个智能手机把每个人都连接起来的世界里，许多人仍然发现很难好好沟通。有效沟通是一门艺术，影响着我们的学习、工作和人际关系。
+ZH: 良好的沟通始于倾听。别人说话时，我们应耐心倾听，而不是打断对方或看手机。此外，我们需要清楚而得体地表达自己。措辞恰当、控制语气可以避免不必要的误解。更重要的是，同理心起着关键作用。尝试换位思考，有助于我们理解他人的感受，并以体贴的方式回应。即使意见不同，我们也可以在不伤害他人的前提下表达自己的看法。
+ZH: 沟通是双向的。通过耐心倾听、真诚表达和尊重差异，我们可以架起桥梁而非筑起高墙。让我们在日常生活中练习这些技巧，成为更好的沟通者。
+TIP: Effective communication || 有效沟通
+TIP: interrupting them || 打断他们
+TIP: proper words || 恰当的措辞
+TIP: empathy || 同理心
+TIP: put ourselves in others' shoes || 换位思考
+TIP: two-way street || 双向的过程
+
+@@ cet6-26 | cet6
+TITLE: Green Travel: A Better Choice for Cities
+TITLEZH: 绿色出行：城市更好的选择
+TOPIC: 环保与出行
+EN: With the number of private cars rising sharply, traffic jams and air pollution have become serious problems in many cities. Green travel, therefore, is receiving more and more attention from the public.
+EN: Green travel refers to choosing transportation that produces less pollution and consumes less energy. Public buses and subways are good choices because they carry many passengers at a time. For short distances, walking and cycling are even better: they not only reduce emissions but also keep us fit. In addition, carpooling with colleagues or classmates can cut down the number of cars on the road. Many cities have also set up special lanes for bicycles and offered cheap public bike services, which makes green travel more convenient.
+EN: Of course, green travel requires both government support and personal awareness. As individuals, we can start by leaving our cars at home one or two days a week. If everyone makes a small change, our cities will become cleaner and more livable.
+ZH: 随着私家车数量急剧增加，交通拥堵和空气污染已成为许多城市的严重问题。因此，绿色出行正受到公众越来越多的关注。
+ZH: 绿色出行是指选择污染更少、能耗更低的交通方式。公交车和地铁是好选择，因为它们一次能载很多乘客。短途出行时，步行和骑行更佳：它们不仅能减少排放，还能让我们保持健康。此外，与同事或同学拼车可以减少路上的车辆数量。许多城市还设立了自行车专用道，并提供廉价的公共自行车服务，使绿色出行更加便利。
+ZH: 当然，绿色出行既需要政府支持，也需要个人意识。作为个人，我们可以从每周少开一两天车做起。如果每个人都做出一点改变，我们的城市将变得更清洁、更宜居。
+TIP: traffic jams || 交通拥堵
+TIP: Green travel || 绿色出行
+TIP: refers to || 指的是
+TIP: carpooling || 拼车
+TIP: cut down || 减少
+TIP: livable || 宜居的
+
+@@ cet6-27 | cet6
+TITLE: The Power of Self-Discipline
+TITLEZH: 自律的力量
+TOPIC: 励志与成长
+EN: It is often said that talent decides how fast we start, while self-discipline decides how far we can go. In my view, self-discipline is the key to turning dreams into reality.
+EN: A self-disciplined person can resist temptations and stick to what he has planned. For example, a student who sets a rule of reviewing lessons every evening will gradually build a solid foundation of knowledge. By contrast, those who stay up late playing games and rely on last-minute cramming often achieve poor results. Self-discipline also helps us form healthy habits, such as getting up early, exercising regularly and managing our time wisely. Although it may feel painful at first, the sense of control it brings is deeply rewarding.
+EN: Fortunately, self-discipline can be cultivated. We can begin with small goals, make a practical schedule and reward ourselves for keeping it. Remember, freedom does not mean doing whatever we like; it means being the master of ourselves.
+ZH: 常言道，天赋决定我们起步有多快，而自律决定我们能走多远。在我看来，自律是把梦想变为现实的关键。
+ZH: 自律的人能够抵制诱惑，坚持自己制定的计划。例如，一个规定自己每晚复习功课的学生，会逐渐打下扎实的知识基础。相反，那些熬夜打游戏、靠临时抱佛脚的人往往成绩不佳。自律还帮助我们养成健康习惯，比如早起、规律锻炼和明智地管理时间。尽管一开始可能觉得痛苦，但它带来的掌控感让人受益匪浅。
+ZH: 幸运的是，自律是可以培养的。我们可以从小目标开始，制定切实可行的计划，并在坚持之后奖励自己。记住，自由不是想做什么就做什么，而是做自己的主人。
+TIP: self-discipline || 自律
+TIP: resist temptations || 抵制诱惑
+TIP: last-minute cramming || 临时抱佛脚
+TIP: deeply rewarding || 让人受益匪浅
+TIP: practical schedule || 切实可行的计划
+TIP: master of ourselves || 自己的主人
+
+@@ cet6-28 | cet6
+TITLE: The Joy of Giving
+TITLEZH: 给予的快乐
+TOPIC: 品德与公益
+EN: Many people believe that happiness lies in getting more money, gifts or praise. However, a growing number of people have discovered that true happiness often comes from giving.
+EN: Giving does not require great wealth. It can be a helping hand to a classmate who is in trouble, a warm meal for a homeless person, or simply a sincere smile to a stranger. When we give, we show that we care about others, and this sense of connection makes our lives more meaningful. Scientific studies also suggest that generous people tend to be happier and healthier, because helping others reduces stress and brings a sense of fulfillment.
+EN: Of course, giving should come from the heart rather than the desire for reward or fame. As the saying goes, roses given, fragrance in hand. Let us be generous with our time, knowledge and kindness, and make the world a warmer place.
+ZH: 许多人认为幸福在于得到更多的金钱、礼物或赞美。然而，越来越多的人发现，真正的幸福往往来自给予。
+ZH: 给予并不需要巨额财富。它可以是向遇到困难的同学伸出援手，为无家可归者送上一顿热饭，或者只是对陌生人一个真诚的微笑。当我们给予时，我们表明自己在乎他人，这种联系感让我们的生命更有意义。科学研究还表明，慷慨的人往往更快乐、更健康，因为帮助他人能减轻压力并带来成就感。
+ZH: 当然，给予应当发自内心，而不是为了回报或名声。俗话说，赠人玫瑰，手有余香。让我们慷慨地付出时间、知识和善意，让世界变得更温暖。
+TIP: happiness lies in || 幸福在于
+TIP: a helping hand || 援手
+TIP: sense of connection || 联系感
+TIP: a sense of fulfillment || 成就感
+TIP: come from the heart || 发自内心
+TIP: roses given, fragrance in hand || 赠人玫瑰，手有余香

@@ -1,0 +1,161 @@
+# 六级作文 01-10
+@@ cet6-01 | cet6
+TITLE: On the Importance of Physical Exercise
+TITLEZH: 论体育锻炼的重要性
+TOPIC: 健康与运动
+EN: In recent years, college students have been spending more and more time sitting in classrooms and in front of screens. As a result, we often push aside physical exercise. Yet sports and exercise are far more than a way to kill time; they are essential to our health and happiness.
+EN: To begin with, regular exercise strengthens the body and keeps us free from illness. What is more, working out helps relieve stress and refresh the mind, which in turn improves our efficiency in study. Finally, team sports teach us how to cooperate with others and how to face failure with grace. In short, exercise benefits us both physically and mentally.
+EN: Therefore, we should make exercise a regular part of our daily routine. We can choose a sport we enjoy, set a realistic goal and stick to it. Only when we take an active part in physical exercise can we enjoy a healthier and more fulfilling life.
+ZH: 近年来，大学生花在教室和屏幕前的时间越来越多，体育锻炼因而常常被搁置一旁。然而，体育和运动远不只是消磨时间的方式，它们对我们的健康与幸福至关重要。
+ZH: 首先，规律的运动能强健体魄，让我们远离疾病。其次，锻炼有助于缓解压力、让头脑恢复清醒，从而提高学习效率。最后，团队运动教会我们如何与他人合作，以及如何体面地面对失败。简而言之，运动在身体和心理两方面都使我们受益。
+ZH: 因此，我们应该把锻炼变成日常生活的一部分。我们可以选择一项喜爱的运动，设定切合实际的目标并坚持下去。只有积极参与体育锻炼，我们才能享受更健康、更充实的生活。
+TIP: push aside || 搁置一边
+TIP: relieve stress || 缓解压力
+TIP: daily routine || 日常生活
+TIP: take an active part in || 积极参加
+TIP: stick to it || 坚持下去
+
+@@ cet6-02 | cet6
+TITLE: Artificial Intelligence and the Future of Education
+TITLEZH: 人工智能与教育的未来
+TOPIC: 科技与教育
+EN: Artificial intelligence is transforming the way we learn. From personalized learning platforms to intelligent tutoring systems, technology is making education more efficient and more accessible than ever before. However, this rapid change also raises questions that we cannot afford to ignore.
+EN: On the one hand, AI can adjust teaching content to each student's needs, offer instant feedback and free teachers from repetitive work. On the other hand, over-reliance on technology may weaken students' ability to think independently and reduce face-to-face communication. Moreover, questions of privacy and fairness deserve serious attention.
+EN: In my view, AI should serve as a helpful assistant rather than a substitute for teachers. Schools ought to guide students to use technology wisely while keeping curiosity and critical thinking alive. Only when we strike a balance between innovation and reflection can we truly benefit from the age of intelligence.
+ZH: 人工智能正在改变我们的学习方式。从个性化学习平台到智能辅导系统，科技让教育比以往任何时候都更高效、更普及。然而，这种迅速的变化也提出了我们不容忽视的问题。
+ZH: 一方面，人工智能可以根据每个学生的需求调整教学内容，提供即时反馈，并把教师从重复性工作中解放出来。另一方面，过度依赖科技可能削弱学生独立思考的能力，减少面对面的交流。此外，隐私与公平问题也值得认真关注。
+ZH: 在我看来，人工智能应当充当得力的助手，而不是教师的替代品。学校应当引导学生明智地使用科技，同时让好奇心与批判性思维保持活力。只有在创新与反思之间取得平衡，我们才能真正受益于智能时代。
+TIP: personalized learning || 个性化学习
+TIP: instant feedback || 即时反馈
+TIP: over-reliance on || 过度依赖
+TIP: think independently || 独立思考
+TIP: strike a balance || 取得平衡
+
+@@ cet6-03 | cet6
+TITLE: Learning to Be Grateful
+TITLEZH: 学会感恩
+TOPIC: 品德与成长
+EN: Gratitude is a virtue that we easily take for granted in our fast-paced world. Many young people focus so much on what they lack that they forget what they already have. In fact, learning to be grateful is the first step toward a happier and more meaningful life.
+EN: When we are grateful, we tend to value the people who support us, such as our parents, teachers and friends. A simple word of thanks can warm a heart and strengthen a relationship. Besides, grateful people usually stay positive when facing difficulties, because they see challenges as opportunities to grow.
+EN: Gratitude should not stay in our hearts; it ought to be expressed in action. We can begin with small things, such as writing a thank-you note or helping those in need. As the saying goes, a thankful heart is a happy heart. Let us learn to appreciate life and pass on kindness to others.
+ZH: 在这个快节奏的世界里，感恩是一种很容易被忽视的美德。许多年轻人过于关注自己缺少什么，却忘了自己已经拥有什么。事实上，学会感恩是通往更幸福、更有意义人生的第一步。
+ZH: 当我们心怀感激时，我们会更加珍惜支持我们的人，比如父母、老师和朋友。一句简单的谢谢能温暖人心，也能加深情谊。此外，懂得感恩的人在面对困难时往往保持积极，因为他们把挑战看作成长的机会。
+ZH: 感恩不应只停留在心里，更应付诸行动。我们可以从小事做起，比如写一张感谢卡，或者帮助有需要的人。俗话说，感恩的心是快乐的心。让我们学会欣赏生活，并把善意传递给他人。
+TIP: fast-paced world || 快节奏的世界
+TIP: take for granted || 认为理所当然
+TIP: stay positive || 保持积极
+TIP: those in need || 有需要的人
+TIP: pass on kindness || 传递善意
+
+@@ cet6-04 | cet6
+TITLE: Should College Students Take Part-time Jobs?
+TITLEZH: 大学生应该做兼职吗？
+TOPIC: 校园与社会
+EN: Nowadays, an increasing number of college students choose to take part-time jobs in their spare time. Some people applaud this trend, while others worry that work may distract students from their studies. In my opinion, part-time work can be beneficial as long as it is properly managed.
+EN: For one thing, a part-time job offers students valuable social experience. By working, they learn how to communicate with different people, how to manage their time and how to deal with pressure. For another, earning their own money helps them understand the value of labor and become more independent.
+EN: Nevertheless, we should never lose sight of our primary task as students. A part-time job should not take up too much time or energy. Therefore, it is advisable to choose a job related to our major or interests and to keep a balance between work and study. In this way, we can gain experience without harming our academic performance.
+ZH: 如今，越来越多的大学生选择在课余时间做兼职。有人赞赏这一趋势，也有人担心工作会分散学习的精力。在我看来，只要安排得当，兼职工作可以带来不少好处。
+ZH: 一方面，兼职为学生提供了宝贵的社会经验。通过工作，他们学会如何与不同的人打交道，如何管理时间，以及如何应对压力。另一方面，自己挣钱有助于他们理解劳动的价值，变得更加独立。
+ZH: 然而，我们绝不能忘记学生的首要任务是学习。兼职不应占用过多的时间和精力。因此，明智的做法是选择与专业或兴趣相关的兼职，并在工作与学习之间保持平衡。这样，我们既能积累经验，又不会影响学业。
+TIP: in their spare time || 在课余时间
+TIP: distract students from || 使分心
+TIP: social experience || 社会经验
+TIP: lose sight of || 忽略
+TIP: take up || 占用
+TIP: keep a balance between || 在……之间保持平衡
+
+@@ cet6-05 | cet6
+TITLE: The Value of Reading Classics
+TITLEZH: 阅读经典的价值
+TOPIC: 阅读与文化
+EN: In an age of short videos and instant messages, few people are willing to sit down and read a classic. Some even argue that classics are out of date and irrelevant to modern life. I believe, however, that reading classics remains one of the best ways to enrich our minds.
+EN: First of all, classics are the crystallization of human wisdom. They deal with universal themes such as love, courage and the meaning of life, which can resonate with readers across generations. Secondly, reading classics requires patience and reflection, helping us slow down and think deeply. Finally, classics broaden our horizons by leading us into different times and cultures.
+EN: Of course, classics are not always easy to understand. We may start with accessible works and read them slowly, discussing them with teachers and friends. As long as we keep an open mind, we will find that classics speak directly to our own lives. Let us pick up a classic today and rediscover the joy of deep reading.
+ZH: 在短视频和即时消息盛行的时代，很少有人愿意坐下来读一本经典。有人甚至认为经典已经过时，与现代生活无关。然而我认为，阅读经典依然是丰富心灵的最佳途径之一。
+ZH: 首先，经典是人类智慧的结晶。它们探讨爱、勇气、生命意义等永恒主题，能够引起一代代读者的共鸣。其次，阅读经典需要耐心与思考，帮助我们慢下来、深入思考。最后，经典引领我们走进不同的时代与文化，开阔我们的视野。
+ZH: 当然，经典并不总是那么容易读懂。我们可以从通俗易懂的作品入手，慢慢品读，并与老师和朋友讨论。只要我们保持开放的心态，就会发现经典与我们的生活息息相关。让我们今天就拿起一本经典，重新发现深度阅读的乐趣。
+TIP: out of date || 过时的
+TIP: crystallization of human wisdom || 人类智慧的结晶
+TIP: resonate with || 引起共鸣
+TIP: broaden our horizons || 开阔视野
+TIP: keep an open mind || 保持开放的心态
+
+@@ cet6-06 | cet6
+TITLE: On Cultivating Good Habits
+TITLEZH: 论培养良好习惯
+TOPIC: 个人成长
+EN: It is often said that we are creatures of habit. Whether we realize it or not, our habits shape our daily choices, our health and even our future. Therefore, cultivating good habits in college is one of the most valuable investments we can make.
+EN: Good habits work quietly but powerfully. Getting up early gives us a fresh start to the day, while taking regular exercise keeps us energetic. Reading for half an hour every day may seem insignificant, but over time it can make a remarkable difference. In short, small habits, if repeated consistently, lead to great changes.
+EN: How, then, can we form good habits? First, start with one small and specific goal instead of trying to change everything at once. Second, keep track of our progress and reward ourselves for sticking to it. Finally, be patient with ourselves when we slip up. With determination and persistence, good habits will gradually become second nature.
+ZH: 常言道，人是习惯的产物。无论我们是否意识到，习惯都在塑造着我们的日常选择、健康状况乃至未来。因此，在大学阶段培养良好习惯是我们能做的最有价值的投资之一。
+ZH: 好习惯的作用安静却强大。早起让我们的一天有个清爽的开始，规律运动让我们精力充沛。每天阅读半小时看似微不足道，但日积月累便能带来显著的变化。简而言之，小习惯只要持之以恒，就能带来大改变。
+ZH: 那么，我们该如何养成好习惯呢？首先，从一个具体的小目标开始，而不要试图一下子改变所有事情。其次，记录自己的进展，并在坚持之后给自己一点奖励。最后，偶尔松懈时要对自己有耐心。凭借决心与毅力，好习惯终将成为第二天性。
+TIP: creatures of habit || 习惯的产物
+TIP: make a remarkable difference || 带来显著变化
+TIP: keep track of || 记录；追踪
+TIP: slip up || 疏忽；松懈
+TIP: second nature || 第二天性
+
+@@ cet6-07 | cet6
+TITLE: The Importance of Teamwork
+TITLEZH: 团队合作的重要性
+TOPIC: 合作与人际
+EN: Nobody is an island. In today's interconnected world, hardly can any individual accomplish great things alone. Whether in a laboratory, a company or a sports field, teamwork can play a vital role in turning individual efforts into collective success.
+EN: In a team, we can make the best use of different strengths. In a team, some people are good at planning, some at execution and others at communication. When everyone contributes their part, the whole can be greater than the sum of its parts. What is more, working together offers valuable chances to learn from each other and to solve problems from multiple perspectives.
+EN: However, teamwork does not come naturally. It requires mutual trust, clear division of labor and effective communication. When disagreements arise, we should listen patiently and put the common goal above personal interests. If we work hand in hand, we can overcome difficulties and achieve win-win results.
+ZH: 没有人是一座孤岛。在当今相互联系的世界里，个人几乎无法独自成就大事。无论是在实验室、公司还是运动场上，团队合作在把个人努力转化为集体成功的过程中都起着至关重要的作用。
+ZH: 团队合作能充分发挥不同的优势。在一个团队中，有人擅长规划，有人擅长执行，还有人擅长沟通。当每个人都贡献出自己的一份力量时，整体就能大于部分之和。此外，共同工作还提供了相互学习、从多角度解决问题的宝贵机会。
+ZH: 然而，团队合作并非自然而然就能实现。它需要相互信任、明确分工和有效沟通。出现分歧时，我们应当耐心倾听，把共同目标放在个人利益之上。只有携手合作，我们才能克服困难，实现共赢。
+TIP: interconnected world || 相互联系的世界
+TIP: play a vital role in || 起至关重要的作用
+TIP: make the best use of || 充分利用
+TIP: the whole can be greater than the sum of its parts || 整体大于部分之和
+TIP: work hand in hand || 携手合作
+
+@@ cet6-08 | cet6
+TITLE: Protecting the Environment Starts with Small Actions
+TITLEZH: 保护环境，从小事做起
+TOPIC: 环境与责任
+EN: When we talk about environmental protection, many people think of grand projects and international conferences. Yet the environment is closely related to each of us, and real change often begins with small actions in our daily lives.
+EN: Take plastic waste as an example. Every year, millions of tons of plastic end up in the ocean, harming sea life and polluting our planet. If each of us refuses unnecessary plastic bags, sorts rubbish properly and saves water and electricity, the cumulative effect will be enormous. Besides, choosing public transport or shared bikes helps cut carbon emissions and makes our cities cleaner.
+EN: Protecting the environment is not an extra burden but a shared responsibility. It is a way of life rather than a one-day campaign. Let us start from ourselves, from our homes and from every small choice we make, and leave a greener world for future generations.
+ZH: 谈到环境保护，很多人想到的是宏大的工程和国际会议。然而环境与我们每个人息息相关，真正的改变往往始于日常生活中的小小行动。
+ZH: 以塑料垃圾为例。每年有数百万吨塑料流入海洋，伤害海洋生物，污染我们的星球。如果每个人都能拒绝不必要的塑料袋、认真给垃圾分类、节约水电，累积起来的效果将非常可观。此外，选择公共交通或共享单车有助于减少碳排放，让城市更加洁净。
+ZH: 保护环境不是额外的负担，而是共同的责任。它是一种生活方式，而不是一天的运动。让我们从自己做起，从家庭做起，从每一个小小的选择做起，为子孙后代留下一个更绿色的世界。
+TIP: environmental protection || 环境保护
+TIP: closely related to || 与……密切相关
+TIP: cumulative effect || 累积效应
+TIP: cut carbon emissions || 减少碳排放
+TIP: shared responsibility || 共同的责任
+
+@@ cet6-09 | cet6
+TITLE: The Charm of Traditional Chinese Culture
+TITLEZH: 中国传统文化的魅力
+TOPIC: 文化与传承
+EN: With a history of five thousand years, Chinese culture has given birth to countless treasures, from poetry and calligraphy to painting and opera. Even today, these traditional art forms continue to fascinate people both at home and abroad.
+EN: The charm of traditional Chinese culture lies in its profound wisdom and its emphasis on harmony. Words such as "harmony between man and nature" reflect a deep respect for the balance of life. Moreover, many traditions, such as family reunions during the Spring Festival and giving thanks during the Mid-Autumn Festival, carry warm human feelings that connect generations.
+EN: As young people, we should neither worship foreign cultures blindly nor reject them with pride. Instead, we ought to learn our own culture well, understand its spirit and present it to the world in a lively way. Cultural confidence is the foundation of a nation's strength, and it begins with you and me.
+ZH: 拥有五千年历史的中华文化孕育了无数瑰宝，从诗词、书法到绘画、戏曲，不胜枚举。即便在今天，这些传统艺术形式依然令国内外的人们着迷。
+ZH: 中国传统文化的魅力在于其深邃的智慧和崇尚和谐的追求。“天人合一”等理念体现了对生命平衡的深切尊重。此外，春节团圆、中秋感恩等许多传统习俗承载着温暖的人情，连接着一代又一代人。
+ZH: 作为年轻人，我们既不应盲目崇拜外来文化，也不应傲慢地加以排斥。相反，我们应当学好自己的文化，理解其精神，并以生动的方式将其呈现给世界。文化自信是民族强盛的根基，而它始于你我。
+TIP: has given birth to || 孕育了
+TIP: emphasis on harmony || 强调和谐
+TIP: carry warm human feelings || 承载温暖的人情
+TIP: cultural confidence || 文化自信
+TIP: worship foreign cultures blindly || 盲目崇拜外来文化
+
+@@ cet6-10 | cet6
+TITLE: How to Deal with Pressure
+TITLEZH: 如何应对压力
+TOPIC: 心理健康
+EN: In today's competitive society, pressure seems to be everywhere. Students worry about exams and future jobs, while working people struggle with endless tasks. If handled properly, pressure can push us forward; if ignored, it may do harm to our health.
+EN: First, we should face pressure with a calm mind rather than run away from it. Set reasonable goals and break a big task into smaller steps; this can make it less frightening. Second, it is wise to share our feelings with friends and family, because talking things over often makes us feel relieved. Third, regular exercise, a balanced diet and enough sleep are effective ways to refresh both body and mind.
+EN: In short, pressure itself is neither good nor bad; what matters is how we respond to it. As long as we keep a positive attitude and learn to relax, we will be able to turn pressure into motivation and live a healthier, happier life.
+ZH: 在竞争激烈的今天，压力似乎无处不在。学生为考试和未来的工作担忧，职场人士为没完没了的任务奔波。压力处理得当可以推动我们前行，置之不理则可能损害健康。
+ZH: 首先，我们要以平静的心态面对压力，而不是逃避它。设定合理的目标、把大任务拆解成小步骤，可以减轻它的吓人程度。其次，向朋友和家人倾诉是明智之举，因为把事情说出来往往能让人如释重负。第三，规律运动、均衡饮食和充足睡眠是让身心恢复活力的有效方式。
+ZH: 简而言之，压力本身无所谓好坏，关键在于我们如何应对。只要我们保持积极的态度并学会放松，就能把压力转化为动力，过上更健康、更快乐的生活。
+TIP: competitive society || 竞争激烈的社会
+TIP: run away from || 逃避
+TIP: break a big task into smaller steps || 把大任务拆成小步骤
+TIP: a balanced diet || 均衡饮食
+TIP: turn pressure into motivation || 把压力转化为动力

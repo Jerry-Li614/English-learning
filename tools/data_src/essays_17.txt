@@ -1,0 +1,89 @@
+# 翻译范文 07-12
+@@ translate-07 | translate
+TITLE: China's High-Speed Railway
+TITLEZH: 中国高铁
+TOPIC: 科技成就
+ZH: 中国高铁是近年来中国基础设施建设取得的重大成就之一。自 2008 年第一条高铁开通以来，中国高铁运营里程已超过四万公里，位居世界第一。高铁以速度快、准点率高、乘坐舒适而闻名，大大缩短了城市之间的时空距离，改变了人们的出行方式。它不仅促进了区域经济发展，也成为中国走向世界的一张亮丽名片。
+EN: China's high-speed railway is one of the major achievements of the country's infrastructure construction in recent years. Since the first high-speed line opened in 2008, the total length of China's high-speed rail network has exceeded 40,000 kilometers, ranking first in the world. Known for its high speed, punctuality and comfort, high-speed rail has greatly shortened the travel time between cities and changed the way people travel. It has not only boosted regional economic development but also become a shining calling card of China on the world stage, winning wide praise from many countries.
+TIP: high-speed railway || 高速铁路
+TIP: infrastructure construction || 基础设施建设
+TIP: exceeded || 超过
+TIP: ranking first || 位居第一
+TIP: punctuality || 准点率
+TIP: shortened || 缩短
+TIP: boosted || 促进
+TIP: calling card || 名片
+
+@@ translate-08 | translate
+TITLE: Mobile Payment in China
+TITLEZH: 移动支付
+TOPIC: 科技生活
+ZH: 移动支付已成为中国人日常生活中不可或缺的一部分。无论是在超市购物、乘坐公交，还是在街边小摊买早餐，人们只需拿出手机扫一扫二维码即可完成付款。移动支付不仅方便快捷，还减少了现金携带和找零的麻烦，提高了交易的安全性。中国移动支付的普及程度位居世界前列，甚至让许多外国游客赞叹不已。
+EN: Mobile payment has become an indispensable part of daily life for Chinese people, from big cities to small towns. Whether shopping in a supermarket, taking a bus or buying breakfast at a street stall, people can simply take out their phones and scan a QR code to complete the payment quickly and easily. Mobile payment is not only convenient and fast but also reduces the trouble of carrying cash and making change, making transactions safer. China's mobile payment penetration ranks among the highest in the world, impressing many foreign visitors who travel to China.
+TIP: Mobile payment || 移动支付
+TIP: indispensable || 不可或缺的
+TIP: street stall || 街边小摊
+TIP: QR code || 二维码
+TIP: carrying cash || 携带现金
+TIP: making change || 找零
+TIP: transactions || 交易
+TIP: penetration || 普及程度
+
+@@ translate-09 | translate
+TITLE: Bike-Sharing in Chinese Cities
+TITLEZH: 共享单车
+TOPIC: 绿色出行
+ZH: 共享单车自 2016 年出现以来，迅速成为中国城市街头的一道风景。人们只需用手机扫码解锁，就可以随时随地骑行，到达目的地后停放在指定区域即可。共享单车解决了市民出行“最后一公里”的问题，既方便又环保，有助于减少交通拥堵和空气污染。当然，用户也应遵守交通规则，文明用车，共同维护良好的城市秩序。
+EN: Since its appearance in 2016, bike-sharing has quickly become a familiar sight on the streets of Chinese cities. People only need to scan a code with their phones to unlock a bike and ride it wherever they go, then park it in a designated area at their destination. Bike-sharing solves the "last mile" problem of urban travel and is both convenient and environmentally friendly, helping to reduce traffic congestion and air pollution. Of course, users should obey traffic rules, use bikes in a civilized way and jointly maintain good urban order.
+TIP: bike-sharing || 共享单车
+TIP: familiar sight || 熟悉的景象
+TIP: unlock || 解锁
+TIP: designated area || 指定区域
+TIP: last mile || 最后一公里
+TIP: traffic congestion || 交通拥堵
+TIP: obey traffic rules || 遵守交通规则
+TIP: civilized way || 文明的方式
+
+@@ translate-10 | translate
+TITLE: The 24 Solar Terms
+TITLEZH: 二十四节气
+TOPIC: 传统文化
+ZH: 二十四节气是中国古人根据太阳在一年中的位置变化而制定的时间知识体系。它把一年分为二十四个时段，准确反映了季节更替、气候变化和物候现象，指导着农业生产和日常生活。二十四节气起源于黄河流域，已有两千多年的历史。2016 年，它被列入联合国教科文组织人类非物质文化遗产代表作名录，被誉为“中国的第五大发明”。
+EN: The 24 Solar Terms is a system of time knowledge gradually developed by ancient Chinese people based on the sun's changing position throughout the year. It divides a whole year into 24 periods, accurately reflecting the seasonal changes, climate variations and natural phenomena of nature, and has long guided agricultural production and daily life. Originating in the Yellow River basin, it has a long history of more than 2,000 years in China. In 2016, it was officially added to UNESCO's Representative List of the Intangible Cultural Heritage of Humanity and was praised as China's "fifth great invention."
+TIP: The 24 Solar Terms || 二十四节气
+TIP: seasonal changes || 季节更替
+TIP: natural phenomena || 物候现象
+TIP: agricultural production || 农业生产
+TIP: Yellow River basin || 黄河流域
+TIP: Intangible Cultural Heritage of Humanity || 人类非物质文化遗产
+TIP: fifth great invention || 第五大发明
+
+@@ translate-11 | translate
+TITLE: The Mogao Caves in Dunhuang
+TITLEZH: 敦煌莫高窟
+TOPIC: 文化遗产
+ZH: 敦煌莫高窟位于中国西北部的甘肃省，是世界上现存规模最大的佛教艺术宝库之一。它始建于公元 366 年，历经十多个朝代的不断开凿，形成了现存洞窟七百多个、壁画四万五千多平方米、彩塑两千多身的宏大格局。莫高窟的壁画和彩塑生动展现了古代丝绸之路上的文化交流与社会生活，被誉为“墙壁上的图书馆”。1987 年，莫高窟被列入世界文化遗产名录。
+EN: The Mogao Caves in Dunhuang, located in Gansu Province in the northwest of China, are one of the largest and most famous existing treasure houses of Buddhist art in the world. Construction began in 366 AD and continued through more than ten dynasties, leaving over 700 caves, 45,000 square meters of murals and more than 2,000 painted sculptures. The murals and sculptures vividly present the cultural exchanges and social life along the ancient Silk Road, and the site is honored as a "library on the walls." In 1987, the Mogao Caves were listed as a World Heritage Site.
+TIP: Mogao Caves || 莫高窟
+TIP: treasure houses || 宝库
+TIP: Buddhist art || 佛教艺术
+TIP: murals || 壁画
+TIP: painted sculptures || 彩塑
+TIP: Silk Road || 丝绸之路
+TIP: library on the walls || 墙壁上的图书馆
+TIP: World Heritage Site || 世界文化遗产
+
+@@ translate-12 | translate
+TITLE: Traditional Chinese Medicine
+TITLEZH: 中医
+TOPIC: 传统文化
+ZH: 中医是中国传统医学的统称，有着数千年的历史。中医以阴阳五行学说为理论基础，强调人体是一个有机整体，主张“治未病”，通过望、闻、问、切四种诊断方法了解病情。中医的治疗手段丰富多样，包括中药、针灸、推拿和食疗等。近年来，中医在防治慢性病和养生保健方面的独特优势受到国际社会越来越多的关注，已成为中华文化走向世界的重要载体。
+EN: Traditional Chinese Medicine, or TCM, is a general term for China's traditional medical system, with a long history of thousands of years in China. Based on the theories of yin-yang and the five elements, it emphasizes that the human body is an organic whole and advocates "preventing disease before it occurs," diagnosing conditions through four methods: observation, listening, questioning and pulse-taking. TCM offers a wide range of diverse and effective treatments for patients, including herbal medicine, acupuncture, massage and dietary therapy. In recent years, its unique advantages in preventing and treating chronic diseases and preserving health have attracted increasing attention from the international community, making it an important vehicle for Chinese culture to go global.
+TIP: Traditional Chinese Medicine || 中医
+TIP: yin-yang || 阴阳
+TIP: organic whole || 有机整体
+TIP: pulse-taking || 切脉
+TIP: herbal medicine || 中药
+TIP: acupuncture || 针灸
+TIP: chronic diseases || 慢性病
+TIP: vehicle || 载体

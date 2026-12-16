@@ -1,0 +1,78 @@
+artificial intelligence || 人工智能 || Artificial intelligence is transforming many industries. || 人工智能正在改变许多行业。 || 科技教育
+big data || 大数据 || Big data helps us make better decisions. || 大数据帮助我们做出更好的决策。 || 科技教育
+the Internet of Things || 物联网 || The Internet of Things connects everyday devices. || 物联网把日常设备连接起来。 || 科技教育
+5G technology || 5G 技术 || 5G technology enables faster communication. || 5G 技术实现了更快的通信。 || 科技教育
+aerospace || 航天 || China's aerospace industry has made remarkable progress. || 中国航天事业取得了显著进步。 || 科技教育
+manned spaceflight || 载人航天 || Manned spaceflight requires advanced technology. || 载人航天需要先进的技术。 || 科技教育
+lunar probe || 月球探测器 || The lunar probe sent back valuable data. || 月球探测器传回了宝贵的数据。 || 科技教育
+scientific research || 科学研究 || Scientific research needs patience and funding. || 科学研究需要耐心和经费。 || 科技教育
+innovation || 创新 || Innovation is the driving force of development. || 创新是发展的动力。 || 科技教育
+breakthrough || 突破 || Scientists have made a major breakthrough. || 科学家们取得了重大突破。 || 科技教育
+technological progress || 科技进步 || Technological progress has changed our lives. || 科技进步改变了我们的生活。 || 科技教育
+digitalization || 数字化 || Digitalization is reshaping the way we work. || 数字化正在重塑我们的工作方式。 || 科技教育
+online education || 在线教育 || Online education has become more common. || 在线教育变得越来越普遍。 || 科技教育
+compulsory education || 义务教育 || Compulsory education is free for all children. || 所有儿童都享有免费的义务教育。 || 科技教育
+higher education || 高等教育 || Higher education is accessible to more young people. || 更多年轻人能够接受高等教育。 || 科技教育
+lifelong learning || 终身学习 || Lifelong learning is essential in a changing world. || 在不断变化的世界里，终身学习必不可少。 || 科技教育
+well-rounded education || 素质教育 || Schools should focus on well-rounded education. || 学校应注重素质教育。 || 科技教育
+moral education || 德育 || Moral education is as important as academic study. || 德育与学业同样重要。 || 科技教育
+campus || 校园 || The university has a beautiful campus. || 这所大学校园很美。 || 科技教育
+scholarship || 奖学金 || She won a scholarship to study abroad. || 她获得了出国留学的奖学金。 || 科技教育
+graduate || 毕业生；毕业 || Millions of students graduate from university each year. || 每年有数百万学生大学毕业。 || 科技教育
+talent || 人才 || The country needs more talented people in science. || 国家需要更多科技人才。 || 科技教育
+cultivate || 培养 || Schools should cultivate students' creativity. || 学校应培养学生的创造力。 || 科技教育
+robot || 机器人 || Robots are increasingly used in factories. || 机器人在工厂里的应用越来越多。 || 科技教育
+satellite || 卫星 || The satellite provides weather data. || 这颗卫星提供气象数据。 || 科技教育
+information age || 信息时代 || We live in the information age. || 我们生活在信息时代。 || 科技教育
+sharing economy || 共享经济 || The sharing economy has changed daily life. || 共享经济改变了日常生活。 || 科技教育
+cutting-edge technology || 前沿技术 || The lab is equipped with cutting-edge technology. || 实验室配备了前沿技术。 || 科技教育
+ecological environment || 生态环境 || Protecting the ecological environment is urgent. || 保护生态环境刻不容缓。 || 生态环境
+environmental protection || 环境保护 || Everyone should take part in environmental protection. || 人人都应参与环境保护。 || 生态环境
+sustainable development || 可持续发展 || Sustainable development balances growth and protection. || 可持续发展兼顾发展与保护。 || 生态环境
+climate change || 气候变化 || Climate change is a global challenge. || 气候变化是全球性挑战。 || 生态环境
+global warming || 全球变暖 || Global warming threatens coastal cities. || 全球变暖威胁沿海城市。 || 生态环境
+carbon emission || 碳排放 || The country aims to cut carbon emissions. || 该国致力于减少碳排放。 || 生态环境
+carbon neutrality || 碳中和 || Reaching carbon neutrality takes decades. || 实现碳中和需要数十年。 || 生态环境
+renewable energy || 可再生能源 || Renewable energy is cleaner than coal. || 可再生能源比煤炭更清洁。 || 生态环境
+solar energy || 太阳能 || Solar energy is widely used in rural areas. || 太阳能在农村地区广泛使用。 || 生态环境
+wind power || 风能；风电 || Wind power has developed rapidly in recent years. || 风电近几年发展迅速。 || 生态环境
+recycle || 回收利用 || We should recycle paper and plastic. || 我们应该回收纸张和塑料。 || 生态环境
+pollution || 污染 || Air pollution harms people's health. || 空气污染危害人们的健康。 || 生态环境
+haze || 雾霾 || The city has taken steps to reduce haze. || 这座城市已采取措施减少雾霾。 || 生态环境
+clean energy || 清洁能源 || Clean energy is replacing fossil fuels. || 清洁能源正在取代化石燃料。 || 生态环境
+biodiversity || 生物多样性 || The forest is rich in biodiversity. || 这片森林生物多样性丰富。 || 生态环境
+endangered species || 濒危物种 || The giant panda was once an endangered species. || 大熊猫曾是濒危物种。 || 生态环境
+wildlife protection || 野生动物保护 || Wildlife protection requires strict laws. || 野生动物保护需要严格的法律。 || 生态环境
+desertification || 荒漠化 || Tree planting helps prevent desertification. || 植树有助于防止荒漠化。 || 生态环境
+green development || 绿色发展 || Green development is the way of the future. || 绿色发展是未来之路。 || 生态环境
+ecological civilization || 生态文明 || Ecological civilization is an important goal. || 生态文明是一个重要目标。 || 生态环境
+conserve water || 节约用水 || We should conserve water in daily life. || 我们应在日常生活中节约用水。 || 生态环境
+low-carbon lifestyle || 低碳生活 || A low-carbon lifestyle starts with small actions. || 低碳生活从小事做起。 || 生态环境
+nature reserve || 自然保护区 || The nature reserve protects rare birds. || 自然保护区保护珍稀鸟类。 || 生态环境
+harmony between man and nature || 人与自然和谐共生 || We should pursue harmony between man and nature. || 我们应该追求人与自然和谐共生。 || 生态环境
+green mountains and clear waters || 绿水青山 || Green mountains and clear waters are invaluable assets. || 绿水青山就是金山银山。 || 生态环境
+public transport || 公共交通 || The city has improved its public transport system. || 这座城市改善了公共交通系统。 || 社会民生
+medical care || 医疗 || Everyone should have access to basic medical care. || 人人都应享有基本医疗保障。 || 社会民生
+health insurance || 医疗保险 || Health insurance covers most of the cost. || 医疗保险覆盖了大部分费用。 || 社会民生
+aging population || 人口老龄化 || An aging population brings new challenges. || 人口老龄化带来新的挑战。 || 社会民生
+social security || 社会保障 || Social security protects people in need. || 社会保障保护困难群体。 || 社会民生
+employment || 就业 || Employment is a major concern for college graduates. || 就业是大学毕业生关注的大事。 || 社会民生
+affordable housing || 保障性住房 || The government is building more affordable housing. || 政府正在建设更多保障性住房。 || 社会民生
+urban and rural areas || 城乡 || The gap between urban and rural areas is narrowing. || 城乡差距正在缩小。 || 社会民生
+community service || 社区服务 || Volunteers provide community service to residents. || 志愿者为居民提供社区服务。 || 社会民生
+volunteer || 志愿者 || Many volunteers helped at the sports meeting. || 许多志愿者在运动会上帮忙。 || 社会民生
+charity || 慈善；公益 || She devotes much of her time to charity. || 她把很多时间投入到慈善事业。 || 社会民生
+the elderly || 老年人 || Society should care for the elderly. || 社会应关爱老年人。 || 社会民生
+left-behind children || 留守儿童 || Left-behind children need more care. || 留守儿童需要更多关爱。 || 社会民生
+social harmony || 社会和谐 || Social harmony depends on mutual respect. || 社会和谐有赖于相互尊重。 || 社会民生
+public service || 公共服务 || Public services have been improved in rural areas. || 农村地区的公共服务得到了改善。 || 社会民生
+traffic congestion || 交通拥堵 || Traffic congestion is a common problem in big cities. || 交通拥堵是大城市的常见问题。 || 社会民生
+food safety || 食品安全 || Food safety is closely related to public health. || 食品安全与公众健康密切相关。 || 社会民生
+disaster relief || 救灾 || Disaster relief teams arrived within hours. || 救灾队伍在数小时内赶到。 || 社会民生
+poverty-stricken area || 贫困地区 || The school was built in a poverty-stricken area. || 这所学校建在贫困地区。 || 社会民生
+equal opportunity || 机会平等 || Education gives everyone an equal opportunity. || 教育给每个人平等的机会。 || 社会民生
+gender equality || 性别平等 || Gender equality is an important social issue. || 性别平等是一个重要的社会议题。 || 社会民生
+rights and interests || 权益 || The law protects the rights and interests of consumers. || 法律保护消费者的权益。 || 社会民生
+social responsibility || 社会责任 || Companies should fulfill their social responsibility. || 企业应履行社会责任。 || 社会民生
+strive for a better life || 追求美好生活 || People work hard to strive for a better life. || 人们努力工作以追求美好生活。 || 社会民生
+people's well-being || 民生福祉 || Economic growth should improve people's well-being. || 经济增长应改善民生福祉。 || 社会民生

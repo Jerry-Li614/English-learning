@@ -1,0 +1,114 @@
+# 考研英语二 图表作文 19-24
+@@ kaoyan2-19 | kaoyan2
+TITLE: The Recovery of the Chinese Film Market
+TITLEZH: 中国电影市场的复苏
+TOPIC: 电影票房
+EN: The bar chart shows the box office revenue of the Chinese film market from 2019 to 2024. In 2019, total box office reached 64 billion yuan. It dropped sharply to 20 billion yuan in 2020 because of the pandemic, then gradually recovered to 42 billion in 2023 and 48 billion in 2024. Domestic films now account for more than 80% of the total revenue.
+EN: Several factors explain the recovery. First, as cinemas reopened and people's lives returned to normal, the desire to watch films on the big screen rebounded. Second, Chinese filmmakers have produced many high-quality works based on traditional culture and real-life stories, which won wide praise from audiences. Third, the improvement of cinema facilities, such as IMAX and comfortable seating, has made watching films a popular leisure activity.
+EN: In my opinion, the film industry should continue to focus on quality rather than quantity. Producers should tell sincere stories and avoid following the same formula blindly. Meanwhile, ticket prices should remain reasonable so that more people can enjoy films. A thriving film industry not only enriches people's cultural lives but also spreads Chinese culture to the world.
+ZH: 柱状图展示了 2019 至 2024 年中国电影市场的票房收入。2019 年，全年票房达到 640 亿元。受疫情影响，2020 年票房骤降至 200 亿元，随后逐步恢复，2023 年达到 420 亿元，2024 年达到 480 亿元。国产影片目前占总票房的 80% 以上。
+ZH: 有几个因素可以解释这一复苏。首先，随着影院重新开放、人们生活恢复正常，在大银幕上看电影的愿望重新回升。其次，中国电影人创作了许多取材于传统文化和现实故事的高质量作品，赢得了观众的广泛好评。第三，IMAX、舒适座椅等影院设施的改善，使看电影成为受欢迎的休闲活动。
+ZH: 在我看来，电影业应继续注重质量而非数量。创作者应讲述真诚的故事，避免盲目套用同一模式。同时，票价应保持合理，让更多人看得起电影。繁荣的电影业不仅丰富人们的精神文化生活，也把中国文化传播到世界。
+TIP: bar chart || 柱状图
+TIP: box office revenue || 票房收入
+TIP: dropped sharply || 骤降
+TIP: domestic films || 国产影片
+TIP: big screen || 大银幕
+TIP: high-quality works || 高质量作品
+TIP: formula || 模式；套路
+TIP: thriving || 繁荣的
+
+@@ kaoyan2-20 | kaoyan2
+TITLE: Too Much Time on Short Videos
+TITLEZH: 短视频占据了太多时间
+TOPIC: 短视频使用时长
+EN: The line chart shows the average daily time Chinese netizens spend on short videos. In 2019, users spent about 60 minutes a day watching short videos. By 2024, the figure had risen to 150 minutes, an increase of 150%. Short video platforms have become the main source of entertainment and information for many people.
+EN: This trend can be attributed to several factors. First, short videos are brief and entertaining, which perfectly fits the fragmented time of modern life. Second, big data algorithms continuously recommend content that matches users' interests, making it hard for them to stop watching. Third, creating and sharing videos has become a popular way for ordinary people to express themselves and even earn money.
+EN: However, spending too much time on short videos has negative effects. It may reduce our attention span, harm our eyesight and take time away from study, work and real-life communication. Therefore, we should control our screen time, set a time limit for entertainment and choose content wisely. Platforms should also take social responsibility by reminding users to rest and limiting the time for minors. Entertainment should enrich us, not consume us.
+ZH: 折线图展示了中国网民日均花在短视频上的时间。2019 年，用户每天看短视频约 60 分钟。到 2024 年，这一数字上升到 150 分钟，增长了 150%。短视频平台已成为许多人娱乐和信息的主要来源。
+ZH: 这一趋势可归因于几个因素。首先，短视频简短有趣，完美契合现代生活的碎片化时间。其次，大数据算法不断推荐符合用户兴趣的内容，让人停不下来。第三，创作和分享视频已成为普通人表达自我甚至赚钱的流行方式。
+ZH: 然而，花太多时间看短视频会带来负面影响。它可能缩短我们的注意力持续时间，损害视力，并挤占学习、工作和现实交流的时间。因此，我们应控制屏幕使用时间，为娱乐设定时限，并明智地选择内容。平台也应承担社会责任，提醒用户休息，限制未成年人的使用时长。娱乐应当充实我们，而不是消耗我们。
+TIP: line chart || 折线图
+TIP: short videos || 短视频
+TIP: fragmented time || 碎片化时间
+TIP: algorithms || 算法
+TIP: attention span || 注意力持续时间
+TIP: screen time || 屏幕使用时间
+TIP: social responsibility || 社会责任
+TIP: minors || 未成年人
+
+@@ kaoyan2-21 | kaoyan2
+TITLE: Garbage Sorting Gains Ground
+TITLEZH: 垃圾分类渐入人心
+TOPIC: 垃圾分类参与率
+EN: The bar chart shows the participation rate of residents in garbage sorting in a city from 2020 to 2024. In 2020, only 35% of residents sorted their garbage regularly. With the introduction of new regulations and publicity campaigns, the rate rose to 60% in 2022 and reached 78% in 2024. However, about 20% of residents still do not know how to classify certain items correctly.
+EN: The improvement is mainly due to government efforts and better facilities. First, the city placed four-colored trash bins in almost every community and published clear guidelines. Second, volunteers and community workers explained the rules to residents and rewarded those who did well. Third, schools have educated children, who in turn remind their parents at home.
+EN: Despite the progress, more work is needed. Some residents still find the rules complicated, especially for harmful waste. In my opinion, the government should simplify the classification standards and provide more convenient collection services. Meanwhile, each of us should learn the basic rules and make sorting a daily habit. A clean city depends on the participation of every citizen.
+ZH: 柱状图展示了 2020 至 2024 年某市居民垃圾分类参与率的变化。2020 年，只有 35% 的居民经常进行垃圾分类。随着新规出台和宣传活动开展，这一比例在 2022 年升至 60%，2024 年达到 78%。不过，仍有约 20% 的居民不知道如何正确分类某些物品。
+ZH: 这一改善主要归功于政府努力和设施完善。首先，该市在几乎每个社区放置了四色垃圾桶，并公布了清晰的分类指南。其次，志愿者和社区工作者向居民讲解规则，并奖励做得好的居民。第三，学校教孩子们分类知识，孩子们回家又提醒父母。
+ZH: 尽管取得了进步，仍有更多工作要做。一些居民仍觉得规则复杂，尤其是有害垃圾。在我看来，政府应简化分类标准，提供更便利的收运服务。同时，我们每个人都应学习基本规则，让垃圾分类成为日常习惯。清洁的城市离不开每位市民的参与。
+TIP: bar chart || 柱状图
+TIP: participation rate || 参与率
+TIP: garbage sorting || 垃圾分类
+TIP: regulations || 规章
+TIP: publicity campaigns || 宣传活动
+TIP: guidelines || 指南
+TIP: harmful waste || 有害垃圾
+TIP: classification standards || 分类标准
+
+@@ kaoyan2-22 | kaoyan2
+TITLE: The Boom of New-Style Tea Drinks
+TITLEZH: 新式茶饮的繁荣
+TOPIC: 茶饮市场
+EN: The bar chart shows the size of China's tea beverage market from 2019 to 2024. In 2019, the market was worth about 200 billion yuan. With the rapid rise of new-style tea drinks, the figure grew steadily to 350 billion yuan in 2024, an increase of 75%. Young consumers under 30 contribute more than half of the total consumption.
+EN: Several factors have driven the boom. First, new-style tea drinks combine tea with milk, fruit and other ingredients, creating flavors that appeal to young people. Second, brands invest heavily in packaging and social media marketing, turning a cup of tea into a fashionable symbol. Third, the expansion of delivery services and chain stores has made tea drinks available almost everywhere.
+EN: However, the industry also faces problems, such as high sugar content, excessive packaging and fierce competition. In my view, tea brands should pay more attention to health by offering low-sugar options and using natural ingredients. Consumers should also develop healthy drinking habits and not follow trends blindly. Only by balancing taste and health can the industry develop sustainably.
+ZH: 柱状图展示了 2019 至 2024 年中国茶饮市场的规模。2019 年，市场规模约 2000 亿元。随着新式茶饮的迅速兴起，这一数字稳步增长至 2024 年的 3500 亿元，增长了 75%。30 岁以下的年轻消费者贡献了总消费量的一半以上。
+ZH: 有几个因素推动了这一繁荣。首先，新式茶饮把茶与牛奶、水果等原料结合，创造出吸引年轻人的口味。其次，品牌在包装和社交媒体营销上投入巨大，把一杯茶变成了时尚符号。第三，外卖服务和连锁门店的扩张让茶饮几乎随处可见。
+ZH: 然而，这一行业也面临问题，比如含糖量高、过度包装和竞争激烈。在我看来，茶饮品牌应更加注重健康，提供低糖选项并使用天然原料。消费者也应养成健康的饮用习惯，不要盲目跟风。只有兼顾口感与健康，行业才能可持续发展。
+TIP: bar chart || 柱状图
+TIP: tea beverage market || 茶饮市场
+TIP: new-style tea drinks || 新式茶饮
+TIP: flavors || 口味
+TIP: social media marketing || 社交媒体营销
+TIP: excessive packaging || 过度包装
+TIP: low-sugar options || 低糖选项
+TIP: sustainably || 可持续地
+
+@@ kaoyan2-23 | kaoyan2
+TITLE: Student Clubs Enrich Campus Life
+TITLEZH: 学生社团丰富校园生活
+TOPIC: 社团活动参与
+EN: As is shown in the pie chart, a survey on student club activities shows that 70% of college students have joined at least one club. Among them, 35% participate in sports clubs, 25% in academic clubs, 20% in art and music clubs, and 20% in volunteer organizations. About 60% of the members attend club activities at least once a week.
+EN: Joining clubs has become an important part of college life for several reasons. First, students hope to make friends with people who share similar interests. Second, clubs provide opportunities to develop practical skills such as organizing, communicating and cooperating, which are valuable for future careers. Third, club activities offer a good way to relax and relieve the pressure of study.
+EN: However, some students join too many clubs and find it hard to balance activities and study. In my opinion, we should choose one or two clubs that truly interest us and take an active part in them. We should also learn to manage our time and set study as our first priority. Quality matters more than quantity, both in club activities and in life.
+ZH: 正如饼图所示，一项关于学生社团活动的调查显示，70% 的大学生至少加入了一个社团。其中，35% 参加体育类社团，25% 参加学术类社团，20% 参加艺术音乐类社团，20% 参加志愿公益组织。约 60% 的成员每周至少参加一次社团活动。
+ZH: 加入社团已成为大学生活的重要组成部分，原因有几个。首先，学生希望结识志趣相投的朋友。其次，社团提供锻炼组织、沟通、合作等实践能力的机会，这些能力对未来的职业发展很有价值。第三，社团活动是放松身心、缓解学习压力的好方式。
+ZH: 然而，一些学生加入的社团过多，难以平衡活动与学习。在我看来，我们应选择一两个真正感兴趣的社团并积极参与。我们还应学会管理时间，把学习放在首位。无论社团活动还是生活，质量都比数量更重要。
+TIP: pie chart || 饼图
+TIP: student club activities || 学生社团活动
+TIP: academic clubs || 学术类社团
+TIP: volunteer organizations || 志愿公益组织
+TIP: practical skills || 实践能力
+TIP: relieve the pressure || 缓解压力
+TIP: first priority || 首要任务
+TIP: quality matters more than quantity || 质量比数量更重要
+
+@@ kaoyan2-24 | kaoyan2
+TITLE: Investing in a Green Future
+TITLEZH: 投资绿色未来
+TOPIC: 绿色能源投资
+EN: The bar chart illustrates China's investment in green energy from 2019 to 2024. In 2019, investment in renewable energy such as wind and solar power was about 500 billion yuan. By 2024, the figure had more than doubled to 1.1 trillion yuan. During the same period, the share of green energy in total electricity generation rose from 27% to 40%.
+EN: This growth reflects China's determination to achieve carbon neutrality. First, the government has set clear targets and provided financial support for clean energy projects. Second, technological progress has greatly reduced the cost of solar panels and wind turbines, making green energy more competitive. Third, growing public concern about air pollution and climate change has created strong social support for the transition.
+EN: In my opinion, investment in green energy is an investment in the future. However, we should also pay attention to the stability of the power grid and the protection of land and wildlife. More research should be done on energy storage. As individuals, we can support green energy by saving electricity and choosing green products. A sustainable future requires the joint efforts of government, enterprises and citizens.
+ZH: 柱状图展示了 2019 至 2024 年中国在绿色能源领域的投资。2019 年，风电、光伏等可再生能源投资约 5000 亿元。到 2024 年，这一数字翻了一倍多，达到 1.1 万亿元。同期，绿色能源占总发电量的比重从 27% 上升到 40%。
+ZH: 这一增长反映了中国实现碳中和的决心。首先，政府设定了明确目标，并为清洁能源项目提供资金支持。其次，技术进步大幅降低了太阳能板和风力涡轮机的成本，使绿色能源更具竞争力。第三，公众对空气污染和气候变化日益关注，为能源转型创造了强大的社会支持。
+ZH: 在我看来，投资绿色能源就是投资未来。然而，我们也应关注电网的稳定以及土地和野生动物的保护，还应加强储能技术研究。作为个人，我们可以通过节约用电、选择绿色产品来支持绿色能源。可持续的未来需要政府、企业和公民的共同努力。
+TIP: bar chart || 柱状图
+TIP: renewable energy || 可再生能源
+TIP: more than doubled || 翻了一倍多
+TIP: electricity generation || 发电量
+TIP: carbon neutrality || 碳中和
+TIP: financial support || 资金支持
+TIP: wind turbines || 风力涡轮机
+TIP: energy storage || 储能

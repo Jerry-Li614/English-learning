@@ -1,0 +1,753 @@
+/* VocabStep · 学习状态与记忆系统
+ * 熟悉度分级 + SM-2 风格间隔重复 + 生词/错词标记 + 每日计划 + 本地持久化
+ */
+(function (global) {
+  'use strict';
+
+  var RAW = global.VOCAB_DATA;
+  if (!RAW) throw new Error('词库数据 data.js 未加载');
+
+  var FIELDS = RAW.meta.fields;
+  var KEY = 'vocabstep_state_v1';
+  var DAY = 86400000;
+  var MAX_INTERVAL = 180 * 1440; // 分钟
+
+  var WORDS = [];
+  var BY_ID = {};
+
+  function firstMeaning(m) {
+    if (!m) return '';
+    var s = String(m).replace(/\s*\[[^\]]*\]/g, '').replace(/^(n|v|vt|vi|adj|adv|prep|conj|num|art|pron|int)\.\s*/i, '');
+    var parts = s.split(/[；;、，,]/).filter(Boolean);
+    var out = (parts[0] || s).trim();
+    return out.length > 16 ? out.slice(0, 15) + '…' : out;
+  }
+
+  var LEVEL_NAMES = ['未学习', '生疏', '模糊', '熟悉', '熟练', '掌握'];
+  var RATINGS = [
+    { key: 'again', label: '不认识', hint: '10 分钟后', cls: 'again' },
+    { key: 'hard', label: '模糊', hint: '约 1 天', cls: 'hard' },
+    { key: 'good', label: '认识', hint: '按记忆曲线', cls: 'good' },
+    { key: 'easy', label: '简单', hint: '更长间隔', cls: 'easy' },
+    { key: 'known', label: '完全认识', hint: '不用再复习', cls: 'known' }
+  ];
+
+  function dateKey(d) {
+    d = d || new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function shiftDate(key, deltaDays) {
+    var p = key.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + deltaDays);
+    return dateKey(d);
+  }
+
+  function emptyDay() {
+    return { newWords: 0, reviews: 0, correct: 0, wrong: 0, minutes: 0, sessions: 0 };
+  }
+
+  function defaultState() {
+    return {
+      v: 1,
+      createdAt: dateKey(),
+      settings: { dailyNew: 20, autoSpeak: false, accent: 'en-US', theme: 'light' },
+      records: {},
+      days: {},
+      sessions: [],
+      customWords: [],
+      nextCustomId: 900000,
+      essayMarks: {},
+      streak: { current: 0, best: 0, last: '', total: 0 }
+    };
+  }
+
+  function load() {
+    try {
+      var raw = global.localStorage.getItem(KEY);
+      if (!raw) return defaultState();
+      var s = JSON.parse(raw);
+      if (!s || s.v !== 1) return defaultState();
+      var base = defaultState();
+      s.settings = Object.assign(base.settings, s.settings || {});
+      s.records = s.records || {};
+      s.days = s.days || {};
+      s.sessions = s.sessions || [];
+      s.customWords = Array.isArray(s.customWords) ? s.customWords : [];
+      s.nextCustomId = Number(s.nextCustomId) || 900000;
+      s.essayMarks = (s.essayMarks && typeof s.essayMarks === 'object') ? s.essayMarks : {};
+      s.streak = Object.assign(base.streak, s.streak || {});
+      s.createdAt = s.createdAt || base.createdAt;
+      return s;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  var state = load();
+  var listeners = [];
+
+  /* ---------- 词库索引：系统词库 + 个人词库 ---------- */
+
+  function isCustom(w) { return !!(w && (w.t & 4)); }
+
+  function normalizeCustom(c) {
+    var o = Object.assign({}, c);
+    o.tags = ['custom'];
+    o.label = '个人词库';
+    o.short = firstMeaning(o.m);
+    o.hl = Array.isArray(o.hl) && o.hl.length ? o.hl : [o.w];
+    o.p = o.p || '';
+    o.e = o.e || '';
+    o.et = o.et || '';
+    o.s = o.s || '手动添加';
+    o.f = o.f || 0;
+    o.g = 0;
+    o.c = o.c || '';
+    o.k = o.k || '个人词库';
+    return o;
+  }
+
+  function rebuildIndex() {
+    WORDS.length = 0;
+    RAW.words.forEach(function (row, i) {
+      var o = { index: i };
+      FIELDS.forEach(function (k, j) { o[k] = row[j]; });
+      o.tags = [];
+      if (o.t & 1) o.tags.push('cet6');
+      if (o.t & 2) o.tags.push('netem');
+      o.label = o.tags.length === 2 ? '六级 · 考研' : (o.tags[0] === 'cet6' ? '六级' : '考研');
+      o.short = firstMeaning(o.m);
+      WORDS.push(o);
+    });
+    state.customWords.forEach(function (c) { WORDS.push(normalizeCustom(c)); });
+    BY_ID = {};
+    WORDS.forEach(function (w) { BY_ID[w.id] = w; });
+  }
+  rebuildIndex();
+
+  function wordForms(word) {
+    var w = String(word || '').toLowerCase().trim();
+    var out = [w];
+    if (w.endsWith('e')) out.push(w + 'd', w + 's', w.slice(0, -1) + 'ing');
+    else if (/y$/.test(w) && w.length > 1) out.push(w + 's', w.slice(0, -1) + 'ies', w.slice(0, -1) + 'ied', w + 'ing');
+    else {
+      out.push(w + 's', w + 'es', w + 'ed', w + 'ing');
+      if (w.length > 2 && /[^aeiou]$/.test(w) && /[aeiou][^aeiou]$/.test(w)) {
+        out.push(w + w.charAt(w.length - 1) + 'ed', w + w.charAt(w.length - 1) + 'ing');
+      }
+    }
+    if (w.endsWith('ise')) out.push(w.replace(/ise$/, 'ize'));
+    if (w.endsWith('yse')) out.push(w.replace(/yse$/, 'yze'));
+    return out.filter(Boolean);
+  }
+
+  function exampleContains(word, sentence) {
+    var s = String(sentence || '').toLowerCase();
+    return wordForms(word).some(function (f) {
+      return new RegExp('\\b' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(s);
+    });
+  }
+
+  function findWord(text) {
+    var key = String(text || '').trim().toLowerCase();
+    if (!key) return null;
+    for (var i = 0; i < WORDS.length; i++) {
+      if (WORDS[i].w.toLowerCase() === key) {
+        return { word: WORDS[i], source: isCustom(WORDS[i]) ? 'custom' : 'builtin' };
+      }
+    }
+    return null;
+  }
+
+  function customWords() { return state.customWords.slice(); }
+
+  function addCustomWord(data) {
+    var id = Number(state.nextCustomId) || 900000;
+    state.nextCustomId = id + 1;
+    var word = String(data.w).trim();
+    var example = data.e || 'Can you explain the word "' + word + '" in your own words?';
+    var exampleZh = data.et || '你能用自己的话解释一下“' + word + '”这个词吗？';
+    var rec = {
+      id: id, w: word, p: data.p || '', m: data.m, e: example, et: exampleZh,
+      s: '手动添加', t: 4, g: 0, f: 0, c: '', k: '个人词库',
+      hl: wordForms(word).filter(function (f) { return example.toLowerCase().indexOf(f) >= 0; }),
+      score: 200, createdAt: Date.now()
+    };
+    state.customWords.push(rec);
+    rebuildIndex();
+    save();
+    return rec;
+  }
+
+  function removeCustomWord(id) {
+    id = Number(id);
+    var idx = -1;
+    state.customWords.forEach(function (c, i) { if (Number(c.id) === id) idx = i; });
+    if (idx < 0) return false;
+    state.customWords.splice(idx, 1);
+    delete state.records[id];
+    rebuildIndex();
+    save();
+    return true;
+  }
+
+  function save() {
+    try {
+      global.localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn('VocabStep: 无法保存进度', e);
+    }
+    listeners.forEach(function (fn) { fn(state); });
+  }
+
+  function today() {
+    var k = dateKey();
+    if (!state.days[k]) state.days[k] = emptyDay();
+    return state.days[k];
+  }
+
+  function newRecord(id) {
+    return {
+      id: id, level: 0, reps: 0, lapses: 0, ef: 2.5, interval: 0, due: 0,
+      seen: 0, correct: 0, wrong: 0, star: false, unfamiliar: false,
+      wrongMarked: false, retired: false, last: 0, history: []
+    };
+  }
+
+  function record(id) {
+    id = Number(id);
+    return state.records[id] || null;
+  }
+
+  function ensure(id) {
+    id = Number(id);
+    if (!state.records[id]) state.records[id] = newRecord(id);
+    return state.records[id];
+  }
+
+  /* 评分：r = 0 不认识 / 1 模糊 / 2 认识 / 3 简单
+   * isNew 表示本次属于“新学”而非“复习”，用于每日进度统计 */
+  function rate(id, r, isNew) {
+    var now = Date.now();
+    var rec = ensure(id);
+    var first = rec.seen === 0;
+    rec.seen += 1;
+    rec.last = now;
+    rec.history.push({ t: now, r: r });
+    if (rec.history.length > 12) rec.history.shift();
+
+    var d = today();
+    if (isNew) d.newWords += 1; else d.reviews += 1;
+
+    if (r === 4) {
+      // 完全认识：标记为已掌握并从后续复习队列移除
+      rec.retired = true;
+      rec.level = 5;
+      rec.unfamiliar = false;
+      rec.wrongMarked = false;
+      rec.correct += 1;
+      rec.reps += 1;
+      rec.interval = 0;
+      rec.due = 0;
+      d.correct += 1;
+    } else if (r === 0) {
+      rec.wrong += 1;
+      rec.lapses += 1;
+      rec.unfamiliar = true;
+      rec.wrongMarked = true;
+      rec.reps = 0;
+      rec.level = Math.max(1, rec.level - 1);
+      rec.ef = Math.max(1.3, rec.ef - 0.2);
+      rec.interval = 10;
+      rec.due = now + 10 * 60000;
+      d.wrong += 1;
+    } else {
+      rec.correct += 1;
+      rec.reps += 1;
+      if (r === 1) {
+        rec.level = first ? 2 : Math.max(2, rec.level);
+        rec.ef = Math.max(1.3, rec.ef - 0.12);
+        rec.interval = rec.interval <= 10 ? 1440 : Math.max(1440, Math.round(rec.interval * 1.2));
+        rec.unfamiliar = true;
+        rec.wrongMarked = false;
+      } else if (r === 2) {
+        rec.level = first ? 3 : Math.min(5, rec.level + 1);
+        rec.interval = rec.interval <= 10 ? 1440 : Math.round(rec.interval * rec.ef);
+        rec.unfamiliar = false;
+        rec.wrongMarked = false;
+      } else {
+        rec.level = first ? 4 : Math.min(5, rec.level + 1);
+        rec.ef = Math.min(3.2, rec.ef + 0.1);
+        rec.interval = rec.interval <= 10 ? 4320 : Math.round(rec.interval * rec.ef * 1.25);
+        rec.unfamiliar = false;
+        rec.wrongMarked = false;
+      }
+      rec.interval = Math.min(rec.interval, MAX_INTERVAL);
+      rec.due = now + rec.interval * 60000;
+      d.correct += 1;
+    }
+
+    touchStreak();
+    save();
+    return rec;
+  }
+
+  function mark(id, field, value) {
+    var rec = ensure(id);
+    rec[field] = value === undefined ? !rec[field] : !!value;
+    touchStreak();
+    save();
+    return rec[field];
+  }
+
+  function resetWord(id) {
+    delete state.records[Number(id)];
+    save();
+  }
+
+  function touchStreak() {
+    var k = dateKey();
+    var st = state.streak;
+    if (st.last === k) return;
+    if (st.last === shiftDate(k, -1)) st.current += 1;
+    else if (st.last !== k) st.current = 1;
+    st.last = k;
+    st.best = Math.max(st.best, st.current);
+    st.total += 1;
+  }
+
+  function finishSession(info) {
+    var d = today();
+    d.sessions += 1;
+    d.minutes += info.minutes || 0;
+    state.sessions.unshift({
+      t: Date.now(), mode: info.mode || '', count: info.count || 0,
+      accuracy: info.accuracy || 0, scope: info.scope || ''
+    });
+    if (state.sessions.length > 100) state.sessions.length = 100;
+    save();
+  }
+
+  /* ---------- 队列 ---------- */
+
+  function wordById(id) { return BY_ID[Number(id)] || null; }
+
+  function idsInGroup(n) {
+    var out = [];
+    WORDS.forEach(function (w) { if (w.g === n) out.push(w.id); });
+    return out;
+  }
+
+  function isNewWord(w) {
+    var r = record(w.id);
+    return !r || r.seen === 0;
+  }
+
+  function inGroup(w, group) {
+    if (!group) return true;
+    if (group === 'custom') return isCustom(w);
+    return w.g === group;
+  }
+
+  function newQueue(limit, group) {
+    var out = [];
+    for (var i = 0; i < WORDS.length && out.length < limit; i++) {
+      var w = WORDS[i];
+      if (!inGroup(w, group)) continue;
+      if (isNewWord(w)) out.push(w.id);
+    }
+    return out;
+  }
+
+  function dueQueue(limit, group) {
+    var now = Date.now();
+    var list = [];
+    WORDS.forEach(function (w) {
+      if (!inGroup(w, group)) return;
+      var r = record(w.id);
+      if (r && r.seen > 0 && !r.retired && r.due > 0 && r.due <= now) list.push(w.id);
+    });
+    list.sort(function (a, b) { return record(a).due - record(b).due; });
+    return limit ? list.slice(0, limit) : list;
+  }
+
+  function filteredQueue(field, group) {
+    var list = [];
+    WORDS.forEach(function (w) {
+      if (!inGroup(w, group)) return;
+      var r = record(w.id);
+      if (r && r[field]) list.push(w.id);
+    });
+    return list;
+  }
+
+  function queueForScope(scope, limit, group) {
+    var n = limit || 99999;
+    if (scope === 'new') return newQueue(n, group);
+    if (scope === 'due') return dueQueue(n, group);
+    if (scope === 'custom') return WORDS.filter(isCustom).map(function (w) { return w.id; }).slice(0, n);
+    var field = scope === 'unfamiliar' ? 'unfamiliar' : scope === 'wrong' ? 'wrongMarked' : scope === 'star' ? 'star' : null;
+    if (!field) return [];
+    return filteredQueue(field, group).slice(0, n);
+  }
+
+  /* ---------- 统计 ---------- */
+
+  function counts() {
+    var learned = 0, mastered = 0, familiar = 0, unfamiliar = 0, wrong = 0, star = 0;
+    var levels = [0, 0, 0, 0, 0, 0];
+    var correct = 0, wrongAns = 0;
+    Object.keys(state.records).forEach(function (k) {
+      var r = state.records[k];
+      // 星标可在评分之前就收藏（词卡上的收藏按钮），因此独立于是否已学习来统计
+      if (r.star) star++;
+      if (!state.records[k].seen) return;
+      learned++;
+      levels[Math.max(0, Math.min(5, r.level))]++;
+      if (r.level >= 5) mastered++;
+      if (r.level >= 3 && !r.unfamiliar) familiar++; else unfamiliar++;
+      if (r.wrongMarked) wrong++;
+      correct += r.correct;
+      wrongAns += r.wrong;
+    });
+    return {
+      total: WORDS.length, custom: state.customWords.length,
+      learned: learned, mastered: mastered,
+      familiar: familiar, unfamiliar: unfamiliar, wrong: wrong, star: star,
+      levels: levels, correct: correct, wrongAns: wrongAns,
+      accuracy: correct + wrongAns ? Math.round(correct / (correct + wrongAns) * 100) : 0,
+      due: dueQueue(0).length,
+      newAvailable: WORDS.length - learned
+    };
+  }
+
+  function groupStats(n) {
+    var ids = idsInGroup(n);
+    var learned = 0, mastered = 0, due = 0;
+    ids.forEach(function (id) {
+      var r = record(id);
+      if (r && r.seen > 0) learned++;
+      if (r && r.level >= 5) mastered++;
+      if (r && r.seen > 0 && r.due > 0 && r.due <= Date.now()) due++;
+    });
+    return { number: n, total: ids.length, learned: learned, mastered: mastered, due: due, percent: ids.length ? Math.round(learned / ids.length * 100) : 0 };
+  }
+
+  function dayStats(key) { return state.days[key] || emptyDay(); }
+
+  function lastDays(n) {
+    var out = [];
+    for (var i = n - 1; i >= 0; i--) {
+      var k = shiftDate(dateKey(), -i);
+      out.push({ key: k, label: k.slice(5), stats: dayStats(k) });
+    }
+    return out;
+  }
+
+  function futureDue(days) {
+    var out = [];
+    var now = Date.now();
+    for (var i = 0; i < days; i++) {
+      var start = i === 0 ? now : new Date().setHours(0, 0, 0, 0) + i * DAY;
+      var end = i === 0 ? new Date().setHours(23, 59, 59, 999) : start + DAY;
+      var n = 0;
+      Object.keys(state.records).forEach(function (k) {
+        var r = state.records[k];
+        if (r.seen > 0 && r.due > start && r.due <= end) n++;
+      });
+      out.push({ day: i, count: n });
+    }
+    return out;
+  }
+
+  function plan() {
+    var d = today();
+    var limit = Number(state.settings.dailyNew) || 20;
+    return {
+      newDone: d.newWords,
+      newTarget: limit,
+      newLeft: Math.max(0, limit - d.newWords),
+      reviewDue: dueQueue(0).length,
+      reviewDone: d.reviews,
+      unfamiliar: filteredQueue('unfamiliar').length,
+      wrong: filteredQueue('wrongMarked').length,
+      star: filteredQueue('star').length,
+      future: futureDue(7)
+    };
+  }
+
+  function exportData() {
+    return JSON.stringify({ exportedAt: new Date().toISOString(), state: state }, null, 2);
+  }
+
+  function importData(text) {
+    var obj = JSON.parse(text);
+    var s = obj && obj.state ? obj.state : obj;
+    if (!s || s.v !== 1 || typeof s.records !== 'object') throw new Error('文件格式不正确');
+    state = s;
+    state.customWords = Array.isArray(state.customWords) ? state.customWords : [];
+    state.nextCustomId = Number(state.nextCustomId) || 900000;
+    state.essayMarks = (state.essayMarks && typeof state.essayMarks === 'object') ? state.essayMarks : {};
+    rebuildIndex();
+    save();
+    return true;
+  }
+
+  function resetAll() {
+    state = defaultState();
+    rebuildIndex();
+    save();
+  }
+
+  /* ---------- 范文标注（高亮区间） ---------- */
+
+  function mergeIntervals(list) {
+    list.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var out = [];
+    list.forEach(function (m) {
+      if (!m || m[1] <= m[0]) return;
+      if (out.length && m[0] <= out[out.length - 1][1]) {
+        out[out.length - 1][1] = Math.max(out[out.length - 1][1], m[1]);
+      } else {
+        out.push([m[0], m[1]]);
+      }
+    });
+    return out;
+  }
+
+  function essayMarks(id) {
+    return state.essayMarks[id] || {};
+  }
+
+  function addEssayMark(id, side, p, start, end) {
+    start = Number(start); end = Number(end);
+    if (!(end > start)) return essayMarks(id);
+    if (!state.essayMarks[id]) state.essayMarks[id] = {};
+    var key = side + ':' + p;
+    var list = (state.essayMarks[id][key] || []).slice();
+    list.push([start, end]);
+    state.essayMarks[id][key] = mergeIntervals(list);
+    save();
+    return state.essayMarks[id];
+  }
+
+  function removeEssayMark(id, side, p, start, end) {
+    start = Number(start); end = Number(end);
+    var essay = state.essayMarks[id];
+    if (!essay) return {};
+    var key = side + ':' + p;
+    var list = essay[key] || [];
+    var out = [];
+    list.forEach(function (m) {
+      if (m[1] <= start || m[0] >= end) { out.push(m); return; }
+      if (m[0] < start) out.push([m[0], start]);
+      if (m[1] > end) out.push([end, m[1]]);
+    });
+    if (out.length) essay[key] = mergeIntervals(out);
+    else delete essay[key];
+    if (!Object.keys(essay).length) delete state.essayMarks[id];
+    save();
+    return state.essayMarks[id] || {};
+  }
+
+  function clearEssayMarks(id) {
+    if (state.essayMarks[id]) {
+      delete state.essayMarks[id];
+      save();
+    }
+  }
+
+  function essayMarkCount(id) {
+    var essay = state.essayMarks[id];
+    if (!essay) return 0;
+    var n = 0;
+    Object.keys(essay).forEach(function (k) { n += essay[k].length; });
+    return n;
+  }
+
+  /* ---------- 联网自动查词（可选，离线时本地词库仍可用） ---------- */
+
+  var POS_MAP = {
+    noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.',
+    pronoun: 'pron.', preposition: 'prep.', conjunction: 'conj.',
+    interjection: 'int.', article: 'art.', numeral: 'num.'
+  };
+
+  function fetchJSON(url, timeout) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('请求超时')); } }, timeout || 12000);
+      fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
+        if (!r.ok) throw new Error('查询服务暂不可用（' + r.status + '）');
+        return r.json();
+      }).then(function (data) {
+        if (!done) { done = true; clearTimeout(timer); resolve(data); }
+      }).catch(function (err) {
+        if (!done) { done = true; clearTimeout(timer); reject(err); }
+      });
+    });
+  }
+
+  function translate(text) {
+    if (!text) return Promise.resolve('');
+    var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=en|zh-CN';
+    return fetchJSON(url, 12000).then(function (d) {
+      var out = d && d.responseData && d.responseData.translatedText;
+      if (!out || /^MYMEMORY WARNING/i.test(out)) return '';
+      return out.replace(/<\/?[^>]+>/g, '').trim();
+    }).catch(function () { return ''; });
+  }
+
+  function cleanDefinition(text) {
+    return String(text || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  /* 从一段文本中切出包含目标词的自然语言句子 */
+  function extractSentences(raw, word) {
+    var parts = String(raw || '').split(/(?<=[.!?])\s+|\n+/).map(function (s) { return s.trim(); });
+    var out = [];
+    parts.forEach(function (p) {
+      if (p.length < 12 || p.length > 240) return;
+      if (/^\d{4}[,\s]/.test(p) || /^[\d,\s]+$/.test(p)) return; // 去掉引用年份/纯数字行
+      if (p.indexOf('://') >= 0 || /\b(?:speech|etymology|from|cf)\b/i.test(p.slice(0, 12))) return;
+      if (/^[A-Z][a-z]+ [A-Z]/.test(p) && !exampleContains(word, p)) return; // 人名/书名开头且无目标词
+      if (exampleContains(word, p)) out.push(p);
+    });
+    return out;
+  }
+
+  /* 从词典条目中挑出包含目标词、长度适中的英文例句 */
+  function pickExample(entry, word) {
+    var candidates = [];
+    (entry.entries || []).forEach(function (en) {
+      (en.senses || []).forEach(function (sense) {
+        (sense.examples || []).forEach(function (ex) {
+          if (typeof ex !== 'string') return;
+          extractSentences(ex, word).forEach(function (s) {
+            candidates.push({ text: s, preferred: true });
+          });
+        });
+      });
+    });
+    candidates.sort(function (a, b) { return Math.abs(a.text.length - 75) - Math.abs(b.text.length - 75); });
+    if (!candidates.length) return '';
+    var sentence = candidates[0].text.replace(/\s+/g, ' ').trim();
+    if (/[.!?]$/.test(sentence)) return sentence;
+    return sentence + '.';
+  }
+
+  /* 输入英文单词，返回 { p, m, e, et, source }；优先命中本地词库 */
+  function lookupWord(text) {
+    var w = String(text || '').trim();
+    var key = w.toLowerCase();
+    if (!w) return Promise.reject(new Error('请输入英文单词'));
+
+    // 1) 本地系统词库：释义与真题例句质量最高，且完全离线
+    var local = null;
+    for (var i = 0; i < WORDS.length; i++) {
+      if (!isCustom(WORDS[i]) && WORDS[i].w.toLowerCase() === key) { local = WORDS[i]; break; }
+    }
+    if (local && local.e) {
+      return Promise.resolve({ p: local.p || '', m: local.m || '', e: local.e, et: local.et || '', source: 'local' });
+    }
+
+    // 2) 联网查询：freedictionaryapi 提供音标/释义/例句，翻译服务提供中文
+    var entryPromise = fetchJSON('https://freedictionaryapi.com/api/v1/entries/en/' + encodeURIComponent(key), 12000);
+    var wordZhPromise = translate(w);
+    return Promise.all([entryPromise.catch(function () { return null; }), wordZhPromise]).then(function (res) {
+      var entry = res[0], wordZh = res[1];
+      if (!entry || !entry.entries || !entry.entries.length) {
+        throw new Error('没有找到“' + w + '”的释义，请检查拼写或手动填写');
+      }
+      var first = entry.entries[0];
+      var phonetic = '';
+      for (var i = 0; i < entry.entries.length && !phonetic; i++) {
+        var ps = entry.entries[i].pronunciations || [];
+        if (ps.length && ps[0].text) phonetic = ps[0].text;
+      }
+      if (phonetic && !/^[/[]/.test(phonetic)) phonetic = '/' + phonetic + '/';
+
+      var pos = POS_MAP[first.partOfSpeech] || '';
+      var sense = (first.senses || []).filter(function (s) { return s.definition; })[0] || {};
+      var defZh = cleanDefinition(sense.definition);
+      var meaning = wordZh || (defZh ? defZh : '');
+      if (meaning && pos && meaning.indexOf(pos) !== 0) meaning = pos + ' ' + meaning;
+
+      var example = pickExample(entry, w);
+      // 例句优先选包含目标词的；没有则尝试 dictionaryapi.dev 的 example
+      if (!example || !exampleContains(w, example)) {
+        return fetchJSON('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(key), 10000).catch(function () { return null; }).then(function (alt) {
+          var altEx = '';
+          if (alt && alt[0] && alt[0].meanings) {
+            alt[0].meanings.some(function (m) {
+              return (m.definitions || []).some(function (d) {
+                if (d.example && exampleContains(w, d.example)) { altEx = d.example; return true; }
+                return false;
+              });
+            });
+          }
+          var text2 = exampleContains(w, example) ? example : (altEx || example);
+          if (!text2) return { p: phonetic, m: meaning, e: '', et: '', source: 'online' };
+          if (!/[.!?]$/.test(text2)) text2 += '.';
+          return translate(text2).then(function (et) {
+            return { p: phonetic, m: meaning, e: text2, et: et || '', source: 'online' };
+          });
+        });
+      }
+      return translate(example).then(function (et) {
+        return { p: phonetic, m: meaning, e: example, et: et || '', source: 'online' };
+      });
+    });
+  }
+
+  global.VocabStore = {
+    WORDS: WORDS,
+    meta: RAW.meta,
+    isCustom: isCustom,
+    customWords: customWords,
+    findWord: findWord,
+    exampleContains: exampleContains,
+    addCustomWord: addCustomWord,
+    removeCustomWord: removeCustomWord,
+    lookupWord: lookupWord,
+    LEVEL_NAMES: LEVEL_NAMES,
+    RATINGS: RATINGS,
+    settings: function () { return state.settings; },
+    setSetting: function (k, v) { state.settings[k] = v; save(); },
+    state: function () { return state; },
+    subscribe: function (fn) { listeners.push(fn); },
+    record: record,
+    ensure: ensure,
+    rate: rate,
+    mark: mark,
+    resetWord: resetWord,
+    finishSession: finishSession,
+    wordById: wordById,
+    idsInGroup: idsInGroup,
+    newQueue: newQueue,
+    dueQueue: dueQueue,
+    filteredQueue: filteredQueue,
+    queueForScope: queueForScope,
+    counts: counts,
+    groupStats: groupStats,
+    dayStats: dayStats,
+    lastDays: lastDays,
+    futureDue: futureDue,
+    plan: plan,
+    dateKey: dateKey,
+    exportData: exportData,
+    importData: importData,
+    resetAll: resetAll,
+    essayMarks: essayMarks,
+    addEssayMark: addEssayMark,
+    removeEssayMark: removeEssayMark,
+    clearEssayMarks: clearEssayMarks,
+    essayMarkCount: essayMarkCount,
+    save: save
+  };
+})(window);

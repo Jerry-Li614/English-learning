@@ -1,0 +1,112 @@
+# 考研英语二 图表作文 01-06
+@@ kaoyan2-01 | kaoyan2
+TITLE: The Consumption Structure of College Students
+TITLEZH: 大学生消费结构
+TOPIC: 大学生消费结构
+EN: As is shown in the pie chart, the consumption structure of college students has changed significantly. Food accounts for the largest share, at 45%, followed by study-related expenses at 20%. Entertainment takes up 15%, while clothing and other items make up 10% each. Compared with the past, students now spend a larger proportion of their money on learning and personal development.
+EN: Several factors contribute to this change. First, with the improvement of living standards, families can afford to give their children more pocket money. Second, faced with fierce competition in the job market, more students are willing to invest in books, online courses and training programs to improve themselves. Third, influenced by social media and advertising, some students spend too much on entertainment and fashionable clothes, which deserves our attention.
+EN: In my view, college students should establish a rational attitude toward consumption. We should put study and self-improvement first, make a monthly budget and avoid blind comparison with others. Only by spending wisely can we develop a healthy habit of managing money and lay a solid foundation for our future life.
+ZH: 正如饼图所示，大学生的消费结构发生了显著变化。餐饮占比最大，达 45%，其次是学习相关支出，占 20%。娱乐占 15%，服饰和其他各项各占 10%。与过去相比，学生把更大比例的钱花在了学习和个人发展上。
+ZH: 有几个因素促成了这一变化。首先，随着生活水平提高，家庭有能力给孩子更多零花钱。其次，面对就业市场的激烈竞争，更多学生愿意投资于书籍、网课和培训项目来提升自己。第三，受社交媒体和广告影响，一些学生在娱乐和时尚服饰上花费过多，这值得我们关注。
+ZH: 在我看来，大学生应树立理性的消费观。我们应把学习和自我提升放在首位，制定每月预算，避免盲目攀比。只有明智消费，我们才能养成健康的理财习惯，为未来生活打下坚实基础。
+TIP: pie chart || 饼图
+TIP: accounts for || 占（比例）
+TIP: study-related expenses || 学习相关支出
+TIP: contribute to || 促成
+TIP: fierce competition || 激烈竞争
+TIP: invest in || 投资于
+TIP: blind comparison || 盲目攀比
+TIP: monthly budget || 每月预算
+
+@@ kaoyan2-02 | kaoyan2
+TITLE: Changes in Library Borrowing
+TITLEZH: 图书馆借阅量的变化
+TOPIC: 图书馆借阅量
+EN: The line chart shows the changes in library borrowing over the past five years. The number of paper books borrowed dropped steadily from 120,000 in 2020 to 80,000 in 2024, a decrease of about 33%. Meanwhile, the downloads of e-books rose sharply from 30,000 to 95,000, nearly tripling over the same period.
+EN: The trend can be explained by several reasons. To begin with, the popularity of smartphones and tablets has made it much easier for readers to access electronic resources anytime and anywhere. In addition, libraries have invested heavily in digital collections and improved their online services, attracting more users. Moreover, young people today prefer the convenience of reading on screens, although some still enjoy the feel of paper books.
+EN: In my opinion, the decline of paper reading does not mean the decline of reading itself. Whether on paper or on screen, what matters is that we keep reading and thinking. Libraries should continue to update their services, and readers should make good use of both forms to enrich their knowledge.
+ZH: 折线图展示了过去五年图书馆借阅情况的变化。纸质书的借阅量从 2020 年的 12 万册稳步下降到 2024 年的 8 万册，降幅约 33%。与此同时，电子书的下载量从 3 万次猛增到 9.5 万次，同期几乎增长了两倍。
+ZH: 这一趋势可以用几个原因来解释。首先，智能手机和平板电脑的普及让读者随时随地获取电子资源变得容易得多。此外，图书馆在数字馆藏上投入巨大，并改善了在线服务，吸引了更多用户。再者，如今的年轻人更喜欢在屏幕上阅读的便利，尽管仍有一些人享受纸质书的手感。
+ZH: 在我看来，纸质阅读的减少并不意味着阅读本身的衰落。无论是在纸上还是在屏幕上，重要的是我们保持阅读和思考。图书馆应继续更新服务，读者也应善用两种形式来丰富知识。
+TIP: line chart || 折线图
+TIP: dropped steadily || 稳步下降
+TIP: downloads of e-books || 电子书下载量
+TIP: rose sharply || 猛增
+TIP: tripling || 增长两倍
+TIP: digital collections || 数字馆藏
+TIP: what matters is that || 重要的是……
+
+@@ kaoyan2-03 | kaoyan2
+TITLE: A Survey on Part-Time Jobs Among College Students
+TITLEZH: 大学生兼职调查
+TOPIC: 兼职调查
+EN: As is shown in the bar chart, a recent survey on part-time jobs among college students reveals some interesting findings. About 60% of the students have taken a part-time job. Among them, 45% say they work mainly to earn pocket money, 35% hope to gain work experience, and the remaining 20% want to improve their social skills.
+EN: This phenomenon reflects the changing attitude of young people toward work. With the rising cost of living, many students are unwilling to rely entirely on their parents and choose to support themselves partly through part-time jobs. At the same time, employers increasingly value practical experience, which pushes students to step out of the campus and learn about society. However, some students take too many jobs and neglect their studies, which may affect their academic performance.
+EN: Therefore, college students should strike a balance between study and work. Part-time jobs can broaden our horizons and cultivate independence, but they should not take up too much time. We ought to choose jobs related to our majors and make a reasonable schedule. Only in this way can part-time work truly benefit our growth.
+ZH: 正如柱状图所示，一项关于大学生兼职的最新调查揭示了一些有趣的发现。约 60% 的学生做过兼职。其中，45% 的人表示兼职主要是为了赚取零花钱，35% 希望积累工作经验，其余 20% 想提升社交能力。
+ZH: 这一现象反映了年轻人对工作态度的变化。随着生活成本上升，许多学生不愿完全依赖父母，选择通过兼职部分自食其力。同时，雇主越来越看重实践经验，这促使学生走出校园、了解社会。然而，一些学生兼职过多，忽视了学业，可能影响学习成绩。
+ZH: 因此，大学生应在学习与工作之间取得平衡。兼职可以开阔眼界、培养独立性，但不应占用过多时间。我们应选择与专业相关的兼职，并合理安排时间。只有这样，兼职才能真正有益于我们的成长。
+TIP: bar chart || 柱状图
+TIP: part-time jobs || 兼职
+TIP: pocket money || 零花钱
+TIP: gain work experience || 积累工作经验
+TIP: step out of the campus || 走出校园
+TIP: neglect their studies || 忽视学业
+TIP: strike a balance || 取得平衡
+
+@@ kaoyan2-04 | kaoyan2
+TITLE: The Rapid Growth of Online Shopping Users
+TITLEZH: 网购用户规模快速增长
+TOPIC: 网购用户规模
+EN: The bar chart illustrates the rapid growth of online shopping users in China. In 2019, the number of online shoppers was about 600 million, and by 2024 it had reached 900 million, an increase of 50%. Online shopping has become an indispensable part of daily life for most Chinese people.
+EN: Several factors have driven this remarkable growth. First, the widespread use of smartphones and the improvement of mobile payment have made shopping possible with a single click. Second, express delivery networks have expanded even to remote villages, so goods can reach customers quickly. Third, online stores often offer lower prices and a wider variety of products than physical shops, which attracts consumers of all ages. The outbreak of the pandemic also accelerated the shift to online shopping.
+EN: While enjoying the convenience of e-commerce, we should also stay rational. We should compare prices carefully, read reviews and be cautious about false advertising. Moreover, we should protect our personal information and be polite to delivery workers. Only by consuming wisely can we truly benefit from the digital economy.
+ZH: 柱状图展示了中国网购用户的快速增长。2019 年，网购用户约为 6 亿，到 2024 年已达到 9 亿，增长了 50%。网购已成为大多数中国人日常生活中不可或缺的一部分。
+ZH: 有几个因素推动了这一显著增长。首先，智能手机的普及和移动支付的完善让一键购物成为可能。其次，快递网络已扩展到偏远乡村，商品能迅速送达顾客手中。第三，网店往往比实体店价格更低、品类更丰富，吸引了各年龄段的消费者。疫情的暴发也加速了人们向网购的转变。
+ZH: 在享受电商便利的同时，我们也应保持理性。我们应仔细比价、查看评价、警惕虚假广告。此外，我们应保护个人信息，礼貌对待快递员。只有明智消费，我们才能真正从数字经济中受益。
+TIP: bar chart || 柱状图
+TIP: online shopping users || 网购用户
+TIP: indispensable || 不可或缺的
+TIP: mobile payment || 移动支付
+TIP: express delivery || 快递
+TIP: remote villages || 偏远乡村
+TIP: stay rational || 保持理性
+TIP: digital economy || 数字经济
+
+@@ kaoyan2-05 | kaoyan2
+TITLE: How Urban Residents Travel
+TITLEZH: 城市居民出行方式
+TOPIC: 公共交通出行占比
+EN: The pie chart shows how urban residents choose their means of transportation. Public transport is the most popular choice: the subway accounts for 35% and buses for 30%, making up 65% in total. Shared bikes take up 15%, while private cars account for only 12%. The remaining 8% choose other ways such as taxis and walking.
+EN: The data reflect the success of green travel policies in recent years. City governments have expanded subway lines and improved bus services, making public transport faster and more comfortable. Meanwhile, shared bikes have solved the "last mile" problem for commuters and are welcomed by young people. Rising parking fees and traffic restrictions on private cars have also encouraged citizens to leave their cars at home.
+EN: In my opinion, public transport should be further improved to meet people's needs. We can call for more frequent buses, better connections between subway stations and bus stops, and safer bike lanes. As citizens, we should also consciously choose green travel. If more people take public transport, our cities will be less crowded and the air will be cleaner.
+ZH: 饼图展示了城市居民如何选择出行方式。公共交通是最受欢迎的选择：地铁占 35%，公交占 30%，合计 65%。共享单车占 15%，私家车仅占 12%。其余 8% 选择出租车、步行等其他方式。
+ZH: 这些数据反映了近年来绿色出行政策的成效。市政府扩建了地铁线路、改善了公交服务，使公共交通更快、更舒适。同时，共享单车解决了通勤者的“最后一公里”问题，受到年轻人欢迎。停车费上涨和对私家车的交通限制也促使市民把车留在家里。
+ZH: 在我看来，公共交通应进一步完善以满足人们的需求。我们可以呼吁增加公交班次、优化地铁站与公交站之间的衔接、建设更安全的自行车道。作为市民，我们也应自觉选择绿色出行。如果更多人乘坐公共交通，城市将不再那么拥挤，空气也会更清新。
+TIP: pie chart || 饼图
+TIP: means of transportation || 出行方式
+TIP: accounts for || 占（比例）
+TIP: last mile || 最后一公里
+TIP: commuters || 通勤者
+TIP: traffic restrictions || 交通限制
+TIP: bike lanes || 自行车道
+TIP: consciously || 自觉地
+
+@@ kaoyan2-06 | kaoyan2
+TITLE: Studying Abroad and Returning Home
+TITLEZH: 出国留学与归国潮
+TOPIC: 留学人数
+EN: The line chart presents the changes in the number of Chinese students studying abroad and returning home from 2015 to 2024. The number of students going abroad rose steadily from 520,000 to a peak of 700,000 in 2019, and then remained stable at around 650,000. Meanwhile, the number of returnees increased continuously, from 400,000 to 580,000, showing a clear upward trend.
+EN: This phenomenon can be attributed to several factors. On the one hand, China's economic development and the growing income of families have made overseas education more accessible. On the other hand, the rapid development of the domestic economy has created more opportunities for talented people, attracting many graduates to return. In addition, the government has introduced favorable policies to support overseas talents in starting businesses and finding jobs.
+EN: In my view, studying abroad is a valuable way to broaden our horizons and learn advanced knowledge. However, we should not follow the trend blindly. Whether to study abroad or at home depends on our own goals and conditions. Wherever we study, we should work hard and be ready to contribute to our country.
+ZH: 折线图展示了 2015 年至 2024 年中国出国留学与归国人数（人）的变化。出国留学人数从 52 万稳步上升到 2019 年的峰值 70 万，随后稳定在 65 万左右。与此同时，归国人数持续增加，从 40 万增至 58 万，呈明显上升趋势。
+ZH: 这一现象可归因于几个因素。一方面，中国经济发展和家庭收入增长让海外教育变得更加可及。另一方面，国内经济的快速发展为人才创造了更多机会，吸引许多毕业生回国。此外，政府出台了优惠政策，支持海外人才创业就业。
+ZH: 在我看来，出国留学是开阔眼界、学习先进知识的有益途径。然而，我们不应盲目跟风。出国还是国内求学，取决于自身的目标和条件。无论在哪里学习，我们都应努力奋斗，随时准备为祖国作贡献。
+TIP: line chart || 折线图
+TIP: studying abroad || 出国留学
+TIP: remained stable || 保持稳定
+TIP: returnees || 归国人员
+TIP: upward trend || 上升趋势
+TIP: can be attributed to || 可归因于
+TIP: favorable policies || 优惠政策
+TIP: follow the trend blindly || 盲目跟风

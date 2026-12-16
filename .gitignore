@@ -1,0 +1,16 @@
+# 操作系统生成文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 编辑器配置
+.vscode/
+.idea/
+
+# 日志与临时文件
+*.log
+*.tmp

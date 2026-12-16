@@ -1,0 +1,114 @@
+# 考研英语二 图表作文 13-18
+@@ kaoyan2-13 | kaoyan2
+TITLE: Family Travel Spending on the Rise
+TITLEZH: 家庭旅游支出持续上升
+TOPIC: 家庭旅游支出
+EN: The bar chart shows the changes in annual tourism spending of Chinese urban families from 2019 to 2024. In 2019, the average family spent about 5,000 yuan on travel. The figure fell to 2,800 yuan in 2020 and 2022 due to the pandemic, but rebounded to 6,500 yuan in 2024, higher than the pre-pandemic level.
+EN: Several factors explain the recovery. First, as incomes rise, families are more willing to spend money on experiences rather than only on material goods. Second, the government has encouraged domestic tourism by improving transport and offering discounts on scenic spots. Third, parents attach great importance to broadening their children's horizons through travel. The rise of short-distance and educational tours has also attracted many families.
+EN: In my opinion, traveling is a meaningful way to relax and strengthen family bonds. However, we should plan our trips wisely to avoid overcrowding during holidays. We should also respect local customs and protect the environment. Travel should be not only enjoyable but also responsible.
+ZH: 柱状图展示了 2019 至 2024 年中国城镇家庭年度旅游支出的变化。2019 年，家庭年均旅游支出约 5000 元。受疫情影响，2020 年和 2022 年这一数字降至 2800 元，但 2024 年回升至 6500 元，高于疫情前水平。
+ZH: 有几个因素可以解释这一恢复。首先，随着收入增长，家庭更愿意把钱花在体验上，而不只是物质商品上。其次，政府通过改善交通、景区门票优惠等措施鼓励国内旅游。第三，父母非常重视通过旅行开阔孩子的眼界。短途游和研学游的兴起也吸引了许多家庭。
+ZH: 在我看来，旅行是放松身心、增进家庭感情的有意义方式。然而，我们应合理规划行程，避免假期过度拥挤。我们还应尊重当地风俗，保护环境。旅行不仅要愉快，也要负责任。
+TIP: bar chart || 柱状图
+TIP: annual tourism spending || 年度旅游支出
+TIP: rebounded to || 回升至
+TIP: material goods || 物质商品
+TIP: scenic spots || 景区
+TIP: broadening their children's horizons || 开阔孩子的眼界
+TIP: family bonds || 家庭感情
+TIP: overcrowding || 过度拥挤
+
+@@ kaoyan2-14 | kaoyan2
+TITLE: Online Education Continues to Grow
+TITLEZH: 在线教育持续增长
+TOPIC: 在线教育用户规模
+EN: The bar chart illustrates the growth of online education users in China. In 2019, about 230 million people had used online courses. The number jumped to 340 million in 2020 and continued to grow, reaching 400 million in 2024. Online learning has become an important supplement to traditional education.
+EN: This growth is closely related to technological and social changes. First, the widespread use of smartphones and high-speed Internet has made online courses accessible to people in almost every corner of the country. Second, the pandemic forced schools and training institutions to move their classes online, which quickly cultivated users' habits. Third, online education breaks the limits of time and space, allowing learners to study at their own pace and at a lower cost.
+EN: However, online education also faces challenges, such as lack of interaction, weak supervision and the digital divide. In my view, it should not replace traditional education but complement it. Schools and platforms should improve course quality, protect students' eyesight and offer more support to those who lack devices or skills. Only in this way can online education serve more people well.
+ZH: 柱状图展示了中国在线教育用户规模的增长。2019 年，约 2.3 亿人使用过在线课程。这一数字在 2020 年跃升至 3.4 亿，并持续增长，2024 年达到 4 亿。在线学习已成为传统教育的重要补充。
+ZH: 这一增长与科技和社会的变化密切相关。首先，智能手机和高速网络的普及让全国几乎每个角落的人都能接触到在线课程。其次，疫情迫使学校和培训机构把课堂搬到线上，迅速培养了用户习惯。第三，在线教育打破了时间和空间的限制，让学习者能够以更低的成本按自己的节奏学习。
+ZH: 然而，在线教育也面临挑战，比如缺乏互动、监管薄弱和数字鸿沟。在我看来，它不应取代传统教育，而应与之互补。学校和平台应提高课程质量，保护学生视力，并为缺乏设备或技能的人提供更多支持。只有这样，在线教育才能更好地服务更多人。
+TIP: bar chart || 柱状图
+TIP: online education users || 在线教育用户
+TIP: supplement || 补充
+TIP: accessible to || 可接触到
+TIP: cultivated users' habits || 培养用户习惯
+TIP: at their own pace || 按自己的节奏
+TIP: digital divide || 数字鸿沟
+TIP: complement || 互补
+
+@@ kaoyan2-15 | kaoyan2
+TITLE: How College Students Manage Their Money
+TITLEZH: 大学生如何理财
+TOPIC: 大学生理财
+EN: As is shown in the pie chart, a survey on how college students manage their money shows that only 30% of them make a monthly budget. Among these students, 40% use bookkeeping apps, 35% simply record their spending in a notebook, and 25% rely on their parents to help them plan. About 45% of the students say they often run out of money before the end of the month.
+EN: This phenomenon is caused by several reasons. First, many students have never received formal financial education, so they lack the awareness and skills to manage money. Second, the popularity of mobile payment has made spending so easy that young people often buy things on impulse. Third, advertising and peer pressure encourage them to pursue fashionable products beyond their means.
+EN: Therefore, it is necessary for college students to learn financial management. Schools can offer basic courses on personal finance, and parents should guide their children to develop the habit of saving. As students, we can start by keeping a simple account, distinguishing between "needs" and "wants" and setting a monthly limit. Good money habits will benefit us for a lifetime.
+ZH: 正如饼图所示，一项关于大学生如何管理金钱的调查显示，只有 30% 的学生会做月度预算。在这些学生中，40% 使用记账应用，35% 只是在本子上记录开支，25% 依靠父母帮忙规划。约 45% 的学生表示自己经常在月底前就把钱花光。
+ZH: 这一现象由几个原因造成。首先，许多学生从未接受过正式的财商教育，缺乏理财的意识和技能。其次，移动支付的普及让花钱变得太容易，年轻人常常冲动消费。第三，广告和同辈压力促使他们追求超出自身承受能力的时尚产品。
+ZH: 因此，大学生有必要学习理财。学校可以开设个人理财基础课程，父母应引导孩子养成储蓄习惯。作为学生，我们可以从简单记账开始，分清“需要”和“想要”，并设定每月限额。良好的金钱习惯将使我们终身受益。
+TIP: pie chart || 饼图
+TIP: monthly budget || 月度预算
+TIP: bookkeeping apps || 记账应用
+TIP: run out of money || 把钱花光
+TIP: financial education || 财商教育
+TIP: on impulse || 冲动地
+TIP: beyond their means || 超出自身承受能力
+TIP: personal finance || 个人理财
+
+@@ kaoyan2-16 | kaoyan2
+TITLE: Express Delivery in the Digital Age
+TITLEZH: 数字时代的快递业
+TOPIC: 快递业务量
+EN: The line chart shows the rapid growth of express delivery business in China. In 2019, about 63 billion parcels were delivered, and by 2024 the number had exceeded 170 billion, nearly tripling in five years. The average number of parcels received per person also rose from 45 to over 120.
+EN: Several factors have driven this growth. First, the prosperity of e-commerce has created a huge demand for delivery services. Second, delivery companies have built a nationwide network and improved sorting technology, making delivery faster and cheaper. Third, consumers have become accustomed to buying everything from food to furniture online, which further expands the market.
+EN: While enjoying the convenience, we should also be aware of the problems behind the numbers. Huge amounts of packaging waste, such as cartons, plastic bags and tape, put great pressure on the environment. Therefore, we should choose eco-friendly packaging, reuse cartons and sort waste properly. Delivery companies should also take responsibility by using recyclable materials and optimizing routes to reduce emissions.
+ZH: 折线图展示了中国快递业务的快速增长。2019 年，快递业务量约 630 亿件，到 2024 年已超过 1700 亿件，五年间几乎增长了两倍。人均年收件量也从 45 件上升到 120 件以上。
+ZH: 有几个因素推动了这一增长。首先，电子商务的繁荣为快递服务创造了巨大需求。其次，快递公司建成了覆盖全国的物流网络并改进了分拣技术，让快递更快、更便宜。第三，消费者已习惯在网上购买从食品到家具的各种商品，进一步扩大了市场。
+ZH: 在享受便利的同时，我们也应看到数字背后的问题。纸箱、塑料袋、胶带等大量包装废弃物给环境带来巨大压力。因此，我们应选择环保包装、重复使用纸箱、做好垃圾分类。快递企业也应承担责任，使用可回收材料、优化路线以减少排放。
+TIP: line chart || 折线图
+TIP: express delivery || 快递
+TIP: parcels || 包裹
+TIP: tripling || 增长两倍
+TIP: prosperity of e-commerce || 电子商务的繁荣
+TIP: sorting technology || 分拣技术
+TIP: accustomed to || 习惯于
+TIP: packaging waste || 包装废弃物
+
+@@ kaoyan2-17 | kaoyan2
+TITLE: China's Aging Population
+TITLEZH: 中国人口老龄化
+TOPIC: 老龄化趋势
+EN: The bar chart shows the changing age structure of China's population. In 2010, people aged 60 and above made up 13.3% of the population, while in 2024 the proportion reached 22%, an increase of nearly 9 percentage points. Meanwhile, the birth rate has continued to decline, and the population is aging at a faster pace than expected.
+EN: The aging trend results from several factors. First, medical progress and better living conditions have extended life expectancy. Second, family planning policies in the past reduced the number of young people. Third, the rising cost of raising children and changing attitudes toward marriage make many young couples unwilling to have more children.
+EN: An aging society brings both challenges and opportunities. It puts pressure on pensions and medical care, but it also creates a growing "silver economy" and demand for elderly care services. The government should improve the social security system and encourage having children through supportive policies. As young people, we should care for the elderly and help build a society that respects and supports them.
+ZH: 柱状图展示了中国人口年龄结构的变化。2010 年，60 岁及以上人口占总人口的 13.3%，而 2024 年这一比例达到 22%，提高了近 9 个百分点。与此同时，出生率持续下降，人口老龄化的速度快于预期。
+ZH: 老龄化趋势由几个因素造成。首先，医疗进步和更好的生活条件延长了预期寿命。其次，过去的计划生育政策减少了年轻人的数量。第三，养育孩子的成本上升以及婚姻观念的变化，使许多年轻夫妇不愿多生孩子。
+ZH: 老龄化社会既带来挑战，也带来机遇。它给养老金和医疗带来压力，但也催生了不断增长的“银发经济”和对养老服务的需求。政府应完善社会保障体系，并通过支持性政策鼓励生育。作为年轻人，我们应关爱老人，帮助建设一个尊老敬老的社会。
+TIP: bar chart || 柱状图
+TIP: age structure || 年龄结构
+TIP: proportion || 比例
+TIP: birth rate || 出生率
+TIP: life expectancy || 预期寿命
+TIP: silver economy || 银发经济
+TIP: social security system || 社会保障体系
+TIP: supportive policies || 支持性政策
+
+@@ kaoyan2-18 | kaoyan2
+TITLE: More Students Seek Psychological Counseling
+TITLEZH: 越来越多学生寻求心理咨询
+TOPIC: 心理咨询比例
+EN: As is shown in the pie chart, a survey on mental health among college students shows that 25% of students have sought psychological counseling, up from 12% five years ago. Among those who have not, 50% say they would consider it if necessary, while 25% still hesitate because of embarrassment.
+EN: The increase reflects a positive change in attitudes toward mental health. First, society is paying more attention to psychological well-being, and schools have set up counseling centers and hotlines. Second, young people are more open to talking about their emotions than previous generations. Third, the pressure of study, employment and interpersonal relationships has made more students realize the need for professional help.
+EN: However, prejudice against counseling still exists, and many students suffer in silence. In my opinion, seeking help is a sign of courage, not weakness. Schools should make counseling services more accessible and confidential, and students should support each other with understanding. Just as we care for our bodies when we are sick, we should care for our minds when we feel overwhelmed.
+ZH: 正如饼图所示，一项关于大学生心理健康的调查显示，25% 的学生寻求过心理咨询，高于五年前的 12%。在未曾咨询过的学生中，50% 表示如有需要会考虑，25% 仍因不好意思而犹豫。
+ZH: 这一增长反映了人们对心理健康态度的积极转变。首先，社会更加关注心理健康，学校设立了心理咨询中心和热线。其次，年轻人比上一代人更愿意谈论自己的情绪。第三，学习、就业和人际关系的压力让更多学生意识到专业帮助的必要性。
+ZH: 然而，对心理咨询的偏见依然存在，许多学生在沉默中煎熬。在我看来，寻求帮助是勇敢的表现，而非软弱。学校应让心理咨询服务更易获得、更加保密，学生之间也应以理解相互支持。正如生病时我们照顾身体，感到不堪重负时，我们也应关照自己的心灵。
+TIP: pie chart || 饼图
+TIP: psychological counseling || 心理咨询
+TIP: psychological well-being || 心理健康
+TIP: hotlines || 热线
+TIP: prejudice || 偏见
+TIP: suffer in silence || 在沉默中煎熬
+TIP: accessible || 易获得的
+TIP: confidential || 保密的

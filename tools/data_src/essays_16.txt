@@ -1,0 +1,92 @@
+# 翻译范文 01-06
+@@ translate-01 | translate
+TITLE: The Dragon Boat Festival
+TITLEZH: 端午节
+TOPIC: 传统节日
+ZH: 端午节是中国重要的传统节日之一，在农历五月初五庆祝。它最初是为了纪念伟大的爱国诗人屈原。如今，人们在这一天吃粽子、赛龙舟，并在门上挂艾草以驱邪避病。2009 年，端午节被列入联合国教科文组织人类非物质文化遗产代表作名录，成为首个入选的中国节日。
+EN: The Dragon Boat Festival is one of China's most important and widely celebrated traditional festivals, which is celebrated on the fifth day of the fifth lunar month. It originated in ancient times as a way to commemorate the great patriotic poet Qu Yuan. Today, people eat zongzi, hold dragon boat races and hang mugwort on their doors in order to ward off evil and disease. In 2009, the festival was included in UNESCO's Representative List of the Intangible Cultural Heritage of Humanity, becoming the first Chinese festival to be included in this list.
+TIP: Dragon Boat Festival || 端午节
+TIP: lunar month || 农历月
+TIP: originated || 起源于
+TIP: commemorate || 纪念
+TIP: patriotic poet || 爱国诗人
+TIP: dragon boat races || 赛龙舟
+TIP: ward off evil || 驱邪
+TIP: Intangible Cultural Heritage of Humanity || 人类非物质文化遗产
+
+@@ translate-02 | translate
+TITLE: The Great Wall
+TITLEZH: 长城
+TOPIC: 名胜古迹
+ZH: 长城是中国古代最伟大的工程之一，全长两万多公里，横跨中国北方。它始建于两千多年前，历代不断修建和加固，用以抵御外敌入侵。长城不仅是军事防御的象征，更是中华民族坚韧不拔精神的体现。1987 年，长城被联合国教科文组织列为世界文化遗产，如今每年吸引数以百万计的游客前来参观。
+EN: The Great Wall is one of the greatest engineering projects of ancient China, stretching more than 20,000 kilometers across the northern part of China. Its construction began more than 2,000 years ago, and it was continually extended and strengthened by later dynasties in order to defend against foreign invasions. The Great Wall is not only a symbol of military defense but also a reflection of the perseverance and wisdom of the Chinese nation. In 1987, it was listed as a World Heritage Site by UNESCO, and today it attracts millions of visitors from home and abroad every year.
+TIP: The Great Wall || 长城
+TIP: stretching || 绵延
+TIP: defend against || 抵御
+TIP: foreign invasions || 外敌入侵
+TIP: military defense || 军事防御
+TIP: perseverance || 坚韧不拔
+TIP: World Heritage Site || 世界文化遗产
+TIP: UNESCO || 联合国教科文组织
+
+@@ translate-03 | translate
+TITLE: Peking Opera
+TITLEZH: 京剧
+TOPIC: 传统文化
+ZH: 京剧是中国影响最大的戏曲剧种，被誉为“国粹”。它形成于清代乾隆年间，融合了唱、念、做、打等多种表演艺术。京剧的角色分为生、旦、净、丑四大行当，演员通过脸谱、服饰和程式化的动作来塑造人物。京剧不仅在中国广受欢迎，也走向世界舞台，成为传播中国文化的重要名片。
+EN: Peking Opera is the most influential form of traditional Chinese opera in China and is honored as a national treasure. It took shape during the reign of Emperor Qianlong in the Qing Dynasty and combines singing, recitation, acting and martial arts into a unique art form. Its roles are divided into four main categories: sheng, dan, jing and chou. Actors portray different characters through facial makeup, costumes and stylized movements. Popular in China, Peking Opera has also reached the world stage and become an important calling card for spreading Chinese culture.
+TIP: Peking Opera || 京剧
+TIP: national treasure || 国粹
+TIP: took shape || 形成
+TIP: recitation || 念白
+TIP: martial arts || 武打
+TIP: facial makeup || 脸谱
+TIP: costumes || 服饰
+TIP: stylized movements || 程式化动作
+TIP: calling card || 名片
+
+@@ translate-04 | translate
+TITLE: Chinese Characters
+TITLEZH: 汉字
+TOPIC: 语言文字
+ZH: 汉字是世界上最古老的文字之一，已有三千多年的历史。汉字起源于甲骨文，经过长期演变，形成了今天的方块字。汉字不仅是记录汉语的符号，还蕴含着丰富的文化信息，每一个字都反映了古人对自然和社会的认识。如今，随着中国国际地位的提高，越来越多的外国人开始学习汉字，感受中华文化的魅力。
+EN: Chinese characters are one of the oldest writing systems in the world, with a history of more than 3,000 years and still in use today. They originated from oracle bone inscriptions and, after a long process of evolution, developed into the square characters used today. Chinese characters are not only symbols for recording the language but also carry rich cultural information; each character reflects ancient people's understanding of nature and society. Today, as China's international status rises, more and more foreigners are learning Chinese characters and experiencing the charm of Chinese culture.
+TIP: Chinese characters || 汉字
+TIP: writing systems || 文字体系
+TIP: originated from || 起源于
+TIP: oracle bone inscriptions || 甲骨文
+TIP: evolution || 演变
+TIP: square characters || 方块字
+TIP: international status || 国际地位
+TIP: charm || 魅力
+
+@@ translate-05 | translate
+TITLE: The Spring Festival
+TITLEZH: 春节
+TOPIC: 传统节日
+ZH: 春节是中国最重要的传统节日，标志着农历新年的开始。节日期间，人们贴春联、放鞭炮、吃年夜饭，走亲访友，互致祝福。除夕夜，全家人围坐在一起守岁，共同迎接新年的到来。春节不仅是一个阖家团圆的时刻，也承载着人们对美好生活的向往。近年来，春节的影响力不断扩大，已成为世界各地许多人共同庆祝的节日。
+EN: The Spring Festival is the most important traditional festival in China, marking the beginning of the lunar new year. During the festival, people put up Spring Festival couplets, set off firecrackers, enjoy a reunion dinner, visit relatives and friends, and exchange greetings. On New Year's Eve, the whole family sits together to stay up late and welcome the new year. The Spring Festival is not only a time for family reunion but also carries people's longing for a better life. In recent years, it has become increasingly influential and is celebrated by many people around the world.
+TIP: The Spring Festival || 春节
+TIP: marking || 标志着
+TIP: Spring Festival couplets || 春联
+TIP: set off firecrackers || 放鞭炮
+TIP: reunion dinner || 年夜饭
+TIP: exchange greetings || 互致祝福
+TIP: New Year's Eve || 除夕
+TIP: family reunion || 阖家团圆
+TIP: longing for a better life || 对美好生活的向往
+
+@@ translate-06 | translate
+TITLE: Chinese Tea Culture
+TITLEZH: 中国茶文化
+TOPIC: 饮食文化
+ZH: 茶是中国对世界的重要贡献之一。中国是茶的故乡，饮茶的历史可以追溯到几千年前。茶最初被用作药材，后来逐渐成为日常饮品。中国人饮茶讲究“品”，不仅注重茶的色、香、味，更看重饮茶时的宁静心境。茶文化体现了中国人崇尚自然、追求和谐的生活态度，如今已传播到世界各地。
+EN: Tea is one of China's important contributions to the world. China is the homeland of tea, and the history of tea drinking can be traced back thousands of years. Tea was first used as medicine and gradually became a daily drink. The Chinese pay great attention to the art of tasting tea, focusing not only on its color, aroma and taste but also on the peaceful state of mind while drinking. Tea culture reflects the Chinese attitude of respecting nature and pursuing harmony, and it has now spread all over the world.
+TIP: homeland of tea || 茶的故乡
+TIP: can be traced back || 可以追溯到
+TIP: daily drink || 日常饮品
+TIP: tasting tea || 品茶
+TIP: aroma || 香气
+TIP: peaceful state of mind || 宁静的心境
+TIP: respecting nature || 崇尚自然
+TIP: pursuing harmony || 追求和谐

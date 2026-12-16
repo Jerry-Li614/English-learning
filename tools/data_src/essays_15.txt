@@ -1,0 +1,116 @@
+# 考研英语二 图表作文 25-30
+@@ kaoyan2-25 | kaoyan2
+TITLE: Why Students Should Get Up Early
+TITLEZH: 学生为何应当早起
+TOPIC: 早起情况
+EN: As is shown in the bar chart, a survey on the daily routines of college students shows that only 25% of students get up before seven o'clock, while 40% get up between seven and eight, and 35% get up after eight. Among those who get up early, 70% say they feel more energetic and productive during the day.
+EN: The results reflect the irregular schedules of many students. After entering college, students have more freedom and less supervision from parents and teachers. Many stay up late playing games, watching videos or chatting, so they cannot get up early the next morning. In addition, some students have no fixed timetable and prefer to stay in bed as long as possible.
+EN: In my opinion, getting up early is a good habit worth developing. It gives us a quiet morning to study, exercise or plan the day, and it helps us keep a regular biological clock. To form the habit, we can go to bed earlier, put the alarm clock away from the bed and find a partner to supervise each other. A good beginning to the day leads to a more productive life.
+ZH: 正如柱状图所示，一项关于大学生日常作息的调查显示，只有 25% 的学生在七点前起床，40% 在七点到八点之间起床，35% 在八点后起床。在早起的学生中，70% 的人表示白天精力更充沛、效率更高。
+ZH: 调查结果反映了许多学生作息不规律。进入大学后，学生更自由，父母和老师的监督也更少。许多人熬夜打游戏、看视频或聊天，第二天早上自然起不来。此外，一些学生没有固定课表，宁愿尽可能多赖床。
+ZH: 在我看来，早起是值得养成的好习惯。它给我们一个安静的早晨用来学习、锻炼或规划一天，还有助于保持规律的生物钟。要养成这个习惯，我们可以早点睡，把闹钟放得离床远一些，并找一个伙伴互相监督。一天的良好开端会带来更高效的生活。
+TIP: bar chart || 柱状图
+TIP: daily routines || 日常作息
+TIP: energetic || 精力充沛的
+TIP: productive || 高效的
+TIP: irregular schedules || 不规律的作息
+TIP: supervision || 监督
+TIP: biological clock || 生物钟
+TIP: partner || 伙伴
+
+@@ kaoyan2-26 | kaoyan2
+TITLE: More Students Join Volunteer Service
+TITLEZH: 更多学生参与志愿服务
+TOPIC: 志愿服务参与
+EN: The bar chart shows the participation of college students in volunteer service from 2019 to 2024. In 2019, about 40% of students took part in volunteer activities at least once a year. The proportion rose steadily to 55% in 2022 and reached 72% in 2024. Most of them served in communities, schools, hospitals and large sporting events.
+EN: Several factors have contributed to this increase. First, universities have included volunteer service in their education programs and given credits or certificates to participants. Second, young people are more willing to care about society and help disadvantaged groups. Third, the development of volunteer platforms on mobile phones has made it easier to find and sign up for activities.
+EN: Volunteer service benefits both society and students. It helps solve practical problems in communities and spreads warmth to people in need. For students, it develops communication skills, teamwork and a sense of responsibility. In my view, we should actively take part in volunteer work while balancing it with our studies. Even a few hours a month can make a real difference.
+ZH: 柱状图展示了 2019 至 2024 年大学生参与志愿服务的情况。2019 年，约 40% 的学生每年至少参加一次志愿活动。这一比例在 2022 年稳步升至 55%，2024 年达到 72%。他们大多在社区、学校、医院和大型体育赛事中服务。
+ZH: 有几个因素促成了这一增长。首先，高校把志愿服务纳入培养方案，并为参与者给予学分或证书。其次，年轻人更愿意关心社会、帮助弱势群体。第三，手机志愿平台的发展让人们更容易找到并报名参加活动。
+ZH: 志愿服务既有益于社会，也有益于学生。它帮助社区解决实际问题，把温暖传递给需要帮助的人。对学生而言，它培养沟通能力、团队合作和责任感。在我看来，我们应积极参与志愿工作，同时兼顾学业。哪怕每月只花几个小时，也能带来实实在在的改变。
+TIP: bar chart || 柱状图
+TIP: volunteer service || 志愿服务
+TIP: proportion || 比例
+TIP: sporting events || 体育赛事
+TIP: disadvantaged groups || 弱势群体
+TIP: sign up for || 报名参加
+TIP: teamwork || 团队合作
+TIP: make a real difference || 带来实实在在的改变
+
+@@ kaoyan2-27 | kaoyan2
+TITLE: Reading Online or Reading on Paper?
+TITLEZH: 线上阅读还是纸质阅读？
+TOPIC: 线上与线下阅读
+EN: As is shown in the pie chart, a survey on reading preferences among citizens shows that 48% prefer reading online, 35% prefer paper books, and 17% have no clear preference. Among online readers, 60% read news and articles on social media, while only 25% read complete e-books. Among paper readers, most choose books on literature, history and professional knowledge.
+EN: The results show that digital reading has become the first choice for many people, but paper reading still has its own advantages. Online reading is convenient and cheap, and it provides a huge amount of information. However, it is often fragmented and easily interrupted by messages. Paper reading, by contrast, offers a quieter and deeper experience, which is helpful for thinking and remembering.
+EN: In my opinion, we should combine the two forms wisely. We can use mobile phones to get quick information and read articles in spare time, while setting aside time for deep reading of paper books. More importantly, we should read with purpose and think critically instead of being satisfied with fragments. No matter which form we choose, reading should nourish our minds.
+ZH: 正如饼图所示，一项关于市民阅读偏好的调查显示，48% 的人偏好线上阅读，35% 偏好纸质书，17% 没有明显偏好。在线上读者中，60% 在社交媒体上阅读新闻和文章，只有 25% 阅读完整的电子书。在纸质读者中，大多数人选择文学、历史和专业书籍。
+ZH: 结果表明，数字阅读已成为许多人的首选，但纸质阅读仍有自身优势。线上阅读方便便宜，提供海量信息。然而，它往往碎片化，容易被消息打断。相比之下，纸质阅读带来更安静、更深入的体验，有助于思考和记忆。
+ZH: 在我看来，我们应明智地结合两种形式。我们可以用手机快速获取信息、在闲暇时读文章，同时留出时间深度阅读纸质书。更重要的是，我们应有目的地阅读、批判性地思考，而不是满足于碎片。无论选择哪种形式，阅读都应滋养我们的心灵。
+TIP: pie chart || 饼图
+TIP: reading preferences || 阅读偏好
+TIP: digital reading || 数字阅读
+TIP: fragmented || 碎片化的
+TIP: by contrast || 相比之下
+TIP: spare time || 闲暇时间
+TIP: setting aside || 留出
+TIP: nourish our minds || 滋养我们的心灵
+
+@@ kaoyan2-28 | kaoyan2
+TITLE: More Parks, Better City Life
+TITLEZH: 公园更多，城市更美
+TOPIC: 城市公园数量
+EN: The bar chart shows the growth in the number of urban parks in a city from 2019 to 2024. In 2019, there were 120 parks in the city, covering an area of 30 square kilometers. By 2024, the number had increased to 210, and the total area reached 55 square kilometers. The average green space per person also rose from 12 to 18 square meters.
+EN: This growth reflects the city's efforts to improve the living environment. First, the government has included park construction in its urban planning and invested more money in public green spaces. Second, old industrial areas and abandoned land have been transformed into parks, which not only beautifies the city but also improves air quality. Third, citizens have shown strong demand for places to exercise and relax, especially after the pandemic.
+EN: In my opinion, parks are not just decorations of a city; they are important public spaces for health, social interaction and environmental protection. The government should continue to build more pocket parks and greenways, and make sure they are well maintained. As citizens, we should enjoy the parks in a civilized way and protect the plants and facilities. A green city is a happy city.
+ZH: 柱状图展示了 2019 至 2024 年某市城市公园数量的增长。2019 年，该市有 120 座公园，面积 30 平方公里。到 2024 年，公园数量增至 210 座，总面积达到 55 平方公里。人均绿地面积也从 12 平方米上升到 18 平方米。
+ZH: 这一增长反映了该市改善生活环境的努力。首先，政府把公园建设纳入城市规划，加大对公共绿地的投入。其次，旧工业区和废弃地被改造成公园，不仅美化城市，还改善了空气质量。第三，市民对锻炼和休闲场所的需求强烈，疫情之后尤其如此。
+ZH: 在我看来，公园不只是城市的装饰，更是促进健康、社会交往和环境保护的重要公共空间。政府应继续建设更多口袋公园和绿道，并确保维护到位。作为市民，我们应文明游园，爱护花草和设施。绿色的城市才是幸福的城市。
+TIP: bar chart || 柱状图
+TIP: urban parks || 城市公园
+TIP: square kilometers || 平方公里
+TIP: green space || 绿地
+TIP: urban planning || 城市规划
+TIP: transformed into || 被改造成
+TIP: pocket parks || 口袋公园
+TIP: greenways || 绿道
+
+@@ kaoyan2-29 | kaoyan2
+TITLE: How Much Do We Care About Traditional Festivals?
+TITLEZH: 我们有多重视传统节日？
+TOPIC: 传统节日关注度
+EN: The bar chart shows a survey on how much attention Chinese people pay to traditional festivals. About 65% of respondents say they attach great importance to traditional festivals such as the Spring Festival, the Dragon Boat Festival and the Mid-Autumn Festival. Among them, 80% celebrate them with family gatherings and traditional food. Meanwhile, 22% pay more attention to Western festivals, and 13% show little interest in any festival.
+EN: The high attention to traditional festivals is encouraging. First, the government has listed several traditional festivals as public holidays and strengthened the protection of festival customs. Second, schools and the media have organized various activities, such as dragon boat races, lantern shows and poetry recitations, making festivals more attractive to young people. Third, as living standards improve, people are paying more attention to spiritual and cultural needs.
+EN: However, some young people still know little about the meaning behind these festivals. In my view, we should not only enjoy the holidays but also learn about their history and values. Families can tell children stories about the festivals, and communities can hold traditional cultural events. By celebrating our festivals with heart, we keep our culture alive and pass it on to future generations.
+ZH: 柱状图展示了一项关于中国人对传统节日关注程度的调查。约 65% 的受访者表示非常重视春节、端午节、中秋节等传统节日。其中，80% 的人会以家庭团聚和传统美食来庆祝。同时，22% 的人更关注西方节日，13% 的人对任何节日都兴趣不大。
+ZH: 对传统节日的高度关注令人鼓舞。首先，政府已将多个传统节日列为法定假日，并加强对节日习俗的保护。其次，学校和媒体组织了龙舟赛、灯会、诗歌朗诵等各种活动，让节日对年轻人更有吸引力。第三，随着生活水平提高，人们更加注重精神文化需求。
+ZH: 然而，一些年轻人对这些节日背后的含义仍知之甚少。在我看来，我们不仅要享受假期，还要了解节日的历史与价值。家庭可以给孩子讲节日故事，社区可以举办传统文化活动。用心庆祝我们的节日，才能让文化保持生机、代代相传。
+TIP: bar chart || 柱状图
+TIP: traditional festivals || 传统节日
+TIP: attach great importance to || 非常重视
+TIP: family gatherings || 家庭团聚
+TIP: public holidays || 法定假日
+TIP: lantern shows || 灯会
+TIP: poetry recitations || 诗歌朗诵
+TIP: pass it on || 代代相传
+
+@@ kaoyan2-30 | kaoyan2
+TITLE: Domestic Tech Brands Win Consumers' Hearts
+TITLEZH: 国产科技品牌赢得消费者青睐
+TOPIC: 国产科技品牌接受度
+EN: The bar chart shows the acceptance of domestic technology brands among Chinese consumers from 2019 to 2024. In 2019, 55% of consumers said they preferred domestic brands when buying smartphones and other electronic products. By 2024, the proportion had risen to 78%, and 60% of consumers said they would recommend domestic brands to their friends.
+EN: Several factors explain this change. First, Chinese companies have made great progress in technology and design, launching products with excellent performance and reasonable prices. Second, domestic brands have a better understanding of Chinese consumers' habits and needs, so their products are more user-friendly. Third, national confidence has grown, and more consumers are willing to support homegrown brands. Good after-sales service and fast delivery have also strengthened users' trust.
+EN: In my opinion, the rise of domestic brands is a sign of China's growing innovative strength. However, companies should not be complacent. They should continue to invest in research and development, protect users' data and provide better services. As consumers, we should support quality products based on their performance rather than brand origin alone. Fair competition between domestic and foreign brands will benefit everyone.
+ZH: 柱状图展示了 2019 至 2024 年中国消费者对国产科技品牌接受度的变化。2019 年，55% 的消费者表示在购买智能手机等电子产品时更青睐国产品牌。到 2024 年，这一比例上升到 78%，60% 的消费者表示会向朋友推荐国产品牌。
+ZH: 有几个因素可以解释这一变化。首先，中国企业在技术和设计上取得巨大进步，推出了性能出色、价格合理的产品。其次，国产品牌更了解中国消费者的习惯和需求，产品更人性化。第三，民族自信增强，更多消费者愿意支持本土品牌。良好的售后服务和快速配送也增强了用户的信任。
+ZH: 在我看来，国产品牌的崛起是中国创新实力不断增强的标志。然而，企业不能自满，应继续投入研发、保护用户数据、提供更好的服务。作为消费者，我们应根据产品性能而非品牌产地来支持优质产品。国内外品牌的公平竞争将使所有人受益。
+TIP: bar chart || 柱状图
+TIP: domestic technology brands || 国产科技品牌
+TIP: electronic products || 电子产品
+TIP: recommend || 推荐
+TIP: performance || 性能
+TIP: user-friendly || 人性化的
+TIP: homegrown brands || 本土品牌
+TIP: after-sales service || 售后服务
+TIP: complacent || 自满的
+TIP: research and development || 研发

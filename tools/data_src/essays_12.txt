@@ -1,0 +1,114 @@
+# 考研英语二 图表作文 07-12
+@@ kaoyan2-07 | kaoyan2
+TITLE: More People Are Exercising Regularly
+TITLEZH: 经常锻炼的人越来越多
+TOPIC: 健身参与率
+EN: The bar chart shows the change in the proportion of people who exercise regularly in China. In 2019, only 28% of residents worked out at least three times a week. By 2024, the figure had risen to 45%, an increase of 17 percentage points. Among all age groups, young people aged 20 to 35 showed the fastest growth.
+EN: The upward trend can be explained by several factors. First, with the improvement of living standards, people pay more attention to their health and appearance. Second, the government's national fitness campaign and the construction of sports facilities in parks and communities have made exercise more convenient. Third, fitness apps and short videos have made it fashionable to share workout routines online, which encourages more young people to join in.
+EN: In my opinion, regular exercise should become a lifelong habit. We can choose a sport that suits us and set a fixed time for it every day. Schools and companies should also organize sports activities to create a healthy atmosphere. A strong body is the foundation of a happy life and efficient work.
+ZH: 柱状图展示了中国经常锻炼人口比例的变化。2019 年，仅有 28% 的居民每周至少锻炼三次。到 2024 年，这一数字上升到 45%，提高了 17 个百分点。在各年龄段中，20 至 35 岁的年轻人增长最快。
+ZH: 这一上升趋势可以用几个因素来解释。首先，随着生活水平提高，人们更加关注健康和形象。其次，政府的全民健身运动和公园、社区体育设施的建设让锻炼更加便利。第三，健身应用和短视频让在网上分享锻炼日常成为一种时尚，鼓励更多年轻人参与进来。
+ZH: 在我看来，规律锻炼应成为终身的习惯。我们可以选择一项适合自己的运动，每天固定时间进行。学校和公司也应组织体育活动，营造健康的氛围。强健的身体是幸福生活和高效工作的基础。
+TIP: bar chart || 柱状图
+TIP: proportion || 比例
+TIP: worked out || 锻炼
+TIP: percentage points || 百分点
+TIP: national fitness campaign || 全民健身运动
+TIP: sports facilities || 体育设施
+TIP: workout routines || 锻炼日常
+TIP: lifelong habit || 终身习惯
+
+@@ kaoyan2-08 | kaoyan2
+TITLE: How College Students Read Today
+TITLEZH: 当代大学生怎样阅读
+TOPIC: 阅读方式调查
+EN: As is shown in the pie chart, a survey on reading habits among college students reveals that digital reading has become the main way of reading. Mobile phones account for 52%, far ahead of paper books at 30%. E-readers take up 12%, and audiobooks make up 6%. Only about one third of the students still read mainly on paper.
+EN: There are several reasons behind this distribution. First, smartphones are portable and can store thousands of books, making reading possible on the way to class or in the dormitory. Second, e-books are usually cheaper and easier to obtain than paper books. Third, audiobooks allow students to "read" while doing housework or exercising. Nevertheless, reading on screens for a long time may harm our eyesight and make it harder to concentrate deeply.
+EN: In my opinion, we should make good use of both digital and paper reading. Mobile phones offer convenience, while paper books give us a quieter and deeper reading experience. What matters most is not the medium but whether we truly absorb the content. We should set aside time for deep reading every day and avoid being distracted by messages and notifications.
+ZH: 正如饼图所示，一项关于大学生阅读习惯的调查显示，数字阅读已成为主要阅读方式。手机占 52%，远高于纸质书的 30%。电子阅读器占 12%，有声书占 6%。只有约三分之一的学生仍以纸质阅读为主。
+ZH: 这一分布背后有几个原因。首先，智能手机便于携带，能存下数千本书，让上课路上或宿舍里的阅读成为可能。其次，电子书通常比纸质书更便宜、更容易获取。第三，有声书让学生在做家务或锻炼时也能“阅读”。不过，长时间看屏幕可能损害视力，也让人更难深度专注。
+ZH: 在我看来，我们应善用数字阅读和纸质阅读。手机带来便利，纸质书则给我们更安静、更深入的阅读体验。最重要的不是媒介，而是我们是否真正吸收了内容。我们应每天留出深度阅读的时间，避免被消息和通知分散注意力。
+TIP: pie chart || 饼图
+TIP: digital reading || 数字阅读
+TIP: far ahead of || 远高于
+TIP: portable || 便于携带的
+TIP: audiobooks || 有声书
+TIP: eyesight || 视力
+TIP: medium || 媒介
+TIP: set aside time for || 留出时间做……
+
+@@ kaoyan2-09 | kaoyan2
+TITLE: The Boom of Food Delivery
+TITLEZH: 外卖行业的繁荣
+TOPIC: 外卖订单量
+EN: The line chart illustrates the dramatic growth of food delivery orders in China. In 2019, the number of orders was about 10 billion, and by 2024 it had climbed to 25 billion, an increase of 150%. Food delivery has become a common scene on city streets and a daily habit for many people.
+EN: The rapid growth is driven by several factors. First, the fast pace of modern life leaves many young people little time to cook, so they rely on delivery for meals. Second, the improvement of mobile payment and location technology has made ordering simple and fast. Third, delivery platforms often offer discounts and coupons, which attract price-sensitive consumers. In addition, the pandemic further changed people's dining habits.
+EN: However, the boom of food delivery also brings problems. Plastic packaging and disposable tableware cause serious waste and pollution, and some delivery food is unhealthy. Therefore, we should order less often, choose healthier meals and support restaurants that use eco-friendly packaging. Convenience should not come at the cost of our health and the environment.
+ZH: 折线图展示了中国外卖订单量的迅猛增长。2019 年，订单量约为 100 亿单，到 2024 年攀升至 250 亿单，增长了 150%。外卖已成为城市街头常见的景象，也是许多人的日常习惯。
+ZH: 这一快速增长由几个因素驱动。首先，现代生活的快节奏让许多年轻人几乎没有时间做饭，于是他们依靠外卖解决用餐。其次，移动支付和定位技术的完善让下单变得简单快捷。第三，外卖平台经常提供折扣和优惠券，吸引对价格敏感的消费者。此外，疫情进一步改变了人们的用餐习惯。
+ZH: 然而，外卖的繁荣也带来了问题。塑料包装和一次性餐具造成严重的浪费和污染，一些外卖食品也不健康。因此，我们应减少点外卖的频率，选择更健康的餐食，支持使用环保包装的餐厅。便利不应以我们的健康和环境为代价。
+TIP: line chart || 折线图
+TIP: food delivery orders || 外卖订单
+TIP: climbed to || 攀升至
+TIP: fast pace of modern life || 现代生活的快节奏
+TIP: rely on || 依靠
+TIP: discounts and coupons || 折扣和优惠券
+TIP: boom || 繁荣
+TIP: eco-friendly packaging || 环保包装
+
+@@ kaoyan2-10 | kaoyan2
+TITLE: Museums Are Becoming Popular Again
+TITLEZH: 博物馆热再度兴起
+TOPIC: 博物馆参观人数
+EN: The bar chart displays the number of museum visits in China over the past five years. In 2019, museums received about 1.1 billion visits. The number dropped sharply to 0.6 billion in 2020 because of the pandemic, but then it recovered quickly and reached 1.5 billion in 2024. What is more, people under 30 now make up more than half of all visitors.
+EN: The recovery and growth reflect the rising enthusiasm for traditional culture. First, the government has invested more in museum construction and made many museums free of charge. Second, museums have introduced digital technologies such as virtual reality and interactive exhibitions, making visits more attractive to young people. Third, social media has turned "museum check-ins" into a popular trend, encouraging more people to explore history and art.
+EN: In my opinion, museums are important places for cultural education. We should visit them with respect, follow the rules and avoid touching exhibits. We can also take part in volunteer programs or online lectures to learn more. By enjoying museums, we build cultural confidence and enrich our spiritual lives.
+ZH: 柱状图展示了过去五年中国博物馆的参观人次。2019 年，博物馆接待约 11 亿人次。受疫情影响，2020 年这一数字骤降至 6 亿，但随后迅速恢复，并在 2024 年达到 15 亿。此外，30 岁以下的观众现在占全部参观者的一半以上。
+ZH: 这一恢复与增长反映了人们对传统文化日益高涨的热情。首先，政府加大了对博物馆建设的投入，许多博物馆免费开放。其次，博物馆引入了虚拟现实、互动展览等数字技术，让参观对年轻人更有吸引力。第三，社交媒体把“博物馆打卡”变成一种流行趋势，鼓励更多人探索历史与艺术。
+ZH: 在我看来，博物馆是文化教育的重要场所。我们应怀着敬意参观，遵守规则，不触摸展品。我们还可以参加志愿者项目或线上讲座来了解更多。通过欣赏博物馆，我们树立文化自信，丰富精神生活。
+TIP: bar chart || 柱状图
+TIP: museum visits || 博物馆参观人次
+TIP: dropped sharply || 骤降
+TIP: recovered quickly || 迅速恢复
+TIP: free of charge || 免费
+TIP: interactive exhibitions || 互动展览
+TIP: check-ins || 打卡
+TIP: cultural confidence || 文化自信
+
+@@ kaoyan2-11 | kaoyan2
+TITLE: Where Do College Graduates Go?
+TITLEZH: 大学毕业生去向何方
+TOPIC: 就业去向
+EN: The pie chart shows the employment choices of college graduates in a recent survey. Private enterprises are the most popular destination, attracting 45% of graduates. State-owned enterprises account for 25%, while 15% choose to pursue further study. Civil service positions attract 10%, and 5% decide to start their own businesses.
+EN: These choices reflect the realistic considerations of young people. Private enterprises offer flexible working environments and more opportunities for rapid growth, so many graduates are willing to take the challenge. State-owned enterprises and civil service jobs are attractive for their stability and welfare. Meanwhile, the increasing number of students who pursue postgraduate study shows that young people value knowledge and competitiveness. Encouraging as entrepreneurship is, only a small proportion dare to try because of high risks and lack of experience.
+EN: In my view, there is no perfect choice for everyone. Graduates should base their decisions on their own interests, abilities and long-term plans rather than follow others blindly. No matter which path we take, hard work and continuous learning are the keys to success. Society should also provide more support for graduates, especially those who start businesses.
+ZH: 饼图展示了一项最新调查中大学毕业生的就业选择。民营企业是最热门去向，吸引了 45% 的毕业生。国有企业占 25%，15% 选择继续深造。公务员岗位吸引 10%，5% 决定自主创业。
+ZH: 这些选择反映了年轻人的现实考量。民营企业提供灵活的工作环境和更多快速成长的机会，因此许多毕业生愿意接受挑战。国有企业和公务员岗位因稳定和福利而具有吸引力。同时，选择读研的学生增多，说明年轻人看重知识和竞争力。创业固然令人鼓舞，但由于风险高、经验不足，只有一小部分人敢于尝试。
+ZH: 在我看来，对每个人而言并没有完美的选择。毕业生应依据自己的兴趣、能力和长远规划做决定，而不是盲目跟从他人。无论走哪条路，勤奋和持续学习都是成功的关键。社会也应为毕业生提供更多支持，尤其是对创业者。
+TIP: pie chart || 饼图
+TIP: employment choices || 就业选择
+TIP: private enterprises || 民营企业
+TIP: state-owned enterprises || 国有企业
+TIP: pursue further study || 继续深造
+TIP: civil service || 公务员
+TIP: welfare || 福利
+TIP: entrepreneurship || 创业精神
+
+@@ kaoyan2-12 | kaoyan2
+TITLE: The Rise of New Energy Vehicles
+TITLEZH: 新能源汽车的崛起
+TOPIC: 新能源汽车销量
+EN: The line chart shows the explosive growth of new energy vehicle sales in China. In 2019, only about 1.2 million new energy vehicles were sold. Since then, sales have risen rapidly, reaching 12 million in 2024, ten times the figure of 2019. China has become the largest new energy vehicle market in the world.
+EN: Several factors have contributed to this boom. First, the government has offered subsidies, tax exemptions and free license plates to encourage green consumption. Second, the improvement of charging facilities has eased consumers' worries about running out of battery. Third, Chinese carmakers have launched many models with attractive designs and advanced technology at reasonable prices. In addition, growing environmental awareness has made more people willing to choose clean energy.
+EN: In my opinion, the development of new energy vehicles should continue, but some problems need to be solved. Charging stations should be built in more residential areas and along highways, and the battery recycling system should be improved. For consumers, buying a green car is not only a personal choice but also a contribution to a cleaner environment.
+ZH: 折线图展示了中国新能源汽车销量的爆发式增长。2019 年，新能源汽车销量仅约 120 万辆。此后销量迅速攀升，2024 年达到 1200 万辆，是 2019 年的十倍。中国已成为全球最大的新能源汽车市场。
+ZH: 有几个因素促成了这一繁荣。首先，政府提供补贴、免税和免费牌照，鼓励绿色消费。其次，充电设施的完善缓解了消费者对电量耗尽的担忧。第三，中国车企以合理的价格推出了许多设计吸人眼球、技术先进的车型。此外，日益增强的环保意识让更多人愿意选择清洁能源。
+ZH: 在我看来，新能源汽车的发展应继续推进，但一些问题需要解决。应在更多居民区和高速公路沿线建设充电站，并完善电池回收体系。对消费者而言，购买绿色汽车不仅是个人选择，也是为更清洁的环境作贡献。
+TIP: line chart || 折线图
+TIP: new energy vehicle || 新能源汽车
+TIP: explosive growth || 爆发式增长
+TIP: subsidies || 补贴
+TIP: tax exemptions || 免税
+TIP: charging facilities || 充电设施
+TIP: running out of battery || 电量耗尽
+TIP: battery recycling || 电池回收
